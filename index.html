@@ -6,15 +6,16 @@
 <title>THE COMPANY 크루 소개</title>
 <meta name="claude:search" content="괴물에게 쫓기는 스크롤 인트로로 시작해 함선 문이 닫히면 밝은 온보딩 안내서가 나온다. 입사하기 버튼으로 봇 카드를 받는다. 밝은 회사 온보딩 안내서로 시작해 스크롤할수록 어두워지고 조명이 꺼지고 얼룩과 녹이 번지는 연출. 리썰 컴퍼니를 배경으로 한 실리태번 GM봇 'THE COMPANY'의 소개 페이지. 미남 크루 4인의 프로필과 관계도, 위성 도감과 선택 화면, 인벤토리, 괴물 도감과 조우 카드, 관전 모드와 마감날 성과 평가표, 할당량·상태창 시스템, 단서·이벤트·엔딩 6종, 그리팅 4종, 사용법을 보여준다. 검은 터미널 화면에 형광 초록 글씨와 주황색 방호복 색을 쓴 캐릭터 카드 소개 사이트.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=IBM+Plex+Mono:wght@400;700&family=Nanum+Pen+Script&family=IBM+Plex+Sans+KR:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=IBM+Plex+Mono:wght@400;700&family=Nanum+Pen+Script&family=IBM+Plex+Sans+KR:wght@400;600;700;800&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#070c09;--bg2:#0d1510;--ink:#e6efe8;--dim:#8fa597;--g:#5cff9d;--gd:#1f6b40;--o:#ff6a1a;--line:#1c2a21}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#070806;color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+h3{font-family:"IBM Plex Sans KR",sans-serif;font-weight:700;letter-spacing:-.01em}
 h2{font-size:clamp(30px,6vw,46px)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 18px}
-.t{font-family:VT323,monospace;color:var(--g);font-size:20px}
+.t{font-family:"Galmuri9","Galmuri11",monospace;color:var(--g);font-size:15px;letter-spacing:.02em}
 section{padding:clamp(40px,8vw,72px) 0;border-top:1px solid var(--line)}
 
 section,footer{position:relative;overflow:hidden;background:var(--bg);color:var(--ink)}
@@ -421,41 +422,82 @@ pre.stat{margin:0;background:#020503;border:1px solid var(--gd);border-radius:8p
 footer{padding:80px 0 56px;color:var(--dim);font-size:13px;border-top:1px solid var(--line)}
 </style>
 <style>
-.dls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
-.dlc{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px}
-.dlc h3{font-size:21px;color:var(--ink)}.dlc p{margin:6px 0 12px;color:var(--dim);font-size:15px}
-.dlb{display:flex;flex-wrap:wrap;gap:8px}
-.dlb a,.cpy{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:99px;border:1px solid var(--g);color:var(--g);text-decoration:none;font-weight:600;font-size:15px;background:transparent;cursor:pointer;font-family:inherit}
-.dlb a:first-child{background:var(--g);color:#07100a}
-.dlb a:focus-visible,.cpy:focus-visible{outline:2px solid #ff6a1a}
-.ext{margin-top:28px;background:#050906;border:1px solid var(--gd);border-radius:14px;padding:22px}
-.ext h3{font-size:26px;color:var(--g)}.ext p{color:var(--dim);margin:8px 0 0}
-.url{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
-.url code{flex:1 1 280px;background:#000;border:1px solid var(--gd);border-radius:8px;padding:12px 14px;color:var(--g);font-size:14px;overflow-wrap:anywhere}
-.exf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
-.exf div{border-top:2px solid var(--gd);padding-top:10px}.exf b{display:block;color:var(--ink)}.exf span{color:var(--dim);font-size:14px}
-@media(max-width:860px){.exf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:620px){.dls,.exf{grid-template-columns:1fr}}
+#use .wrap{max-width:1080px}
+.ap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;background:#f3efe6;color:#1d1b17;border-radius:20px;padding:34px;margin-top:26px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.ap::before{content:"";position:absolute;inset:14px;border:1.5px dashed #c9c1b0;border-radius:12px;pointer-events:none}
+.ap-k{font:600 13px/1 "IBM Plex Sans KR",sans-serif;letter-spacing:.12em;color:#8a7f6a}
+.ap h3{font:800 clamp(28px,4.4vw,40px)/1.15 "IBM Plex Sans KR",sans-serif;margin:10px 0 10px;color:#1d1b17}
+.ap p{margin:0;color:#5b5446;font-size:16px}
+.ap-st{display:block;width:min(220px,60%);margin:-6px 0 10px -6px;transform:rotate(-5deg);pointer-events:none}
+.ap-f{margin:18px 0 0;padding:0;list-style:none;font-size:15px;color:#3b362d}
+.ap-f li{padding:7px 0;border-top:1px solid #ded6c5;display:flex;gap:10px}.ap-f li::before{content:"☑";color:#d8481c}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cards a{display:block;text-decoration:none;color:#1d1b17;text-align:center;border-radius:12px;transition:transform .15s}
+.cards a:hover{transform:translateY(-3px) rotate(-1deg)}.cards a:focus-visible{outline:3px solid #ff6a1a;outline-offset:3px}
+.cards img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.cards b{display:block;margin-top:10px;font:800 15px "IBM Plex Sans KR",sans-serif}
+.cards span{display:inline-block;margin-top:6px;background:#1d1b17;color:#f3efe6;border-radius:99px;padding:8px 16px;font-weight:700;font-size:14px}
+.fl{margin:26px 0 0;padding:0;list-style:none;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0a0d0b}
+.fl li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
+.fl li:first-child{border-top:0}
+.fl b{display:block;font:700 16px "IBM Plex Sans KR",sans-serif;color:var(--ink)}.fl span{color:var(--dim);font-size:14px}
+.fl em{font-style:normal;font:500 12px "IBM Plex Mono",monospace;color:#6f8a77;white-space:nowrap}
+.fl a{min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:99px;border:1px solid var(--g);color:var(--g);text-decoration:none;font-weight:700;font-size:14px}
+.fl a:hover{background:var(--g);color:#07100a}.fl a:focus-visible{outline:2px solid #ff6a1a}
+.term{margin-top:26px;border:1px solid #1f6b40;border-radius:16px;overflow:hidden;background:#020403}
+.term-h{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#0b130e;border-bottom:1px solid #1c2a21;font:500 13px "IBM Plex Mono",monospace;color:#6f8a77}
+.term-h i{width:11px;height:11px;border-radius:50%;background:#2a3a30}.term-h i:first-child{background:#ff5f57}.term-h i:nth-child(2){background:#febc2e}.term-h i:nth-child(3){background:#28c840}
+.term-h span{margin-left:8px}
+.term-b{padding:22px}
+.term-b h3{font:800 24px "IBM Plex Sans KR",sans-serif;color:#e6efe8}.term-b h3 small{font:500 14px "Galmuri9",monospace;color:#5cff9d;margin-left:8px}
+.term-b>p{margin:6px 0 0;color:#8fa597}
+.cmd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 18px}
+.cmd code{flex:1 1 300px;font:500 14px "IBM Plex Mono",monospace;color:#5cff9d;background:#000;border:1px solid #1c2a21;border-radius:8px;padding:12px 14px;overflow-wrap:anywhere}
+.cmd code::before{content:"$ ";color:#3d6b4c}
+.cmd button,.cmd a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:99px;border:1px solid #5cff9d;background:#5cff9d;color:#07100a;font:700 14px "IBM Plex Sans KR",sans-serif;cursor:pointer;text-decoration:none}
+.cmd a{background:transparent;color:#5cff9d}.cmd button:focus-visible,.cmd a:focus-visible{outline:2px solid #ff6a1a}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#1c2a21;border:1px solid #1c2a21;border-radius:12px;overflow:hidden}
+.feat div{background:#050806;padding:14px}.feat b{display:block;font:700 15px "IBM Plex Sans KR",sans-serif;color:#e6efe8}.feat span{font-size:13.5px;color:#8fa597}
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.tips div{border-left:3px solid var(--gd);padding:4px 0 4px 14px}.tips b{display:block;font:700 15px "IBM Plex Sans KR",sans-serif;color:var(--ink)}.tips span{font-size:14px;color:var(--dim)}
+@media(max-width:860px){.ap{grid-template-columns:1fr;padding:28px 22px}.feat{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.fl li{grid-template-columns:minmax(0,1fr) auto}.fl em{display:none}.tips,.feat{grid-template-columns:1fr}}
 </style>
 <section id="use" class="s7">
   <div class="wrap">
-    <p class="t">&gt; 입사 서류 · 다운로드</p>
+    <p class="t">입사 서류 · 다운로드</p>
     <h2>입사하기</h2>
-    <div class="dls"><div class="dlc"><h3>입사 서류 (봇 카드)</h3><p>PNG 하나만 불러오면 설정, 로어북, 정규식, 그리팅 4종이 전부 들어와요.</p><div class="dlb"><a href="files/THE-COMPANY-card.png" download>흰 배경 받기</a><a href="files/THE-COMPANY-card-dark.png" download>검은 배경 받기</a></div></div><div class="dlc"><h3>세계관 전용 로어북</h3><p>크루 없이 리썰 컴퍼니 세계관만. 위성, 괴물, 할당량, 날씨, 아이템을 다른 캐릭터에 그대로 붙일 수 있어요.</p><div class="dlb"><a href="files/lethal-company-world-lorebook.json" download>로어북 받기</a></div></div><div class="dlc"><h3>크루 포함 로어북</h3><p>카드 안에 이미 들어 있는 것과 같아요. 따로 관리하고 싶을 때만.</p><div class="dlb"><a href="files/the-company-lorebook.json" download>받기</a></div></div><div class="dlc"><h3>퀵리플라이 · 정규식</h3><p>확장을 안 쓸 때만 필요해요. 정규식도 카드에 이미 들어 있어요.</p><div class="dlb"><a href="files/quick-reply-actions.json" download>행동 버튼</a><a href="files/quick-reply-moons.json" download>위성 버튼</a><a href="files/the-company-regex.json" download>정규식</a></div></div></div>
-    <div class="ext">
-      <h3>동봉 확장 · THE COMPANY Companion</h3>
-      <p>없어도 봇은 돌아가요. 깔면 훨씬 편해요. 실리태번 <b>확장 → 확장 설치</b>에 아래 주소를 붙여 넣으세요.</p>
-      <div class="url"><code id="extUrl">https://github.com/lolopresent/the-company-companion</code><button class="cpy" type="button" id="cpyBtn">주소 복사</button><a class="cpy" href="https://github.com/lolopresent/the-company-companion">깃허브 열기</a></div>
-      <div class="exf">
-        <div><b>행동 버튼</b><span>입력창 위에 터미널·줍기·스캔·숨기·도망·이륙·위성. 누르면 바로 답.</span></div>
-        <div><b>상태창 대신 그리기</b><span>정규식이 안 돌아도 한 줄 상태창을 카드로 그려 줘요.</span></div>
-        <div><b>숫자 고정 · 주사위</b><span>직전 수치를 매 턴 다시 짚고, 진짜 난수로 판정해요.</span></div>
-        <div><b>📡 레이더 패널</b><span>할당량, 크루, 인벤토리를 레이더와 함께.</span></div>
+    <div class="ap">
+      <div>
+        <img class="ap-st" src="img/stamp.png" alt="">
+        <div class="ap-k">THE COMPANY · 신규 직원 입사 신청서</div>
+        <h3>카드 한 장이면<br>입사 끝이에요</h3>
+        <p>PNG를 실리태번에 불러오면 아래가 전부 같이 들어와요.</p>
+        <ul class="ap-f"><li>크루 4명과 GM 설정</li><li>로어북 77항목 (위성·괴물·규칙)</li><li>상태창을 그려 주는 정규식 11개</li><li>그리팅 4종</li></ul>
+      </div>
+      <div class="cards">
+        <a href="files/THE-COMPANY-card.png" download><img src="img/card-light.jpg" alt="흰 배경 봇 카드"><b>흰 배경</b><span>받기</span></a>
+        <a href="files/THE-COMPANY-card-dark.png" download><img src="img/card-dark.jpg" alt="검은 배경 봇 카드"><b>검은 배경</b><span>받기</span></a>
       </div>
     </div>
-    <div class="use" style="margin-top:22px">
-      <div class="u"><h3>정규식 허용</h3><p>카드를 불러올 때 정규식을 허용할지 물어보면 허용해 주세요. 놓쳤다면 확장 → 정규식 → 범위 지정 스크립트에서 켜고 채팅을 새로고침하면 돼요.</p></div>
-      <div class="u"><h3>권장 설정</h3><p>컨텍스트 16k 이상, 로어북 스캔 깊이 4 이상. 응답 길이는 1000토큰 정도면 충분해요.</p></div>
+    <ul class="fl"><li><div><b>세계관 전용 로어북</b><span>크루 없이 리썰 컴퍼니 세계관만. 다른 캐릭터에 그대로 붙여요.</span></div><em>JSON · 64항목</em><a href="files/lethal-company-world-lorebook.json" download>받기</a></li><li><div><b>크루 포함 로어북</b><span>카드에 이미 들어 있어요. 따로 관리할 때만.</span></div><em>JSON · 77항목</em><a href="files/the-company-lorebook.json" download>받기</a></li><li><div><b>퀵리플라이 · 행동</b><span>확장 없이 쓸 때. 버튼 6개, 누르면 바로 답.</span></div><em>JSON</em><a href="files/quick-reply-actions.json" download>받기</a></li><li><div><b>퀵리플라이 · 위성</b><span>위성 12곳 바로 가기 버튼.</span></div><em>JSON</em><a href="files/quick-reply-moons.json" download>받기</a></li><li><div><b>정규식</b><span>카드에 이미 들어 있어요. 따로 쓸 때만.</span></div><em>JSON · 11개</em><a href="files/the-company-regex.json" download>받기</a></li></ul>
+    <div class="term">
+      <div class="term-h"><i></i><i></i><i></i><span>the-company-companion · 실리태번 확장</span></div>
+      <div class="term-b">
+        <h3>동봉 확장<small>선택</small></h3>
+        <p>없어도 봇은 돌아가요. 깔면 훨씬 편해요. 실리태번 확장 → 확장 설치에 붙여 넣으세요.</p>
+        <div class="cmd"><code>https://github.com/lolopresent/the-company-companion</code><button type="button" id="cpyBtn">주소 복사</button><a href="https://github.com/lolopresent/the-company-companion">깃허브</a></div>
+        <div class="feat">
+          <div><b>행동 버튼</b><span>터미널·줍기·스캔·숨기·도망·이륙·위성. 누르면 바로 답.</span></div>
+          <div><b>상태창 대신 그리기</b><span>정규식이 안 돌아도 카드 모양으로.</span></div>
+          <div><b>숫자 고정 · 주사위</b><span>수치가 안 꼬이고, 진짜 난수로 판정.</span></div>
+          <div><b>레이더 패널</b><span>할당량·크루·인벤토리 한눈에.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tips">
+      <div><b>정규식은 꼭 허용</b><span>카드를 불러올 때 물어보면 허용. 놓쳤다면 확장 → 정규식 → 범위 지정 스크립트에서 켜고 새로고침.</span></div>
+      <div><b>권장 설정</b><span>컨텍스트 16k 이상, 로어북 스캔 깊이 4 이상, 응답 길이 1000토큰 정도.</span></div>
     </div>
   </div>
 </section>
