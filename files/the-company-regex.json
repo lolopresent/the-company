@@ -1,0 +1,189 @@
+[
+  {
+    "id": "2a9223fb-e97b-55ee-b1a8-f58003c64b1c",
+    "scriptName": "THE COMPANY · 상태창 표시",
+    "findRegex": "/⟦STATUS Q(\\d+) D-(\\d+) ([^|⟧]*?)\\s*\\|\\s*([^|⟧]*?)\\s*\\|\\s*([^|⟧]*?)\\s*\\|\\s*📍([^|⟧]*?)\\s*\\|\\s*◈([^|⟧]*?)\\s*\\|\\s*📋([^|⟧]*?)\\s*\\|\\s*할당량 ([^|⟧/]*?)/([^|⟧]*?) \\((\\d+|\\{%\\})%\\)\\s*\\|\\s*함선 ₡([^|⟧]*?)\\s*\\|\\s*크레딧 ([^|⟧]*?)\\s*\\|\\s*HP ([^|⟧]*?)\\s*\\|\\s*([^|⟧]*?)\\s*\\|\\s*공포 ([^|⟧]*?)\\s*\\|\\s*⚖([^|⟧]*?)lb\\s*\\|\\s*🎒([^,|⟧]*?), ([^,|⟧]*?), ([^,|⟧]*?), ([^,|⟧]*?)\\s*\\|\\s*⚙([^|⟧]*?)\\s*\\|\\s*레이 (\\S+) ([^|⟧]*?) ♥([^|⟧]*?)\\s*\\|\\s*사일러스 (\\S+) ([^|⟧]*?) ♥([^|⟧]*?)\\s*\\|\\s*핀 (\\S+) ([^|⟧]*?) ♥([^|⟧]*?)\\s*\\|\\s*노아 (\\S+) ([^|⟧]*?) ♥([^|⟧]*?)\\s*\\|\\s*⚠([^|⟧]*?)\\s*\\|\\s*☠([^|⟧]*?)⟧/g",
+    "replaceString": "<div style=\"max-width:440px;margin:16px auto 0;background:linear-gradient(180deg,#0b120e,#060a08);border:1px solid #1f6b40;border-radius:12px;padding:14px 16px;font-family:sans-serif;font-size:12.5px;line-height:1.55;color:#d7e6dc;box-shadow:0 0 20px rgba(92,255,157,.08);\"><div style=\"display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid #1c2a21;padding-bottom:6px;margin-bottom:6px;\"><span style=\"color:#5cff9d;font-weight:700;letter-spacing:.06em;\">◉ THE COMPANY</span><span style=\"color:#8fa597;\">Q$1 · D-$2 · $3</span></div><div style=\"color:#8fa597;\">$4 · $5 · 📍$6</div><div style=\"display:flex;justify-content:space-between;gap:8px;margin-top:4px;font-size:12px;\"><span style=\"color:#c9a6ff;\">◈ 단서 $7</span><span style=\"color:#8fa597;text-align:right;\">📋 $8</span></div><div style=\"display:flex;justify-content:space-between;margin-top:8px;\"><span>할당량 <b style=\"color:#ff6a1a;\">$9</b> / $10</span><span style=\"color:#8fa597;\">함선 스크랩 ₡$12 · 크레딧 $13</span></div><div style=\"height:5px;background:#1a241e;border-radius:3px;margin:4px 0 8px;\"><div style=\"width:$11%;height:5px;background:#ff6a1a;border-radius:3px;\"></div></div><div style=\"display:flex;justify-content:space-between;gap:8px;\"><b style=\"color:#fff;\">{{user}}</b><span style=\"color:#8fa597;\">HP $14 · $15 · 공포 $16 · ⚖$17lb</span></div><div style=\"height:5px;background:#1a241e;border-radius:3px;margin:4px 0 8px;\"><div style=\"width:$14%;height:5px;background:#5cff9d;border-radius:3px;\"></div></div><div style=\"display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px;\"><span style=\"border:1px solid #1f6b40;border-radius:4px;padding:1px 7px;\">$18</span><span style=\"border:1px solid #1f6b40;border-radius:4px;padding:1px 7px;\">$19</span><span style=\"border:1px solid #1f6b40;border-radius:4px;padding:1px 7px;\">$20</span><span style=\"border:1px solid #1f6b40;border-radius:4px;padding:1px 7px;\">$21</span><span style=\"border:1px solid #ff6a1a;border-radius:4px;padding:1px 7px;color:#ff6a1a;\">⚙ $22</span></div><div style=\"display:flex;justify-content:space-between;gap:8px;border-top:1px dashed #1c2a21;padding:4px 0;\"><span><b style=\"color:#5cff9d;\">레이</b> <span style=\"color:#8fa597;\">$24</span></span><span style=\"white-space:nowrap;\">HP $23 · <span style=\"color:#ff7a9a;\">♥$25</span></span></div><div style=\"display:flex;justify-content:space-between;gap:8px;border-top:1px dashed #1c2a21;padding:4px 0;\"><span><b style=\"color:#b8c4cc;\">사일러스</b> <span style=\"color:#8fa597;\">$27</span></span><span style=\"white-space:nowrap;\">HP $26 · <span style=\"color:#ff7a9a;\">♥$28</span></span></div><div style=\"display:flex;justify-content:space-between;gap:8px;border-top:1px dashed #1c2a21;padding:4px 0;\"><span><b style=\"color:#ffc94a;\">핀</b> <span style=\"color:#8fa597;\">$30</span></span><span style=\"white-space:nowrap;\">HP $29 · <span style=\"color:#ff7a9a;\">♥$31</span></span></div><div style=\"display:flex;justify-content:space-between;gap:8px;border-top:1px dashed #1c2a21;padding:4px 0;\"><span><b style=\"color:#a9c7ff;\">노아</b> <span style=\"color:#8fa597;\">$33</span></span><span style=\"white-space:nowrap;\">HP $32 · <span style=\"color:#ff7a9a;\">♥$34</span></span></div><div style=\"margin-top:8px;padding:6px 9px;background:rgba(255,106,26,.08);border-left:2px solid #ff6a1a;color:#ffb38a;\">⚠ $35</div><div style=\"color:#6b7f72;font-size:11px;margin-top:5px;\">☠ $36</div></div>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "c98e41ee-720d-579e-a118-40be76796f73",
+    "scriptName": "THE COMPANY · 경로 화면 표시",
+    "findRegex": "/⟦ROUTE 크레딧 ([^|⟧]*?)\\s*\\|\\s*41 ([^|⟧]*?)\\s*\\|\\s*220 ([^|⟧]*?)\\s*\\|\\s*56 ([^|⟧]*?)\\s*\\|\\s*21 ([^|⟧]*?)\\s*\\|\\s*61 ([^|⟧]*?)\\s*\\|\\s*20 ([^|⟧]*?)\\s*\\|\\s*85 ([^|⟧]*?)\\s*\\|\\s*7 ([^|⟧]*?)\\s*\\|\\s*8 ([^|⟧]*?)\\s*\\|\\s*68 ([^|⟧]*?)\\s*\\|\\s*5 ([^|⟧]*?)⟧/g",
+    "replaceString": "<div style=\"max-width:440px;margin:16px auto 0;background:linear-gradient(180deg,#0b120e,#060a08);border:1px solid #1f6b40;border-radius:12px;padding:14px 16px;font-family:sans-serif;font-size:12.5px;line-height:1.55;color:#d7e6dc;box-shadow:0 0 20px rgba(92,255,157,.08);\"><div style=\"display:flex;justify-content:space-between;border-bottom:1px solid #1c2a21;padding-bottom:6px;margin-bottom:4px;\"><span style=\"color:#5cff9d;font-weight:700;letter-spacing:.06em;\">▤ TERMINAL // MOONS</span><span style=\"color:#8fa597;\">보유 크레딧 $1</span></div><div style=\"display:grid;grid-template-columns:3.2em 1fr auto;gap:8px;align-items:center;padding:5px 6px;border-top:1px dashed #1c2a21;\"><span style=\"color:#5cff9d;font-weight:700;\">41</span><span><b>익스페리멘테이션</b><br><span style=\"color:#6b7f72;font-size:11px;\">황무지 · 공장 · 신입 연습용, 저가치</span></span><span style=\"text-align:right;white-space:nowrap;\"><span style=\"color:#ffc94a;font-weight:700;\">B</span> · 무료<br><span style=\"color:#ff7a5a;font-size:11px;\">$2</span></span></div><div style=\"display:grid;grid-template-columns:3.2em 1fr auto;gap:8px;align-items:center;padding:5px 6px;border-top:1px dashed #1c2a21;\"><span style=\"color:#5cff9d;font-weight:700;\">220</span><span><b>어슈어런스</b><br><span style=\"color:#6b7f72;font-size:11px;\">협곡 · 공장 · 절벽 주의</span></span><span style=\"text-align:right;white-space:nowrap;\"><span style=\"color:#5cff9d;font-weight:700;\">D</span> · 무료<br><span style=\"color:#ff7a5a;font-size:11px;\">$3</span></span></div><div style=\"display:grid;grid-template-columns:3.2em 1fr auto;gap:8px;align-items:center;padding:5px 6px;border-top:1px dashed #1c2a21;\"><span style=\"color:#5cff9d;font-weight:700;\">56</span><span><b>보우</b><br><span style=\"color:#6b7f72;font-size:11px;\">숲·강 · 광산/공장 · 샙서커 둥지, 숲 생물</span></span><span style=\"text-align:right;white-space:nowrap;\"><span style=\"color:#9be36b;font-weight:700;\">C</span> · 무료<br><span style=\"color:#ff7a5a;font-size:11px;\">$4</span></span></div><div style=\"display:grid;grid-template-columns:3.2em 1fr auto;gap:8px;align-items:center;padding:5px 6px;border-top:1px dashed #1c2a21;\"><span style=\"color:#5cff9d;font-weight:700;\">21</span><span><b>오펜스</b><br><span style=\"color:#6b7f72;font-size:11px;\">사막 철골 · 공장 · 배분 호크</span></span><span style=\"text-align:right;white-space:nowrap;\"><span style=\"color:#ffc94a;font-weight:700;\">B</span> · 무료<br><span style=\"color:#ff7a5a;font-size:11px;\">$5</span></span></div><div style=\"display:grid;grid-template-columns:3.2em 1fr auto;gap:8px;align-items:center;padding:5px 6px;border-top:1px dashed #1c2a21;\"><span style=\"color:#5cff9d;font-weight:700;\">61</span><span><b>마치</b><br><span style=\"color:#6b7f72;font-size:11px;\">숲 · 공장 · 입구 여러 개, 비 잦음</span></span><span style=\"text-align:right;white-space:nowrap;\"><span style=\"color:#ffc94a;font-weight:700;\">B</span> · 무료<br><span style=\"color:#ff7a5a;font-size:11px;\">$6</span></span></div><div style=\"display:grid;grid-template-columns:3.2em 1fr auto;gap:8px;align-items:center;padding:5px 6px;border-top:1px dashed #1c2a21;\"><span style=\"color:#5cff9d;font-weight:700;\">20</span><span><b>아다만스</b><br><span style=\"color:#6b7f72;font-size:11px;\">숲 협곡 · 광산 · 툴립 스네이크·여우</span></span><span style=\"text-align:right;white-space:nowrap;\"><span style=\"color:#ffc94a;font-weight:700;\">B</span> · 무료<br><span style=\"color:#ff7a5a;font-size:11px;\">$7</span></span></div><div style=\"display:grid;grid-template-columns:3.2em 1fr auto;gap:8px;align-items:center;padding:5px 6px;border-top:1px dashed #1c2a21;\"><span style=\"color:#5cff9d;font-weight:700;\">85</span><span><b>렌드</b><br><span style=\"color:#6b7f72;font-size:11px;\">설원 · 맨션 · 눈보라, 고가치</span></span><span style=\"text-align:right;white-space:nowrap;\"><span style=\"color:#ff9a3a;font-weight:700;\">A</span> · ₡550<br><span style=\"color:#ff7a5a;font-size:11px;\">$8</span></span></div><div style=\"display:grid;grid-template-columns:3.2em 1fr auto;gap:8px;align-items:center;padding:5px 6px;border-top:1px dashed #1c2a21;\"><span style=\"color:#5cff9d;font-weight:700;\">7</span><span><b>다인</b><br><span style=\"color:#6b7f72;font-size:11px;\">설원 · 맨션 · 고가치, 실외 위험</span></span><span style=\"text-align:right;white-space:nowrap;\"><span style=\"color:#ff6a1a;font-weight:700;\">S</span> · ₡600<br><span style=\"color:#ff7a5a;font-size:11px;\">$9</span></span></div><div style=\"display:grid;grid-template-columns:3.2em 1fr auto;gap:8px;align-items:center;padding:5px 6px;border-top:1px dashed #1c2a21;\"><span style=\"color:#5cff9d;font-weight:700;\">8</span><span><b>타이탄</b><br><span style=\"color:#6b7f72;font-size:11px;\">설산 · 공장 · 괴물 밀도 최상</span></span><span style=\"text-align:right;white-space:nowrap;\"><span style=\"color:#ff4b3a;font-weight:700;\">S+</span> · ₡700<br><span style=\"color:#ff7a5a;font-size:11px;\">$10</span></span></div><div style=\"display:grid;grid-template-columns:3.2em 1fr auto;gap:8px;align-items:center;padding:5px 6px;border-top:1px dashed #1c2a21;\"><span style=\"color:#5cff9d;font-weight:700;\">68</span><span><b>아티피스</b><br><span style=\"color:#6b7f72;font-size:11px;\">창고 단지 · 맨션/공장 · 최고가치, 올드 버드</span></span><span style=\"text-align:right;white-space:nowrap;\"><span style=\"color:#ff4b3a;font-weight:700;\">S+</span> · ₡1500<br><span style=\"color:#ff7a5a;font-size:11px;\">$11</span></span></div><div style=\"display:grid;grid-template-columns:3.2em 1fr auto;gap:8px;align-items:center;padding:5px 6px;border-top:1px dashed #1c2a21;\"><span style=\"color:#5cff9d;font-weight:700;\">5</span><span><b>엠브리온</b><br><span style=\"color:#6b7f72;font-size:11px;\">바위 황무지 · 공장 · 금속 스크랩 적음, 올드 버드</span></span><span style=\"text-align:right;white-space:nowrap;\"><span style=\"color:#ff6a1a;font-weight:700;\">S</span> · ₡150<br><span style=\"color:#ff7a5a;font-size:11px;\">$12</span></span></div><div style=\"display:grid;grid-template-columns:3.2em 1fr auto;gap:8px;align-items:center;padding:5px 6px;border-top:1px dashed #1c2a21;\"><span style=\"color:#5cff9d;font-weight:700;\">71</span><span><b>고르디온</b><br><span style=\"color:#6b7f72;font-size:11px;\">회사 건물 · 없음 · 판매 전용</span></span><span style=\"text-align:right;white-space:nowrap;\"><span style=\"color:#8fa597;font-weight:700;\">—</span> · 무료<br><span style=\"color:#ff7a5a;font-size:11px;\">판매일 전용</span></span></div><div style=\"color:#8fa597;font-size:11px;margin-top:8px;\">위성 이름이나 번호를 입력하세요. 유료 위성은 경로 설정 시 크레딧이 차감됩니다.</div></div>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "b491f0b3-bdba-5b1c-b8a5-8bcd8541438c",
+    "scriptName": "THE COMPANY · 획득 알림 GET",
+    "findRegex": "/⟦GET ([^|⟧]*?)\\s*\\|\\s*₡([^|⟧]*?)\\s*\\|\\s*([^|⟧]*?)lb\\s*\\|\\s*([^|⟧]*?)⟧/g",
+    "replaceString": "<div style=\"max-width:440px;margin:12px auto 0;display:flex;justify-content:space-between;gap:8px;background:#0b120e;border:1px solid #5cff9d;border-radius:8px;padding:6px 12px;font-family:sans-serif;font-size:12.5px;color:#d7e6dc;\"><span><b style=\"color:#5cff9d;\">＋</b> $1</span><span style=\"color:#8fa597;\">₡$2 · $3lb · $4</span></div>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "584d830e-67fe-5399-b485-b91c93492245",
+    "scriptName": "THE COMPANY · 획득 알림 DROP",
+    "findRegex": "/⟦DROP ([^|⟧]*?)\\s*\\|\\s*₡([^|⟧]*?)\\s*\\|\\s*([^|⟧]*?)lb\\s*\\|\\s*([^|⟧]*?)⟧/g",
+    "replaceString": "<div style=\"max-width:440px;margin:12px auto 0;display:flex;justify-content:space-between;gap:8px;background:#0b120e;border:1px solid #ff9a3a;border-radius:8px;padding:6px 12px;font-family:sans-serif;font-size:12.5px;color:#d7e6dc;\"><span><b style=\"color:#ff9a3a;\">－</b> $1</span><span style=\"color:#8fa597;\">₡$2 · $3lb · $4</span></div>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "5c852cbb-beb4-54ad-a518-530206e7af40",
+    "scriptName": "THE COMPANY · 성과 평가표 표시",
+    "findRegex": "/⟦REPORT ([^|⟧]*?)\\s*\\|\\s*([SABCDF][+-]?)\\s*\\|\\s*₡([^|⟧]*?)\\s*\\|\\s*사망 ([^|⟧]*?)\\s*\\|\\s*벌금 ₡([^|⟧]*?)\\s*\\|\\s*([^:|⟧]*?): ([^|⟧]*?)\\s*\\|\\s*([^:|⟧]*?): ([^|⟧]*?)\\s*\\|\\s*([^:|⟧]*?): ([^|⟧]*?)\\s*\\|\\s*([^|⟧]*?)\\s*\\|\\s*([^|⟧]*?)⟧/g",
+    "replaceString": "<div style=\"max-width:440px;margin:16px auto 0;background:#0b0f0c;border:1px solid #1f6b40;border-radius:12px;padding:16px;font-family:sans-serif;font-size:12.5px;line-height:1.55;color:#d7e6dc;\"><div style=\"display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1c2a21;padding-bottom:8px;\"><div><div style=\"color:#5cff9d;font-weight:700;letter-spacing:.06em;\">PERFORMANCE REPORT</div><div style=\"color:#8fa597;\">$1</div></div><div style=\"font-size:42px;font-weight:900;color:#ff6a1a;line-height:1;\">$2</div></div><div style=\"display:flex;justify-content:space-between;margin:8px 0;\"><span>회수 <b style=\"color:#ff6a1a;\">₡$3</b></span><span>사망·실종 <b>$4</b></span><span>벌금 <b>₡$5</b></span></div><div style=\"display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px dashed #1c2a21;\"><span style=\"color:#8fa597;\">$6</span><b>$7</b></div><div style=\"display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px dashed #1c2a21;\"><span style=\"color:#8fa597;\">$8</span><b>$9</b></div><div style=\"display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px dashed #1c2a21;\"><span style=\"color:#8fa597;\">$10</span><b>$11</b></div><div style=\"margin-top:8px;color:#cfe8d6;\">【$12】</div><div style=\"margin-top:6px;color:#a9c7ff;font-size:11.5px;\">✎ 품질관리관 메모: $13</div></div>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "9f944517-2189-59f3-8477-6e8928f3b14e",
+    "scriptName": "THE COMPANY · 레이더 표시",
+    "findRegex": "/⟦RADAR ([^|⟧]*?)\\s*\\|\\s*레 (-?[\\d.]+),\\s*(-?[\\d.]+)\\s*\\|\\s*사 (-?[\\d.]+),\\s*(-?[\\d.]+)\\s*\\|\\s*핀 (-?[\\d.]+),\\s*(-?[\\d.]+)\\s*\\|\\s*노 (-?[\\d.]+),\\s*(-?[\\d.]+)\\s*\\|\\s*\\? (-?[\\d.]+),\\s*(-?[\\d.]+)\\s*\\|\\s*([^⟧]*?)⟧/g",
+    "replaceString": "<div style=\"max-width:440px;margin:16px auto 0;background:#050906;border:1px solid #1f6b40;border-radius:12px;padding:12px 14px;font-family:monospace;font-size:12px;color:#5cff9d;\"><div style=\"display:flex;justify-content:space-between;color:#5cff9d;margin-bottom:6px;\"><b>◎ RADAR · $1</b><span style=\"color:#8fa597;\">함선 지기: {{user}}</span></div><div style=\"position:relative;height:190px;overflow:hidden;border:1px solid #1c2a21;background:repeating-linear-gradient(0deg,transparent 0 23px,#0f2216 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,#0f2216 23px 24px);\"><span style=\"position:absolute;left:$2%;top:$3%;transform:translate(-50%,-50%);font-size:10px;font-weight:700;color:#070806;background:#5cff9d;border-radius:99px;padding:0 5px;line-height:16px;\">레</span><span style=\"position:absolute;left:$4%;top:$5%;transform:translate(-50%,-50%);font-size:10px;font-weight:700;color:#070806;background:#b8c4cc;border-radius:99px;padding:0 5px;line-height:16px;\">사</span><span style=\"position:absolute;left:$6%;top:$7%;transform:translate(-50%,-50%);font-size:10px;font-weight:700;color:#070806;background:#ffc94a;border-radius:99px;padding:0 5px;line-height:16px;\">핀</span><span style=\"position:absolute;left:$8%;top:$9%;transform:translate(-50%,-50%);font-size:10px;font-weight:700;color:#070806;background:#a9c7ff;border-radius:99px;padding:0 5px;line-height:16px;\">노</span><span style=\"position:absolute;left:$10%;top:$11%;transform:translate(-50%,-50%);font-size:10px;font-weight:700;color:#070806;background:#ff4b3a;border-radius:99px;padding:0 5px;line-height:16px;\">?</span></div><div style=\"margin-top:8px;color:#8fa597;white-space:pre-wrap;\">$12</div></div>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "3b1bfd61-3efa-5a83-9b4b-9a034c6020c2",
+    "scriptName": "THE COMPANY · 엔딩 카드 표시",
+    "findRegex": "/⟦ENDING (\\d)\\s*\\|\\s*([^|⟧]*?)\\s*\\|\\s*([^|⟧]*?)\\s*\\|\\s*([^⟧]*?)⟧/g",
+    "replaceString": "<div style=\"max-width:440px;margin:18px auto 0;background:#050806;border:1px solid #ff6a1a;border-radius:12px;padding:22px 18px;font-family:sans-serif;color:#e6efe8;text-align:center;box-shadow:0 0 30px rgba(255,106,26,.12);\"><div style=\"color:#ff6a1a;font-size:11px;letter-spacing:.2em;\">ENDING $1</div><div style=\"font-size:24px;font-weight:800;margin:6px 0 2px;\">$2</div><div style=\"color:#8fa597;font-size:12px;margin-bottom:12px;\">$3</div><div style=\"font-size:13px;line-height:1.7;color:#cfe8d6;\">$4</div><div style=\"margin-top:14px;color:#5cff9d;font-size:12px;\">계속하려면 \"뉴게임+\" 또는 \"이어서\"라고 입력하세요.</div></div>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "16f378f7-6a29-5e7a-a657-4c60419251d6",
+    "scriptName": "THE COMPANY · FINAL 카드 표시",
+    "findRegex": "/⟦FINAL ([^|⟧]*?)\\s*\\|\\s*([^⟧]*?)⟧/g",
+    "replaceString": "<div style=\"max-width:440px;margin:18px auto 0;background:#050806;border:1px solid #c9a6ff;border-radius:12px;padding:24px 18px;font-family:sans-serif;color:#e6efe8;text-align:center;box-shadow:0 0 34px rgba(201,166,255,.14);\"><div style=\"color:#c9a6ff;font-size:11px;letter-spacing:.24em;\">FINAL</div><div style=\"font-size:24px;font-weight:800;margin:6px 0 12px;\">$1</div><div style=\"font-size:13px;line-height:1.75;color:#d7e6dc;\">$2</div><div style=\"margin-top:14px;color:#8fa597;font-size:12px;\">이 이야기는 여기서 끝납니다. 처음부터 다시 하려면 \"뉴게임+\"라고 입력하세요.</div></div>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "2233282a-fb84-54b6-a3f7-0843c41b7f84",
+    "scriptName": "THE COMPANY · 조우 카드 표시",
+    "findRegex": "/⟦ENCOUNTER ([^|⟧]*?)\\s*\\|\\s*거리 ([^|⟧]*?)\\s*\\|\\s*상태 ([^|⟧]*?)\\s*\\|\\s*위협 ([^|⟧]*?)\\s*\\|\\s*처치 ([^|⟧]*?)\\s*\\|\\s*([^|⟧]*?)\\s*\\|\\s*([^⟧]*?)⟧/g",
+    "replaceString": "<div style=\"max-width:440px;margin:14px auto 0;background:#120707;border:1px solid #ff4b3a;border-radius:12px;padding:12px 14px;font-family:sans-serif;font-size:12.5px;line-height:1.55;color:#f1dcd8;\"><div style=\"display:flex;justify-content:space-between;align-items:baseline;gap:8px;\"><b style=\"color:#ff6a5a;letter-spacing:.06em;\">⚠ ENCOUNTER</b><span style=\"color:#c99;\">위협 $4/5</span></div><div style=\"font-size:20px;font-weight:800;margin:4px 0 2px;color:#fff;\">$1</div><div style=\"color:#c9a8a3;\">거리 $2 · 상태 $3</div><div style=\"display:flex;justify-content:space-between;gap:8px;margin-top:8px;padding-top:6px;border-top:1px dashed #4a2222;\"><span style=\"color:#c99;\">처치</span><b>$5</b></div><div style=\"margin-top:6px;color:#ffb38a;\">▸ $6</div><div style=\"margin-top:8px;color:#f1dcd8;\">$7</div></div>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "b5afb08b-3b77-5ea6-843a-84debae1aa09",
+    "scriptName": "THE COMPANY · 무전 글씨",
+    "findRegex": "/『([^』\\n]*?)』/g",
+    "replaceString": "<span style=\"color:#7fd6a0;font-family:monospace;letter-spacing:.02em;\">『$1』</span>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "9377b737-f56a-520c-bca3-e7f526572874",
+    "scriptName": "THE COMPANY · 지난 상태창 프롬프트에서 빼기",
+    "findRegex": "/⟦(?:STATUS|ROUTE|RADAR|REPORT|GET|DROP|ENCOUNTER)[^⟧]*⟧/g",
+    "replaceString": "",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": false,
+    "promptOnly": true,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": 2,
+    "maxDepth": null
+  }
+]
