@@ -469,6 +469,7 @@ footer{padding:80px 0 56px;color:var(--dim);font-size:13px;border-top:1px solid 
 .cpu.ok{border-color:#5cff9d;background:#062012}.cpu.ok small{color:#5cff9d}
 .feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#1c2a21;border:1px solid #1c2a21;border-radius:12px;overflow:hidden}
 .feat div{background:#050806;padding:14px}.feat b{display:block;font:700 15px "IBM Plex Sans KR",sans-serif;color:#e6efe8}.feat span{font-size:13.5px;color:#8fa597}
+.warnx{margin-top:18px;background:#2a0f08;border:2px solid #ff6a1a;border-radius:14px;padding:16px 18px}.warnx b{display:block;font:900 19px "IBM Plex Sans KR",sans-serif;color:#ff8a3a}.warnx span{display:block;margin-top:6px;font-size:15px;color:#f1d9c8}.warnx em{font-style:normal;font-weight:800;color:#fff}
 .tips{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
 .tips div{border-left:3px solid var(--gd);padding:4px 0 4px 14px}.tips b{display:block;font:700 15px "IBM Plex Sans KR",sans-serif;color:var(--ink)}.tips span{font-size:14px;color:var(--dim)}
 @media(max-width:860px){.ap{grid-template-columns:1fr;padding:28px 22px}.feat{grid-template-columns:1fr 1fr}}
@@ -495,17 +496,18 @@ footer{padding:80px 0 56px;color:var(--dim);font-size:13px;border-top:1px solid 
     <div class="term">
       <div class="term-h"><i></i><i></i><i></i><span>the-company-companion · 실리태번 확장</span></div>
       <div class="term-b">
-        <h3>동봉 확장<small>선택</small></h3>
-        <p>없어도 봇은 돌아가요. 깔면 훨씬 편해요. 실리태번 확장 → 확장 설치에 붙여 넣으세요.</p>
+        <h3>동봉 확장<small style="color:#ff8a3a">번역 쓰면 필수</small></h3>
+        <p>없어도 봇은 돌아가요. 깔면 훨씬 편해요. <b style="color:#ff8a3a">번역 쓸 땐 필수예요.</b> 실리태번 확장 → 확장 설치에 붙여 넣으세요.</p>
         <div class="cmd"><button class="cpu" type="button" id="cpyBtn">https://github.com/lolopresent/the-company-companion<small>누르면 복사돼요</small></button></div>
         <div class="feat">
           <div><b>행동 버튼</b><span>터미널·줍기·스캔·숨기·도망·이륙·위성. 누르면 바로 답.</span></div>
-          <div><b>상태창 대신 그리기</b><span>정규식이 안 돌아도 카드 모양으로.</span></div>
+          <div><b>상태창 대신 그리기</b><span>정규식이 안 돌거나 번역을 켜도 상태창 그대로.</span></div>
           <div><b>숫자 고정 · 주사위</b><span>수치가 안 꼬이고, 진짜 난수로 판정.</span></div>
           <div><b>레이더 패널</b><span>할당량·크루·인벤토리 한눈에.</span></div>
         </div>
       </div>
     </div>
+    <div class="warnx"><b>⚠ 번역 기능 쓸 거면 확장 필수!</b><span>영챗 봇이라 번역을 켜면 상태창 줄까지 번역돼서 화면에서 사라져요. 동봉 확장(1.6 이상)을 깔면 원문으로 상태창을 다시 그려 줘서, <em>본문은 한국어로 읽고 상태창은 그대로</em> 볼 수 있어요.</span></div>
     <div class="tips">
       <div><b>정규식은 꼭 허용</b><span>카드를 불러올 때 물어보면 허용. 놓쳤다면 확장 → 정규식 → 범위 지정 스크립트에서 켜고 새로고침.</span></div>
       <div><b>권장 설정</b><span>컨텍스트 16k 이상, 로어북 스캔 깊이 4 이상, 응답 길이 1000토큰 정도.</span></div>
