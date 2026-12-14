@@ -452,10 +452,12 @@ footer{padding:80px 0 56px;color:var(--dim);font-size:13px;border-top:1px solid 
 .term-b h3{font:800 24px "IBM Plex Sans KR",sans-serif;color:#e6efe8}.term-b h3 small{font:500 14px "Galmuri9",monospace;color:#5cff9d;margin-left:8px}
 .term-b>p{margin:6px 0 0;color:#8fa597}
 .cmd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 18px}
-.cmd code{flex:1 1 300px;font:500 14px "IBM Plex Mono",monospace;color:#5cff9d;background:#000;border:1px solid #1c2a21;border-radius:8px;padding:12px 14px;overflow-wrap:anywhere}
-.cmd code::before{content:"$ ";color:#3d6b4c}
-.cmd button,.cmd a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:99px;border:1px solid #5cff9d;background:#5cff9d;color:#07100a;font:700 14px "IBM Plex Sans KR",sans-serif;cursor:pointer;text-decoration:none}
-.cmd a{background:transparent;color:#5cff9d}.cmd button:focus-visible,.cmd a:focus-visible{outline:2px solid #ff6a1a}
+.cmd{display:block}
+.cpu{position:relative;display:block;width:100%;text-align:left;font:500 15px "IBM Plex Mono",monospace;color:#5cff9d;background:#000;border:1px solid #1f6b40;border-radius:10px;padding:16px 18px;overflow-wrap:anywhere;cursor:pointer;transition:border-color .15s,background .15s}
+.cpu::before{content:"$ ";color:#3d6b4c}
+.cpu:hover{border-color:#5cff9d;background:#03110a}.cpu:focus-visible{outline:2px solid #ff6a1a}
+.cpu small{display:block;margin-top:6px;font:500 12px "Galmuri9",monospace;color:#6f8a77}
+.cpu.ok{border-color:#5cff9d;background:#062012}.cpu.ok small{color:#5cff9d}
 .feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#1c2a21;border:1px solid #1c2a21;border-radius:12px;overflow:hidden}
 .feat div{background:#050806;padding:14px}.feat b{display:block;font:700 15px "IBM Plex Sans KR",sans-serif;color:#e6efe8}.feat span{font-size:13.5px;color:#8fa597}
 .tips{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
@@ -486,7 +488,7 @@ footer{padding:80px 0 56px;color:var(--dim);font-size:13px;border-top:1px solid 
       <div class="term-b">
         <h3>동봉 확장<small>선택</small></h3>
         <p>없어도 봇은 돌아가요. 깔면 훨씬 편해요. 실리태번 확장 → 확장 설치에 붙여 넣으세요.</p>
-        <div class="cmd"><code>https://github.com/lolopresent/the-company-companion</code><button type="button" id="cpyBtn">주소 복사</button><a href="https://github.com/lolopresent/the-company-companion">깃허브</a></div>
+        <div class="cmd"><button class="cpu" type="button" id="cpyBtn">https://github.com/lolopresent/the-company-companion<small>누르면 복사돼요</small></button></div>
         <div class="feat">
           <div><b>행동 버튼</b><span>터미널·줍기·스캔·숨기·도망·이륙·위성. 누르면 바로 답.</span></div>
           <div><b>상태창 대신 그리기</b><span>정규식이 안 돌아도 카드 모양으로.</span></div>
@@ -501,7 +503,7 @@ footer{padding:80px 0 56px;color:var(--dim);font-size:13px;border-top:1px solid 
     </div>
   </div>
 </section>
-<script>{const b=document.getElementById('cpyBtn');b&&b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('https://github.com/lolopresent/the-company-companion');b.textContent='복사됨'}catch(e){b.textContent='길게 눌러 복사하세요'}setTimeout(()=>b.textContent='주소 복사',1800)})}</script>
+<script>{const b=document.getElementById('cpyBtn');if(b){const s=b.querySelector('small');b.addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText('https://github.com/lolopresent/the-company-companion');ok=true}catch(e){try{const r=document.createRange();r.selectNodeContents(b.firstChild.parentNode);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);ok=document.execCommand('copy');sel.removeAllRanges()}catch(_){}}b.classList.toggle('ok',ok);s.textContent=ok?'복사됐어요! 실리태번 확장 설치에 붙여 넣으세요':'길게 눌러서 복사해 주세요';setTimeout(()=>{b.classList.remove('ok');s.textContent='누르면 복사돼요'},2200)})}}</script>
 <footer class="s7"><div class="drp"><i style="left:53.8%;width:5px;height:80px"></i><i style="left:64.7%;width:7px;height:69px"></i><i style="left:40.1%;width:12px;height:130px"></i><i style="left:46.3%;width:12px;height:179px"></i><i style="left:25.3%;width:6px;height:50px"></i><i style="left:82.8%;width:11px;height:124px"></i><i style="left:95.3%;width:9px;height:132px"></i><i style="left:8.5%;width:11px;height:43px"></i></div><div class="wrap">팬메이드 비공식 봇이에요. Lethal Company는 Zeekerss의 게임이고, 캐릭터 이미지는 NovelAI로 만들었어요.</div></footer>
 
 <script>
