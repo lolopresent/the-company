@@ -156,7 +156,7 @@
     "id": "b5afb08b-3b77-5ea6-843a-84debae1aa09",
     "scriptName": "THE COMPANY · 무전 글씨",
     "findRegex": "/『([^』\\n]*?)』/g",
-    "replaceString": "<span style=\"color:#7fd6a0;font-family:monospace;letter-spacing:.02em;\">『$1』</span>",
+    "replaceString": "<span class=\"tc-radio\" style=\"font-family:'Galmuri9','Galmuri11',monospace;color:#8fe8b0;letter-spacing:.03em;text-shadow:1px 0 rgba(255,40,90,.6),-1px 0 rgba(0,200,255,.6),0 0 6px rgba(92,255,157,.35);background:repeating-linear-gradient(0deg,rgba(143,232,176,.10) 0 1px,transparent 1px 3px);padding:1px 3px;border-radius:2px;\">『$1』</span>",
     "trimStrings": [],
     "placement": [
       2

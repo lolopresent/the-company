@@ -43,6 +43,7 @@ section>.wrap,footer>.wrap{position:relative;z-index:1}
 .band2 span{display:inline-block;animation:run 44s linear infinite}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 </head>
 <body>
 
@@ -56,7 +57,12 @@ section>.wrap,footer>.wrap{position:relative;z-index:1}
 .lite{position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(circle at 50% 56%,transparent 0,transparent var(--r,20vmin),rgba(0,0,0,.93) calc(var(--r,20vmin) + 26vmin))}
 .red{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 18vmin 4vmin rgba(150,0,0,var(--red,0))}
 .beat{position:absolute;z-index:2;left:0;right:0;bottom:16vh;text-align:center;padding:0 20px;opacity:0;font:600 clamp(20px,4.6vw,34px)/1.35 "IBM Plex Sans KR",sans-serif;text-shadow:0 2px 12px #000}
-.beat.radio{color:#8fe8b0;font-family:"IBM Plex Mono",monospace;font-size:clamp(17px,3.8vw,26px)}
+.beat.radio{color:#8fe8b0;font-family:"Galmuri9","Galmuri11",monospace;font-size:clamp(18px,4.2vw,28px);letter-spacing:.02em;text-shadow:2px 0 rgba(255,40,90,.65),-2px 0 rgba(0,200,255,.65),0 0 14px rgba(92,255,157,.45)}
+.beat.radio span{display:inline-block;position:relative;padding:4px 10px;background:repeating-linear-gradient(0deg,rgba(143,232,176,.12) 0 1px,transparent 1px 3px);animation:rj .2s steps(2) infinite,rf 2.6s steps(1) infinite}
+.beat.radio span::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 5px);mix-blend-mode:screen;animation:rn .12s steps(3) infinite}
+@keyframes rj{0%{transform:translate(0,0)}25%{transform:translate(1.2px,-.8px)}50%{transform:translate(-1px,.6px) skewX(-2deg)}75%{transform:translate(.6px,1px)}}
+@keyframes rf{0%,100%{opacity:1}33%{opacity:.4}34%{opacity:1}71%{opacity:.7}72%{opacity:1}}
+@keyframes rn{0%{background-position:0 0}50%{background-position:7px 0}100%{background-position:-4px 0}}
 .beat.big{font:400 clamp(64px,16vw,150px)/1 "Black Han Sans",sans-serif;bottom:34vh;color:#fff}
 .beat.small{font-size:15px;color:#9a9488;bottom:auto;top:9vh;font-family:"IBM Plex Mono",monospace;letter-spacing:.04em}
 .hint{position:absolute;left:0;right:0;bottom:5vh;text-align:center;color:#8a857b;font-size:14px;animation:hb 1.6s ease-in-out infinite}
@@ -71,7 +77,7 @@ section>.wrap,footer>.wrap{position:relative;z-index:1}
 .dl{left:0;transform:translateX(-101%);border-right-width:3px}.dr{right:0;transform:translateX(101%);border-left-width:3px}
 .skip{position:absolute;right:16px;bottom:16px;z-index:3;color:#8a857b;font-size:13px;text-decoration:none;border:1px solid #333;border-radius:99px;padding:8px 14px;min-height:36px}
 .skip:focus-visible{outline:2px solid #ff6a1a}
-@media (prefers-reduced-motion:reduce){.thump,.hint{animation:none}}
+@media (prefers-reduced-motion:reduce){.thump,.hint,.beat.radio span,.beat.radio span::after{animation:none}}
 </style>
 <section id="chase" aria-label="도주 인트로">
   <div class="cs"><div class="cs-in" id="csIn">
@@ -82,12 +88,12 @@ section>.wrap,footer>.wrap{position:relative;z-index:1}
     <div class="rad" id="rad"><i class="me"></i><i class="it" id="blip"></i></div>
     <div class="dist" id="dist">정문까지 120m</div>
     <p class="beat small" data-a="0" data-b=".1">61-마치 · 시설 3층 · 23:41</p>
-    <p class="beat radio" data-a=".05" data-b=".18">『신입… 들려? 뒤에… 지직… ㅈ…』</p>
+    <p class="beat radio" data-a=".05" data-b=".18"><span data-t="『신입… 들려? 뒤에… 지직… ㅈ…』">『신입… 들려? 뒤에… 지직… ㅈ…』</span></p>
     <p class="beat" data-a=".18" data-b=".3">뒤에서 뭔가 따라온다.</p>
-    <p class="beat radio" data-a=".3" data-b=".42">『빨간 점이 바로 뒤야. 뛰어. 지금.』</p>
+    <p class="beat radio" data-a=".3" data-b=".42"><span data-t="『빨간 점이 바로 뒤야. 뛰어. 지금.』">『빨간 점이 바로 뒤야. 뛰어. 지금.』</span></p>
     <p class="beat big" data-a=".42" data-b=".54">뛰어.</p>
     <p class="beat" data-a=".54" data-b=".68">숨이 차오른다. 손전등이 깜빡인다.</p>
-    <p class="beat radio" data-a=".68" data-b=".8">『문 열어 놨어! 10초!』</p>
+    <p class="beat radio" data-a=".68" data-b=".8"><span data-t="『문 열어 놨어! 10초!』">『문 열어 놨어! 10초!』</span></p>
     <p class="beat" data-a=".8" data-b=".89">거의 다 왔어—</p>
     <p class="beat big" data-a=".89" data-b=".95">문 닫아!!</p>
     <p class="beat big" data-a=".955" data-b="1.1" style="color:#d8d2c4">철컥.</p>
@@ -513,6 +519,7 @@ function paint(){const r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerH
  const amp=reduce?0:Math.max(0,p-.55)*(p<.95?22:0);$('csIn').style.transform=amp?`translate(${(Math.random()-.5)*amp}px,${(Math.random()-.5)*amp}px)`:'';
  const gap=.09-p*.075;if(!reduce&&p>.16&&p<.9&&p-lastThump>gap){lastThump=p;const t=document.createElement('span');t.className='thump';t.textContent='쿵';t.style.left=(10+Math.random()*70)+'%';t.style.top=(15+Math.random()*55)+'%';$('csIn').append(t);setTimeout(()=>t.remove(),950)}
 }
+const glyph='▒░▓#%&$*';setInterval(()=>{if(reduce)return;sec.querySelectorAll('.beat.radio span').forEach(s=>{const o=s.dataset.t;if(getComputedStyle(s.parentNode).opacity<.05){s.textContent=o;return}const a=[...o];for(let k=0;k<2;k++){const i=Math.floor(Math.random()*a.length);if(a[i]!==' '&&a[i]!=='『'&&a[i]!=='』')a[i]=glyph[Math.floor(Math.random()*glyph.length)]}s.textContent=Math.random()<.55?a.join(''):o})},140);
 addEventListener('scroll',()=>requestAnimationFrame(paint),{passive:true});addEventListener('resize',()=>{last=-1;paint()});paint();
 }}</script>
 </body>
