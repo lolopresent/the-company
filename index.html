@@ -1,581 +1,393 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>THE COMPANY 크루 소개</title>
-<meta name="claude:search" content="괴물에게 쫓기는 스크롤 인트로로 시작해 함선 문이 닫히면 밝은 온보딩 안내서가 나온다. 입사하기 버튼으로 봇 카드를 받는다. 밝은 회사 온보딩 안내서로 시작해 스크롤할수록 어두워지고 조명이 꺼지고 얼룩과 녹이 번지는 연출. 리썰 컴퍼니를 배경으로 한 실리태번 GM봇 'THE COMPANY'의 소개 페이지. 미남 크루 4인의 프로필과 관계도, 위성 도감과 선택 화면, 인벤토리, 괴물 도감과 조우 카드, 관전 모드와 마감날 성과 평가표, 할당량·상태창 시스템, 단서·이벤트·엔딩 6종, 그리팅 4종, 사용법을 보여준다. 검은 터미널 화면에 형광 초록 글씨와 주황색 방호복 색을 쓴 캐릭터 카드 소개 사이트.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=IBM+Plex+Mono:wght@400;700&family=Nanum+Pen+Script&family=IBM+Plex+Sans+KR:wght@400;600;700;800&family=VT323&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#070c09;--bg2:#0d1510;--ink:#e6efe8;--dim:#8fa597;--g:#5cff9d;--gd:#1f6b40;--o:#ff6a1a;--line:#1c2a21}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#070806;color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
-h3{font-family:"IBM Plex Sans KR",sans-serif;font-weight:700;letter-spacing:-.01em}
-h2{font-size:clamp(30px,6vw,46px)}
-.wrap{max-width:1200px;margin:0 auto;padding:0 18px}
-.t{font-family:"Galmuri9","Galmuri11",monospace;color:var(--g);font-size:15px;letter-spacing:.02em}
-section{padding:clamp(40px,8vw,72px) 0;border-top:1px solid var(--line)}
-
-section,footer{position:relative;overflow:hidden;background:var(--bg);color:var(--ink)}
-section>.wrap,footer>.wrap{position:relative;z-index:1}
-.s1{--bg:#f6f7f8;--bg2:#fff;--ink:#15191d;--dim:#56606b;--line:#e1e4e8;--g:#1d7f4c;--gd:#9fcbb2}
-.s2{--bg:#ecedeb;--bg2:#f8f8f6;--ink:#1a1d1f;--dim:#5a6067;--line:#d6d8d6;--g:#2f6f4e;--gd:#9ab8a6}
-.s3{--bg:#dcd9d0;--bg2:#ebe8df;--ink:#211f1b;--dim:#5e5a51;--line:#c5c1b6;--g:#4b5e3a;--gd:#a2a88e}
-.s4{--bg:#2b2a27;--bg2:#36342f;--ink:#ecebe6;--dim:#aaa69b;--line:#4a4740;--g:#b9d98c;--gd:#5f6b4c}
-.s5{--bg:#151513;--bg2:#1f1e1b;--ink:#e8e7e2;--dim:#9a978e;--line:#33312c;--g:#8fcf8f;--gd:#3c5a3c}
-.s6{--bg:#0c0808;--bg2:#160e0e;--ink:#eadede;--dim:#a39191;--line:#3a2222;--g:#ff7a6a;--gd:#6b2a26}
-.s7{--bg:#070806;--bg2:#0d1510;--ink:#e6efe8;--dim:#8fa597;--line:#1c2a21;--g:#5cff9d;--gd:#1f6b40}
-.s1 .aff div,.s2 .aff div,.s3 .aff div{background:var(--line)}
-.stn{position:absolute;inset:0;pointer-events:none;z-index:0}
-.stn>div{position:absolute}.stn svg{display:block;width:100%;height:auto}
-.s1 .stn,.s2 .stn,.s3 .stn{mix-blend-mode:multiply}
-.drp{position:absolute;left:0;right:0;top:0;height:0;pointer-events:none;z-index:0;opacity:.85}
-.drp i{position:absolute;top:0;border-radius:0 0 99px 99px;background:linear-gradient(#6b3a1a,rgba(107,58,26,0))}
-.pin{position:absolute;right:max(16px,calc(50% - 600px));top:28px;z-index:1;pointer-events:none}
-.pi{font:20px/1.25 'Nanum Pen Script',cursive;color:#3a2e12;padding:14px 16px;width:128px;min-height:96px;box-shadow:0 6px 14px rgba(0,0,0,.18);transform:rotate(4deg)}
-.s3 .pi{transform:rotate(-6deg)}.s4 .pi{transform:rotate(9deg);opacity:.75;filter:saturate(.6)}
-@media(max-width:700px){.pin{top:12px;right:10px}.pi{width:96px;min-height:70px;font-size:16px;padding:10px}}
-.vig{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:var(--t,0);background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.6) 100%)}
-.s5 .t,.s6 .t{animation:flk 4s steps(1) infinite}
-@keyframes flk{0%,100%{opacity:1}47%{opacity:.35}48%{opacity:1}83%{opacity:.6}84%{opacity:1}}
-.band2{background:#3a332b;color:#cfc6b8;font-family:Jua,sans-serif;font-size:20px;padding:12px 0;white-space:nowrap;overflow:hidden}
-.band2 span{display:inline-block;animation:run 44s linear infinite}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.tc-blink{animation:tc-alert 1.6s steps(1) infinite}@keyframes tc-alert{50%{opacity:.55}}.tc-cursor{animation:tc-cur 1s steps(1) infinite}@keyframes tc-cur{50%{opacity:0}}.mimg{position:relative;margin:-2px -2px 10px;border-radius:8px;overflow:hidden;aspect-ratio:16/9;background:#000}
-.mimg img,.mpic img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
-.mimg i,.mpic i{position:absolute;left:8px;top:6px;font:11px 'Galmuri9',monospace;font-style:normal;color:#7dffb0;text-shadow:0 0 4px #000}
-.mpic{position:relative;aspect-ratio:1;max-width:180px;margin:0 auto 10px;border-radius:8px;overflow:hidden;background:#000;border:1px solid rgba(255,80,60,.4)}
-.mpic i{color:#ff5a4a}
-.mscan{display:flex;gap:10px;align-items:center;background:#04170c;border:1px solid rgba(92,255,157,.3);border-radius:6px;padding:6px 8px;margin-bottom:8px;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 1px,transparent 1px 3px)}
-.mscan img{width:32px;height:32px;image-rendering:pixelated;filter:drop-shadow(0 0 3px rgba(92,255,157,.6))}
-.mscan span{font:11px/1.4 'Galmuri9',monospace;color:#7dffb0;letter-spacing:.08em}.mscan small{color:#3fae6c;letter-spacing:0}
-.mpic.tr{border-color:rgba(92,255,157,.35)}.mpic.tr i{color:#7dffb0}.mpic .ico{position:absolute;right:6px;bottom:6px;width:26px;height:26px;image-rendering:pixelated;filter:drop-shadow(0 0 3px #000)}</style>
+<title>THE COMPANY · 리썰 컴퍼니 GM봇</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
-</head>
-<body>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#07090a;--pan:#0d1311;--line:#1f3328;--g:#5cff9d;--gd:#3fae6c;--a:#ffb347;--r:#ff4b3a;--ink:#e8efe9;--dim:#9db0a3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);z-index:50}
+img{max-width:100%}
+.pxi,.mimg img,.oimg img,.mon img,.hero img{image-rendering:pixelated}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+section{padding:88px 0}
+.lbl{display:inline-block;font:12px/1.4 "Galmuri11",monospace;letter-spacing:.08em;color:var(--g)}
+h2{font:700 30px/1.3 "Galmuri11",monospace;margin:10px 0 14px;letter-spacing:-.01em}
+h3{font-size:19px;line-height:1.4;margin:0}
+p{margin:0 0 10px}
+.lead{color:var(--dim);max-width:36em;margin-bottom:30px}
+.px{background:var(--pan);border:2px solid var(--line);clip-path:polygon(0 8px,8px 8px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px))}
+.btn{display:inline-block;font:700 15px/1 "Galmuri11",monospace;padding:15px 20px;color:#07090a;background:var(--a);text-decoration:none;box-shadow:4px 4px 0 #000;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--g);border:2px solid var(--g);box-shadow:4px 4px 0 #0a2a18}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+.dots{font-size:11px;color:var(--r);letter-spacing:1px;white-space:nowrap}
 
-<style>
-#chase{position:relative;height:560vh;background:#030303;overflow:visible!important;padding:0!important}
-.cs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#030303;color:#e9e4da}
-.cs-in{position:absolute;inset:0}
-.fr{position:absolute;left:50%;top:52%;width:92vw;height:80vh;border:2px solid rgba(150,160,150,.45);border-radius:6px;transform:translate(-50%,-50%) scale(.1);opacity:0;will-change:transform,opacity}
-.door{position:absolute;left:50%;top:52%;width:min(22vw,150px);aspect-ratio:3/5;transform:translate(-50%,-50%) scale(.12);background:linear-gradient(#fff9e8,#ffe2a8);box-shadow:0 0 60px 20px rgba(255,220,150,.35);border-radius:3px;will-change:transform}
-.door b{position:absolute;left:50%;top:-22%;transform:translateX(-50%);background:#0b3;color:#eaffea;font:700 11px/1.6 sans-serif;padding:0 6px;border-radius:2px;letter-spacing:.1em;box-shadow:0 0 12px #0f6}
-.lite{position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(circle at 50% 56%,transparent 0,transparent var(--r,20vmin),rgba(0,0,0,.93) calc(var(--r,20vmin) + 26vmin))}
-.red{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 18vmin 4vmin rgba(150,0,0,var(--red,0))}
-.beat{position:absolute;z-index:2;left:0;right:0;bottom:16vh;text-align:center;padding:0 20px;opacity:0;font:600 clamp(20px,4.6vw,34px)/1.35 "IBM Plex Sans KR",sans-serif;text-shadow:0 2px 12px #000}
-.beat.radio{color:#8fe8b0;font-family:"Galmuri9","Galmuri11",monospace;font-size:clamp(18px,4.2vw,28px);letter-spacing:.02em;text-shadow:2px 0 rgba(255,40,90,.65),-2px 0 rgba(0,200,255,.65),0 0 14px rgba(92,255,157,.45)}
-.beat.radio span{display:inline-block;position:relative;padding:4px 10px;background:repeating-linear-gradient(0deg,rgba(143,232,176,.12) 0 1px,transparent 1px 3px);animation:rj .2s steps(2) infinite,rf 2.6s steps(1) infinite}
-.beat.radio span::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 5px);mix-blend-mode:screen;animation:rn .12s steps(3) infinite}
-@keyframes rj{0%{transform:translate(0,0)}25%{transform:translate(1.2px,-.8px)}50%{transform:translate(-1px,.6px) skewX(-2deg)}75%{transform:translate(.6px,1px)}}
-@keyframes rf{0%,100%{opacity:1}33%{opacity:.4}34%{opacity:1}71%{opacity:.7}72%{opacity:1}}
-@keyframes rn{0%{background-position:0 0}50%{background-position:7px 0}100%{background-position:-4px 0}}
-.beat.big{font:400 clamp(64px,16vw,150px)/1 "Black Han Sans",sans-serif;bottom:34vh;color:#fff}
-.beat.small{font-size:15px;color:#9a9488;bottom:auto;top:9vh;font-family:"IBM Plex Mono",monospace;letter-spacing:.04em}
-.hint{position:absolute;left:0;right:0;bottom:5vh;text-align:center;color:#8a857b;font-size:14px;animation:hb 1.6s ease-in-out infinite}
-@keyframes hb{50%{transform:translateY(6px)}}
-.dist{position:absolute;right:20px;top:20px;font:700 15px "IBM Plex Mono",monospace;color:#ffb38a;opacity:0}
-.rad{position:absolute;left:20px;top:20px;width:86px;height:86px;border-radius:50%;border:1px solid #1f6b40;background:radial-gradient(circle,#06140b 0,#030806 70%);opacity:0}
-.rad i{position:absolute;width:7px;height:7px;border-radius:50%;margin:-3.5px 0 0 -3.5px;left:50%;top:50%}
-.rad .me{background:#5cff9d}.rad .it{background:#ff3b2f;box-shadow:0 0 8px #f33}
-.thump{position:absolute;font:400 clamp(40px,9vw,90px)/1 "Black Han Sans",sans-serif;color:rgba(255,70,50,.75);pointer-events:none;animation:th .9s ease-out forwards}
-@keyframes th{from{transform:scale(.6);opacity:1}to{transform:scale(1.25);opacity:0}}
-.dl,.dr{position:absolute;z-index:1;top:0;bottom:0;width:51%;background:#0b0c0b;border:0 solid #26261f;will-change:transform}
-.dl{left:0;transform:translateX(-101%);border-right-width:3px}.dr{right:0;transform:translateX(101%);border-left-width:3px}
-.skip{position:absolute;right:16px;bottom:16px;z-index:3;color:#8a857b;font-size:13px;text-decoration:none;border:1px solid #333;border-radius:99px;padding:8px 14px;min-height:36px}
-.skip:focus-visible{outline:2px solid #ff6a1a}
-@media (prefers-reduced-motion:reduce){.thump,.hint,.beat.radio span,.beat.radio span::after{animation:none}}
-</style>
-<section id="chase" aria-label="도주 인트로">
-  <div class="cs"><div class="cs-in" id="csIn">
-    <div id="frames"></div>
-    <div class="door" id="door"><b>EXIT</b></div>
-    <div class="lite" id="lite"></div>
-    <div class="red" id="red"></div>
-    <div class="rad" id="rad"><i class="me"></i><i class="it" id="blip"></i></div>
-    <div class="dist" id="dist">정문까지 120m</div>
-    <p class="beat small" data-a="0" data-b=".1">61-마치 · 시설 3층 · 23:41</p>
-    <p class="beat radio" data-a=".05" data-b=".18"><span data-t="『신입… 들려? 뒤에… 지직… ㅈ…』">『신입… 들려? 뒤에… 지직… ㅈ…』</span></p>
-    <p class="beat" data-a=".18" data-b=".3">뒤에서 뭔가 따라온다.</p>
-    <p class="beat radio" data-a=".3" data-b=".42"><span data-t="『빨간 점이 바로 뒤야. 뛰어. 지금.』">『빨간 점이 바로 뒤야. 뛰어. 지금.』</span></p>
-    <p class="beat big" data-a=".42" data-b=".54">뛰어.</p>
-    <p class="beat" data-a=".54" data-b=".68">숨이 차오른다. 손전등이 깜빡인다.</p>
-    <p class="beat radio" data-a=".68" data-b=".8"><span data-t="『문 열어 놨어! 10초!』">『문 열어 놨어! 10초!』</span></p>
-    <p class="beat" data-a=".8" data-b=".89">거의 다 왔어—</p>
-    <p class="beat big" data-a=".89" data-b=".95">문 닫아!!</p>
-    <p class="beat big" data-a=".955" data-b="1.1" style="color:#d8d2c4">철컥.</p>
-    <div class="dl" id="dl"></div><div class="dr" id="dr"></div>
-    <p class="hint" id="hint">↓ 스크롤해서 도망치세요</p>
-  </div><a class="skip" href="#hero">건너뛰기</a></div>
-</section>
-<style>
-.hero{background:#fff;color:#15191d;padding:28px 0 0;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:#ffe6d6}
-.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px;align-items:center;min-height:560px}
-.hk{display:inline-block;background:#ff6a1a;color:#fff;font-weight:600;font-size:14px;padding:5px 12px;border-radius:99px}
-.hero h1{font-family:Jua,"IBM Plex Sans KR",sans-serif;font-size:clamp(40px,7vw,76px);line-height:1.08;margin:16px 0 0;color:#15191d}
-.hero h1 em{font-style:normal;color:#ff6a1a}
-.sub{font-size:18px;margin:16px 0 20px;max-width:30em;color:#3d4650}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.facts li{background:#f1f3f5;color:#2b333b;padding:6px 12px;border-radius:99px;font-size:14px}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.cta a{min-height:46px;display:inline-flex;align-items:center;padding:0 20px;border-radius:99px;font-weight:600;text-decoration:none}
-.cta a:first-child{background:#15191d;color:#fff}.cta a:last-child{border:2px solid #15191d;color:#15191d}
-.cta a:focus-visible{outline:3px solid #ff6a1a;outline-offset:2px}
-.idw{justify-self:center;width:min(330px,100%);position:relative;padding-top:70px}
-.lan{position:absolute;left:50%;top:0;width:34px;height:96px;margin-left:-17px;background:repeating-linear-gradient(0deg,#ff6a1a 0 10px,#ff8a46 10px 20px);border-radius:4px}
-.idc{position:relative;background:#fff;border-radius:16px;box-shadow:0 18px 50px rgba(20,25,30,.16),0 0 0 1px #e6e8eb;overflow:hidden;transform:rotate(-3deg)}
-.idh{background:#ff6a1a;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;font-weight:600;font-size:14px}
-.idb{padding:16px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px}
-.idp{width:92px;height:112px;border-radius:8px;background:#eef1f4;display:grid;place-items:center}
-.idf{font-size:13px;color:#56606b;line-height:1.7}.idf b{color:#15191d;font-weight:600}
-.idt{padding:0 16px 14px}.idt small{color:#8a939d;font-size:12px}
-.mates{display:flex;margin-top:6px}.mates img{width:42px;height:42px;border-radius:50%;border:3px solid #fff;margin-right:-8px;object-fit:cover}
-.idfine{border-top:1px dashed #e1e4e8;padding:8px 16px;font-size:11px;color:#9aa3ad}
-.smile{position:absolute;right:-12px;bottom:-18px;width:64px;height:64px;border-radius:50%;background:#ffd23f;display:grid;place-items:center;font:28px/1 Jua,sans-serif;color:#15191d;transform:rotate(12deg);box-shadow:0 6px 16px rgba(0,0,0,.12)}
-.band{background:#ff6a1a;color:#fff;font-family:Jua,sans-serif;font-size:20px;padding:12px 0;margin-top:36px;white-space:nowrap;overflow:hidden}
-.band span{display:inline-block;animation:run 30s linear infinite}
-@keyframes run{to{transform:translateX(-50%)}}
-@media(max-width:860px){.hgrid{grid-template-columns:1fr;min-height:0}.idw{order:-1;width:min(290px,86%)}}
-</style>
-<header class="hero" id="hero">
-  <div class="wrap hgrid">
-    <div>
-      <span class="hk">THE COMPANY · 신규 직원 온보딩 가이드</span>
-      <h1>어서 오세요!<br>우리 회사에 오신 걸<br><em>환영해요</em> :)</h1>
-      <p class="sub">매일매일이 새로운 기회! 든든한 동료 넷, 근무지 열두 곳, 목표는 딱 하나, 할당량이에요. 걱정 마세요. 회사는 여러분을 믿으니까요. 진짜로요.</p>
-      <ul class="facts"><li>미남 크루 4인</li><li>위성 12곳 선택</li><li>인벤토리 연동</li><li>엔딩 6종</li><li>괴물 31종</li><li>관전 모드</li></ul>
-      <div class="cta"><a href="files/THE-COMPANY-card.png" download>입사하기 · 봇 카드 받기</a><a href="#crew">온보딩 둘러보기</a></div>
-    </div>
-    <div class="idw">
-      <div class="lan"></div>
-      <div class="idc">
-        <div class="idh"><span>THE COMPANY</span><span>신규 직원</span></div>
-        <div class="idb">
-          <div class="idp"><svg width="56" height="64" viewBox="0 0 56 64" aria-hidden="true"><circle cx="28" cy="20" r="14" fill="#c9d0d7"/><path d="M2 64c2-16 12-24 26-24s24 8 26 24z" fill="#c9d0d7"/></svg></div>
-          <div class="idf">이름 <b>나</b><br>사원번호 <b>#0001</b><br>첫 근무지 <b>41-익스페리멘테이션</b><br>첫 할당량 <b>130</b></div>
-        </div>
-        <div class="idt"><small>함께 일할 동료</small><div class="mates"><img src="img/ray.jpg" alt="레이"><img src="img/silas.jpg" alt="사일러스"><img src="img/finn.jpg" alt="핀"><img src="img/noah.jpg" alt="노아"></div></div>
-        <div class="idfine">사원증은 퇴사할 때 회수해요. 잃어버려도 회수해요.</div>
-      </div>
-      <div class="smile">:)</div>
-    </div>
-  </div>
-  <div class="band"><span>오늘도 안전 제일! · 할당량은 여러분을 믿어요 · 웃으면서 일해요 · 우리 회사는 가족이에요 · 야근 수당은 없어요 · 오늘도 안전 제일! · 할당량은 여러분을 믿어요 · 웃으면서 일해요 · 우리 회사는 가족이에요 · 야근 수당은 없어요 ·&nbsp;</span></div>
-</header>
+/* chase */
+#chase{height:420vh;position:relative;background:#000}
+#chase .st{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#chase .cor{position:absolute;inset:0;background:url(img/corridor.png) center/cover no-repeat;image-rendering:pixelated;transform-origin:50% 48%}
+#chase .vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 25%,rgba(0,0,0,.92) 75%)}
+#chase .red{position:absolute;inset:0;background:rgba(255,30,20,.0);mix-blend-mode:multiply}
+#chase .txt{position:relative;text-align:center;padding:0 22px;max-width:640px}
+.radio{display:block;font:17px/2 "Galmuri9",monospace;color:#8fe8b0;text-shadow:2px 0 rgba(255,40,90,.6),-2px 0 rgba(0,200,255,.6);opacity:0;transition:opacity .35s;margin:4px 0}
+.radio.on{opacity:1}
+.big{font:700 clamp(44px,13vw,84px)/1.1 "Galmuri11",monospace;color:#fff;opacity:0;transition:opacity .3s}
+.big.on{opacity:1}
+.skip{position:absolute;bottom:22px;right:20px;font:12px "Galmuri11",monospace;color:#6f8a77;text-decoration:none}
+.door{position:absolute;top:0;bottom:0;width:51%;background:#0b0d0c;border:2px solid #1d2420;transition:transform .5s steps(6)}
+.door.l{left:0;transform:translateX(-102%)} .door.r{right:0;transform:translateX(102%)}
+.shut .door{transform:none}
+.clank{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 34px "Galmuri11",monospace;color:#d8d2c4;opacity:0;z-index:3;transition:opacity .2s}
+.shut .clank{opacity:1}
+.shake{animation:sh .12s steps(2) infinite}
+@keyframes sh{50%{transform:translate(3px,-2px)}}
 
-<style>
-.crew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:32px}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
-.ph{position:relative;min-height:300px;background:linear-gradient(160deg,var(--c) -40%,#050806 70%);display:grid;place-items:center;overflow:hidden}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.ph b{font-family:"Black Han Sans";font-size:110px;color:var(--c);opacity:.35}
-.ph i{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-style:normal;font-size:12px;color:var(--dim)}
-.info{padding:20px 18px;display:flex;flex-direction:column;gap:10px}
-.nick{color:var(--c);font-size:14px;font-weight:600}
-.info h3{font-size:30px}
-.role{color:var(--dim);font-size:14px;margin:0}
-.info p{margin:0;font-size:15px}
-.q{border-left:3px solid var(--c);padding-left:10px;font-style:italic;color:var(--ink)}
-.sec{font-size:14px;color:var(--dim)}
-.sec strong{color:var(--o);font-weight:600}
-.aff{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);margin-top:auto}
-.aff div{flex:1;height:6px;background:#1a241e;border-radius:3px;overflow:hidden}
-.aff div span{display:block;height:100%;background:var(--c)}
-@media(max-width:1100px){.card{grid-template-columns:1fr}.ph{aspect-ratio:1/1;min-height:0}}
-@media(max-width:760px){.crew{grid-template-columns:1fr}.card{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}.ph{aspect-ratio:auto;min-height:100%}}
-@media(max-width:560px){.card{grid-template-columns:1fr}.ph{aspect-ratio:1/1;min-height:0}}
-</style>
-<section id="crew" class="s1"><div class="stn" aria-hidden="true"><div style="left:84%;top:1%;width:min(170px,13.1vw);transform:rotate(0deg);opacity:1"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="74" fill="none" stroke="#7a4a1e" stroke-width="5.4" opacity=".35" stroke-dasharray="300 18 90 12"/><circle cx="100" cy="100" r="66" fill="none" stroke="#7a4a1e" stroke-width="2" opacity=".18"/></svg></div></div>
-  <div class="wrap">
-    <p class="t">온보딩 1단계 · 동료 소개 :D</p>
-    <h2>같이 일할 동료들이에요!</h2>
-    <p style="color:var(--dim);max-width:40em">다들 성실하고 착한 사람들이에요. 방호복은 똑같이 주황색인데, 입는 법도 나를 대하는 법도 제각각이에요. 호감도는 사람마다 따로 오르내리고, 어느 선을 넘으면 숨겨 둔 얘기가 풀려요.</p>
-    <div class="crew" id="crewList"></div>
-  </div>
-</section>
+/* hero */
+.hero{position:relative;padding:0;background:#05060c}
+.hero .scene{position:relative}
+.hero .scene img{display:block;width:100%;height:min(62vh,560px);object-fit:cover;object-position:50% 70%}
+.hero .scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,12,0) 40%,var(--bg) 100%)}
+.hero .inner{position:relative;margin-top:-120px;z-index:2;padding-bottom:70px}
+.stamp{width:150px;display:block;margin-bottom:6px;filter:drop-shadow(3px 3px 0 #000)}
+.hero h1{font:700 clamp(38px,10vw,64px)/1.05 "Galmuri11",monospace;margin:0 0 12px;color:#fff;text-shadow:4px 4px 0 #000}
+.hero .tl{font-size:18px;color:#d9e6dc;max-width:30em}
+.quota{display:inline-block;margin:18px 0 22px;font:14px/1.6 "Galmuri11",monospace;color:var(--a);border:2px dashed rgba(255,179,71,.5);padding:8px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.chips li{font:12px/1 "Galmuri11",monospace;color:var(--g);border:1px solid #2b4a37;background:#0b1510;padding:8px 10px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
 
-<style>
-.rel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
-.rmap{display:block;width:100%;max-width:640px;margin:28px auto 8px;font-family:"IBM Plex Sans KR",sans-serif}
-.rmap image[href=""]{display:none}
-.r{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:16px}
-.r b{font-family:"Black Han Sans";font-size:20px;font-weight:400}
-.r b em{font-style:normal;color:var(--o);margin:0 6px}
-.r p{margin:6px 0 0;color:var(--dim);font-size:15px}
-@media(max-width:640px){.rel{grid-template-columns:1fr}}
-</style>
-<section id="rel" class="s2"><div class="stn" aria-hidden="true"><div style="left:4%;top:74%;width:min(150px,11.5vw);transform:rotate(0deg);opacity:1"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="74" fill="none" stroke="#7a4a1e" stroke-width="5.7" opacity=".35" stroke-dasharray="300 18 90 12"/><circle cx="100" cy="100" r="66" fill="none" stroke="#7a4a1e" stroke-width="2" opacity=".18"/></svg></div><div style="left:78%;top:8%;width:min(130px,10.0vw);transform:rotate(20deg);opacity:1"><svg viewBox="0 0 200 200" aria-hidden="true" style="opacity:.16"><ellipse cx="100" cy="100" rx="12" ry="16" fill="none" stroke="#3a3a3a" stroke-width="2.2" stroke-dasharray="10 6"/><ellipse cx="100" cy="100" rx="19" ry="25" fill="none" stroke="#3a3a3a" stroke-width="2.2" stroke-dasharray="13 6"/><ellipse cx="100" cy="100" rx="26" ry="34" fill="none" stroke="#3a3a3a" stroke-width="2.2" stroke-dasharray="16 6"/><ellipse cx="100" cy="100" rx="33" ry="43" fill="none" stroke="#3a3a3a" stroke-width="2.2" stroke-dasharray="19 6"/><ellipse cx="100" cy="100" rx="40" ry="52" fill="none" stroke="#3a3a3a" stroke-width="2.2" stroke-dasharray="22 6"/><ellipse cx="100" cy="100" rx="47" ry="61" fill="none" stroke="#3a3a3a" stroke-width="2.2" stroke-dasharray="25 6"/><ellipse cx="100" cy="100" rx="54" ry="70" fill="none" stroke="#3a3a3a" stroke-width="2.2" stroke-dasharray="28 6"/><ellipse cx="100" cy="100" rx="61" ry="79" fill="none" stroke="#3a3a3a" stroke-width="2.2" stroke-dasharray="31 6"/><ellipse cx="100" cy="100" rx="68" ry="88" fill="none" stroke="#3a3a3a" stroke-width="2.2" stroke-dasharray="34 6"/></svg></div></div><div class="pin"><div class="pi" style="background:#ffe36e">팀워크 최고!! :)</div></div>
-  <div class="wrap">
-    <p class="t">온보딩 2단계 · 조직 문화 :)</p>
-    <h2>가족 같은 팀 분위기</h2>
-    <svg class="rmap" viewBox="0 0 640 600" role="img" aria-label="크루 관계도"><defs><clipPath id="cp-ray"><circle cx="130" cy="160" r="58"/></clipPath><clipPath id="cp-finn"><circle cx="510" cy="160" r="58"/></clipPath><clipPath id="cp-noah"><circle cx="130" cy="470" r="58"/></clipPath><clipPath id="cp-silas"><circle cx="510" cy="470" r="58"/></clipPath></defs><line x1="130" y1="160" x2="510" y2="160" stroke="#ffc94a" stroke-width="3" opacity=".85"/><rect x="243.0" y="141.0" width="154" height="38" rx="19" style="fill:var(--bg)" stroke="#ffc94a"/><text x="320.0" y="167.0" text-anchor="middle" fill="#ffc94a" font-size="20" font-weight="600">소음 2인조</text><line x1="510" y1="160" x2="510" y2="470" stroke="#ffc94a" stroke-width="3" opacity=".85"/><rect x="443.5" y="296.0" width="133" height="38" rx="19" style="fill:var(--bg)" stroke="#ffc94a"/><text x="510.0" y="322.0" text-anchor="middle" fill="#ffc94a" font-size="20" font-weight="600">형과 동생</text><line x1="510" y1="470" x2="130" y2="470" stroke="#ff4b3a" stroke-width="3" stroke-dasharray="10 8" opacity=".85"/><rect x="285.0" y="451.0" width="70" height="38" rx="19" style="fill:var(--bg)" stroke="#ff4b3a"/><text x="320.0" y="477.0" text-anchor="middle" fill="#ff4b3a" font-size="20" font-weight="600">불신</text><line x1="130" y1="470" x2="130" y2="160" stroke="#ff6a1a" stroke-width="3" stroke-dasharray="4 6" opacity=".85"/><rect x="53.0" y="296.0" width="154" height="38" rx="19" style="fill:var(--bg)" stroke="#ff6a1a"/><text x="130.0" y="322.0" text-anchor="middle" fill="#ff6a1a" font-size="20" font-weight="600">권한 신경전</text><line x1="320" y1="315" x2="130" y2="160" stroke="#3d5245" stroke-width="2" stroke-dasharray="2 6"/><text x="203.0" y="243.5" text-anchor="middle" fill="#ff7a9a" font-size="19">♥40</text><line x1="320" y1="315" x2="510" y2="160" stroke="#3d5245" stroke-width="2" stroke-dasharray="2 6"/><text x="437.0" y="243.5" text-anchor="middle" fill="#ff7a9a" font-size="19">♥60</text><line x1="320" y1="315" x2="130" y2="470" stroke="#3d5245" stroke-width="2" stroke-dasharray="2 6"/><text x="203.0" y="398.5" text-anchor="middle" fill="#ff7a9a" font-size="19">♥15</text><line x1="320" y1="315" x2="510" y2="470" stroke="#3d5245" stroke-width="2" stroke-dasharray="2 6"/><text x="437.0" y="398.5" text-anchor="middle" fill="#ff7a9a" font-size="19">♥25</text><circle cx="320" cy="315" r="42" fill="#ff6a1a"/><text x="320" y="323" text-anchor="middle" fill="#170a02" font-size="24" font-family="Black Han Sans">YOU</text><circle cx="130" cy="160" r="62" fill="#0d1510" stroke="#5cff9d" stroke-width="4"/><text x="130" y="182" text-anchor="middle" fill="#5cff9d" opacity=".5" font-size="64" font-family="Black Han Sans">R</text><image data-k="ray" x="72" y="102" width="116" height="116" clip-path="url(#cp-ray)" preserveAspectRatio="xMidYMin slice" href=""/><text x="130" y="60" text-anchor="middle" style="fill:var(--ink)" font-size="26" font-family="Black Han Sans">레이</text><text x="130" y="84" text-anchor="middle" fill="#5cff9d" font-size="16">무전 너머의 목소리</text><circle cx="510" cy="160" r="62" fill="#0d1510" stroke="#ffc94a" stroke-width="4"/><text x="510" y="182" text-anchor="middle" fill="#ffc94a" opacity=".5" font-size="64" font-family="Black Han Sans">F</text><image data-k="finn" x="452" y="102" width="116" height="116" clip-path="url(#cp-finn)" preserveAspectRatio="xMidYMin slice" href=""/><text x="510" y="60" text-anchor="middle" style="fill:var(--ink)" font-size="26" font-family="Black Han Sans">핀</text><text x="510" y="84" text-anchor="middle" fill="#ffc94a" font-size="16">대형견</text><circle cx="130" cy="470" r="62" fill="#0d1510" stroke="#a9c7ff" stroke-width="4"/><text x="130" y="492" text-anchor="middle" fill="#a9c7ff" opacity=".5" font-size="64" font-family="Black Han Sans">N</text><image data-k="noah" x="72" y="412" width="116" height="116" clip-path="url(#cp-noah)" preserveAspectRatio="xMidYMin slice" href=""/><text x="130" y="570" text-anchor="middle" style="fill:var(--ink)" font-size="26" font-family="Black Han Sans">노아</text><text x="130" y="594" text-anchor="middle" fill="#a9c7ff" font-size="16">정체불명의 냉미남</text><circle cx="510" cy="470" r="62" fill="#0d1510" stroke="#b8c4cc" stroke-width="4"/><text x="510" y="492" text-anchor="middle" fill="#b8c4cc" opacity=".5" font-size="64" font-family="Black Han Sans">S</text><image data-k="silas" x="452" y="412" width="116" height="116" clip-path="url(#cp-silas)" preserveAspectRatio="xMidYMin slice" href=""/><text x="510" y="570" text-anchor="middle" style="fill:var(--ink)" font-size="26" font-family="Black Han Sans">사일러스</text><text x="510" y="594" text-anchor="middle" fill="#b8c4cc" font-size="16">등 뒤의 벽</text></svg>
-    <div class="rel">
-      <div class="r"><b>레이<em>↔</em>노아</b><p>터미널 권한 갖고 신경전. 레이는 솔직히 노아가 무섭다.</p></div>
-      <div class="r"><b>사일러스<em>↔</em>핀</b><p>형 동생 같은 사이. 핀이 사고 치면 사일러스가 말없이 수습한다.</p></div>
-      <div class="r"><b>노아<em>↔</em>사일러스</b><p>서로 안 믿는다. 사일러스는 노아를 '회사 개'라고 부름.</p></div>
-      <div class="r"><b>레이<em>↔</em>핀</b><p>함선 소음 담당 2인조. 무전이 조용할 날이 없다.</p></div>
-    </div>
-    <p style="margin-top:18px;color:var(--dim)">나랑은 우정이든 신뢰든 라이벌이든 로맨스든, 어느 쪽으로든 갈 수 있어요. 봇이 먼저 서두르진 않아요.</p>
-  </div>
-</section>
+/* crew */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.crew{padding:22px;border-color:color-mix(in srgb,var(--c) 40%,#1f3328)}
+.crew-top{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.crew-top img{width:92px;height:92px;object-fit:cover;flex:none;border:3px solid var(--c);box-shadow:4px 4px 0 #000}
+.crew .lbl{color:var(--c)}
+.crew .sub{color:var(--dim);font-size:14px;margin:2px 0 0}
+.crew p{font-size:15px;color:#c9d6cc}
+blockquote{margin:12px 0;padding:2px 0 2px 12px;border-left:3px solid var(--c,var(--g));font-size:15px;color:#fff}
+.secret{font-size:14px!important;color:var(--dim)!important}
+.secret b{color:var(--a);margin-right:6px;font-weight:700}
+.aff{display:flex;align-items:center;gap:10px;margin-top:12px;font:12px "Galmuri11",monospace;color:var(--dim)}
+.seg{display:flex;gap:3px;flex:1}
+.seg i{flex:1;height:9px;background:#18241d}
+.seg i.on{background:var(--c);box-shadow:0 0 6px var(--c)}
+.pairs{display:grid;gap:12px;margin-top:34px}
+.pair{padding:16px 18px}
+.pn{font:700 16px "Galmuri11",monospace;margin-bottom:6px}
+.pn em{font-style:normal;color:var(--dim);margin:0 10px}
+.pair p{margin:0;font-size:15px;color:var(--dim)}
+.note{margin-top:22px;color:var(--dim);font-size:15px}
 
-<style>
-.sys{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
-.loop{display:grid;gap:10px}
-.st{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:14px}
-.st span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--o);color:#170a02;font-family:"Black Han Sans";font-size:18px}
-.st.bad span{background:#ff4b3a}
-.st h3{font-size:19px}
-.st p{margin:2px 0 0;font-size:14px;color:var(--dim)}
-pre.stat{margin:0;background:#020503;border:1px solid var(--gd);border-radius:8px;padding:16px;font:19px/1.35 VT323,monospace;color:var(--g);overflow-x:auto;box-shadow:0 0 30px rgba(92,255,157,.08)}
-@media(max-width:860px){.sys{grid-template-columns:1fr}}
-</style>
-<section id="system" class="s3"><div class="stn" aria-hidden="true"><div style="left:86%;top:0%;width:min(180px,13.8vw);transform:rotate(0deg);opacity:1"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="74" fill="none" stroke="#7a4a1e" stroke-width="7.4" opacity=".35" stroke-dasharray="300 18 90 12"/><circle cx="100" cy="100" r="66" fill="none" stroke="#7a4a1e" stroke-width="2" opacity=".18"/></svg></div><div style="left:90%;top:6%;width:min(150px,11.5vw);transform:rotate(0deg);opacity:0.8"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="74" fill="none" stroke="#7a4a1e" stroke-width="6.0" opacity=".35" stroke-dasharray="300 18 90 12"/><circle cx="100" cy="100" r="66" fill="none" stroke="#7a4a1e" stroke-width="2" opacity=".18"/></svg></div><div style="left:-6%;top:60%;width:min(300px,23.1vw);transform:rotate(0deg);opacity:0.18"><svg viewBox="-60 -60 320 320" aria-hidden="true" style="overflow:visible"><defs><filter id="gb8" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter></defs><path d="M154.2,91.5 Q173.0,100.0 154.9,108.8 Q136.7,117.7 138.0,133.5 Q139.3,149.3 124.0,143.7 Q108.7,138.2 99.3,141.2 Q89.9,144.3 71.7,151.2 Q53.6,158.2 57.0,138.6 Q60.4,119.1 49.9,109.5 Q39.3,100.0 45.5,88.4 Q51.7,76.7 59.2,67.5 Q66.7,58.3 77.2,52.3 Q87.8,46.4 98.7,52.1 Q109.6,57.8 126.0,52.3 Q142.4,46.9 138.9,64.9 Q135.4,82.9 154.2,91.5Z" fill="#4a3f33" filter="url(#gb8)"/></svg></div><div style="left:38%;top:90%;width:min(150px,11.5vw);transform:rotate(0deg);opacity:1"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="74" fill="none" stroke="#7a4a1e" stroke-width="6.4" opacity=".35" stroke-dasharray="300 18 90 12"/><circle cx="100" cy="100" r="66" fill="none" stroke="#7a4a1e" stroke-width="2" opacity=".18"/></svg></div></div><div class="pin"><div class="pi" style="background:#ffd98a">야근 3일째<br>할당량… :|</div></div>
-  <div class="wrap">
-    <p class="t">온보딩 3단계 · 업무 안내 :|</p>
-    <h2>업무는 간단해요. 3일 안에 할당량만 채우면 돼요</h2>
-    <div class="sys">
-      <div class="loop">
-        <div class="st"><span>1</span><div><h3>위성에 착륙</h3><p>오전 8시 착륙. 터미널에서 위성 고르고, 크레딧으로 장비 사기.</p></div></div>
-        <div class="st"><span>2</span><div><h3>시설에서 고철 줍기</h3><p>어두운 시설 안에서 고철을 주워요. 괴물은 원작 규칙대로 움직이고, 덮치기 전엔 꼭 낌새가 있어요.</p></div></div>
-        <div class="st"><span>3</span><div><h3>자정 전에 복귀</h3><p>자정이 되면 배는 알아서 떠요. 밖에 있으면 그대로 두고 가요.</p></div></div>
-        <div class="st"><span>4</span><div><h3>마감일에 팔기</h3><p>71-고르디온 회사 건물에서 팔아서 목표 금액을 채워요. 벨은 적당히 치세요.</p></div></div>
-        <div class="st bad"><span>✕</span><div><h3>못 채우면 해고</h3><p>할당량 못 채우면 크루 전원 에어록 밖으로.</p></div></div>
-      </div>
-      <div>
-        <p class="t" style="margin-top:0">매 응답 끝에 뜨는 상태창 · 주운 건 바로 인벤토리로</p>
-<div style="max-width:440px;margin:0 auto;display:flex;justify-content:space-between;gap:8px;background:#0b120e;border:1px solid #5cff9d;border-radius:8px;padding:6px 12px;font-family:sans-serif;font-size:12.5px;color:#d7e6dc;"><span><b style="color:#5cff9d;">＋</b> 머그컵</span><span style="color:#8fa597;">₡24 · 5lb · 슬롯 2</span></div><div style="max-width:470px;margin:16px auto 0;border-radius:14px;padding:9px;background:linear-gradient(145deg,#2a2e2b,#121513);box-shadow:0 10px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);"><div class="tc-crt" style="font-family:'Galmuri9','Galmuri11','DungGeunMo','IBM Plex Mono',Consolas,monospace;position:relative;border-radius:8px;padding:12px 14px 10px;color:#7dffb0;font-size:12px;line-height:1.6;text-shadow:0 0 5px rgba(92,255,157,.55);background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 40%,#08301a 0%,#031109 70%,#010603 100%);box-shadow:inset 0 0 28px rgba(0,0,0,.85),inset 0 0 2px rgba(92,255,157,.4);"><div style="display:flex;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:.06em;border-bottom:1px solid rgba(92,255,157,.35);padding-bottom:5px;"><span>▣ COMPANY OS · SHIP TERMINAL</span><span style="color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);white-space:nowrap;">Q1·D-3·09:35</span></div><div style="margin-top:6px;font-size:11.5px;"><span style="color:#3fae6c;text-shadow:none;">&gt; ORBIT</span> 41-익스페리멘테이션 <span style="color:#3fae6c;text-shadow:none;">· WX</span> 맑음 <span style="color:#3fae6c;text-shadow:none;">· LOC</span> 시설 1층 정문 홀</div><div style="font-size:11.5px;"><span style="color:#3fae6c;text-shadow:none;">&gt; CLUE</span> <span style="color:#c9a6ff;text-shadow:0 0 5px rgba(201,166,255,.6);">◈ —</span> <span style="color:#3fae6c;text-shadow:none;">· TASK</span> 표본 스캔: 스네어 플리</div><div style="border:1px solid rgba(92,255,157,.35);border-radius:4px;padding:6px 9px 7px;margin-top:9px;position:relative;"><span style="position:absolute;top:-8px;left:8px;background:#04170c;padding:0 5px;font-size:10px;letter-spacing:.12em;color:#3fae6c;text-shadow:none;">QUOTA</span><div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:20px;color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);">0<span style="font-size:12px;"> / 130</span></span><span style="font-size:11px;">SHIP ₡24 · CR 45</span></div><div style="height:9px;margin:4px 0 2px;background:repeating-linear-gradient(90deg,rgba(92,255,157,.10) 0 7px,transparent 7px 9px);"><div style="height:9px;width:0%;background:repeating-linear-gradient(90deg,#ffb347 0 7px,transparent 7px 9px);box-shadow:0 0 6px #ffb347;"></div></div></div><div style="border:1px solid rgba(92,255,157,.35);border-radius:4px;padding:6px 9px 7px;margin-top:9px;position:relative;"><span style="position:absolute;top:-8px;left:8px;background:#04170c;padding:0 5px;font-size:10px;letter-spacing:.12em;color:#3fae6c;text-shadow:none;">OPERATOR</span><div style="display:flex;justify-content:space-between;"><span>나</span><span>HP 92</span></div><div style="height:9px;margin:4px 0 2px;background:repeating-linear-gradient(90deg,rgba(92,255,157,.10) 0 7px,transparent 7px 9px);"><div style="height:9px;width:92%;background:repeating-linear-gradient(90deg,#5cff9d 0 7px,transparent 7px 9px);box-shadow:0 0 6px #5cff9d;"></div></div><div style="font-size:11px;color:#3fae6c;text-shadow:none;">STA 여유 · FEAR 30 · WT 9lb</div><div><span style="display:inline-block;min-width:23%;box-sizing:border-box;border:1px solid rgba(92,255,157,.4);border-radius:3px;padding:2px 5px;margin:3px 2% 0 0;font-size:11px;"><span style="color:#3fae6c;text-shadow:none;">1</span> 손전등 🔋95%</span><span style="display:inline-block;min-width:23%;box-sizing:border-box;border:1px solid rgba(92,255,157,.4);border-radius:3px;padding:2px 5px;margin:3px 2% 0 0;font-size:11px;"><span style="color:#3fae6c;text-shadow:none;">2</span> 머그컵 ₡24</span><span style="display:inline-block;min-width:23%;box-sizing:border-box;border:1px solid rgba(92,255,157,.4);border-radius:3px;padding:2px 5px;margin:3px 2% 0 0;font-size:11px;"><span style="color:#3fae6c;text-shadow:none;">3</span> —</span><span style="display:inline-block;min-width:23%;box-sizing:border-box;border:1px solid rgba(92,255,157,.4);border-radius:3px;padding:2px 5px;margin:3px 2% 0 0;font-size:11px;"><span style="color:#3fae6c;text-shadow:none;">4</span> —</span><span style="display:inline-block;border:1px solid rgba(255,179,71,.6);border-radius:3px;padding:2px 5px;margin-top:3px;font-size:11px;color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);">UTIL 없음</span></div></div><div style="border:1px solid rgba(92,255,157,.35);border-radius:4px;padding:6px 9px 7px;margin-top:9px;position:relative;"><span style="position:absolute;top:-8px;left:8px;background:#04170c;padding:0 5px;font-size:10px;letter-spacing:.12em;color:#3fae6c;text-shadow:none;">CREW BIO-MONITOR</span><div style="display:flex;gap:8px;align-items:baseline;padding:2px 0;border-top:1px dashed rgba(92,255,157,.18);"><span style="color:#5cff9d;text-shadow:0 0 5px #5cff9d;min-width:5.4em;">■ 레이</span><span style="min-width:4.6em;">HP 100</span><span style="flex:1;color:#3fae6c;text-shadow:none;">터미널</span><span style="color:#ff8fb0;text-shadow:0 0 5px rgba(255,120,160,.6);">♥40</span></div><div style="display:flex;gap:8px;align-items:baseline;padding:2px 0;border-top:1px dashed rgba(92,255,157,.18);"><span style="color:#b8c4cc;text-shadow:0 0 5px #b8c4cc;min-width:5.4em;">■ 사일러스</span><span style="min-width:4.6em;">HP 100</span><span style="flex:1;color:#3fae6c;text-shadow:none;">정문 앞 · 외부 경계</span><span style="color:#ff8fb0;text-shadow:0 0 5px rgba(255,120,160,.6);">♥25</span></div><div style="display:flex;gap:8px;align-items:baseline;padding:2px 0;border-top:1px dashed rgba(92,255,157,.18);"><span style="color:#ffc94a;text-shadow:0 0 5px #ffc94a;min-width:5.4em;">■ 핀</span><span style="min-width:4.6em;">HP 100</span><span style="flex:1;color:#3fae6c;text-shadow:none;">바로 뒤 · 큰 볼트 운반</span><span style="color:#ff8fb0;text-shadow:0 0 5px rgba(255,120,160,.6);">♥62</span></div><div style="display:flex;gap:8px;align-items:baseline;padding:2px 0;border-top:1px dashed rgba(92,255,157,.18);"><span style="color:#a9c7ff;text-shadow:0 0 5px #a9c7ff;min-width:5.4em;">■ 노아</span><span style="min-width:4.6em;">HP 100</span><span style="flex:1;color:#3fae6c;text-shadow:none;">비상구 쪽</span><span style="color:#ff8fb0;text-shadow:0 0 5px rgba(255,120,160,.6);">♥15</span></div></div><div class="tc-blink" style="margin-top:9px;border:1px solid rgba(255,179,71,.55);background:rgba(255,150,40,.08);border-radius:3px;padding:5px 8px;color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);">!! 천장에서 딸깍거리는 소리.</div><div style="display:flex;justify-content:space-between;margin-top:6px;font-size:10.5px;color:#3fae6c;text-shadow:none;"><span>LOG ☠ 없음</span><span class="tc-cursor">█</span></div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
+/* work */
+.steps{display:grid;gap:12px;counter-reset:s;margin-bottom:40px}
+.step{display:flex;gap:14px;align-items:flex-start;padding:16px 18px}
+.step .n{flex:none;width:34px;height:34px;display:grid;place-items:center;font:700 15px "Galmuri11",monospace;background:var(--a);color:#000;box-shadow:3px 3px 0 #000}
+.step.bad .n{background:var(--r);color:#fff}
+.step h3{font-size:17px;margin-bottom:2px}
+.step p{margin:0;font-size:15px;color:var(--dim)}
+.screen{margin:8px 0 10px}
+.cap{font:12px "Galmuri11",monospace;color:var(--gd);text-align:center;margin-top:10px}
 
-<style>
-.mi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
-.pts{display:grid;gap:12px}
-.pt{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--o);border-radius:8px;padding:14px 16px}
-.pt h3{font-size:20px}
-.pt p{margin:4px 0 0;font-size:15px;color:var(--dim)}
-.qr{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.qr span{border:1px solid var(--gd);border-radius:6px;padding:4px 10px;font-size:13px;color:var(--g)}
-@media(max-width:860px){.mi{grid-template-columns:1fr}}
-</style>
-<section id="map" class="s4"><div class="stn" aria-hidden="true"><div style="left:-8%;top:24%;width:min(380px,29.2vw);transform:rotate(0deg);opacity:0.35"><svg viewBox="-60 -60 320 320" aria-hidden="true" style="overflow:visible"><defs><filter id="gb10" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter></defs><path d="M162.3,83.7 Q157.0,100.0 157.0,113.7 Q157.0,127.5 143.4,132.4 Q129.7,137.3 123.0,154.3 Q116.3,171.3 100.0,171.5 Q83.6,171.7 71.1,161.8 Q58.6,151.9 58.7,135.9 Q58.8,119.8 49.0,109.9 Q39.1,100.0 45.8,88.6 Q52.5,77.1 60.8,69.2 Q69.1,61.3 75.8,42.1 Q82.4,23.0 100.2,22.1 Q118.0,21.2 121.7,44.6 Q125.5,68.0 146.6,67.7 Q167.7,67.4 162.3,83.7Z" fill="#000" filter="url(#gb10)"/></svg></div><div style="left:74%;top:60%;width:min(420px,32.3vw);transform:rotate(0deg);opacity:0.3"><svg viewBox="-60 -60 320 320" aria-hidden="true" style="overflow:visible"><defs><filter id="gb11" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter></defs><path d="M160.2,85.6 Q160.8,100.0 164.5,116.4 Q168.2,132.8 151.8,138.7 Q135.5,144.5 124.3,150.8 Q113.1,157.2 99.6,158.8 Q86.2,160.3 78.9,147.9 Q71.7,135.5 59.3,130.5 Q47.0,125.5 41.7,112.8 Q36.4,100.0 36.5,84.7 Q36.7,69.5 55.3,68.4 Q74.0,67.4 81.4,59.2 Q88.8,51.0 99.0,55.2 Q109.3,59.4 126.8,52.0 Q144.3,44.5 152.0,57.9 Q159.7,71.3 160.2,85.6Z" fill="#000" filter="url(#gb11)"/></svg></div><div style="left:54%;top:4%;width:min(420px,32.3vw);transform:rotate(0deg);opacity:0.35"><svg viewBox="0 0 400 160" aria-hidden="true"><line x1="190" y1="105" x2="317" y2="64" stroke="#ffffff" stroke-width="0.6" opacity="0.38"/><line x1="110" y1="130" x2="246" y2="142" stroke="#ffffff" stroke-width="1.2" opacity="0.48"/><line x1="58" y1="70" x2="117" y2="92" stroke="#ffffff" stroke-width="0.7" opacity="0.54"/><line x1="30" y1="110" x2="117" y2="103" stroke="#ffffff" stroke-width="1.4" opacity="0.26"/><line x1="24" y1="146" x2="129" y2="108" stroke="#ffffff" stroke-width="1.6" opacity="0.58"/><line x1="45" y1="68" x2="103" y2="58" stroke="#ffffff" stroke-width="1.2" opacity="0.31"/><line x1="279" y1="8" x2="340" y2="26" stroke="#ffffff" stroke-width="1.0" opacity="0.40"/><line x1="238" y1="76" x2="324" y2="39" stroke="#ffffff" stroke-width="1.3" opacity="0.59"/><line x1="391" y1="106" x2="480" y2="95" stroke="#ffffff" stroke-width="1.3" opacity="0.49"/><line x1="46" y1="38" x2="136" y2="38" stroke="#ffffff" stroke-width="1.4" opacity="0.43"/><line x1="11" y1="132" x2="111" y2="133" stroke="#ffffff" stroke-width="0.8" opacity="0.40"/><line x1="155" y1="124" x2="210" y2="126" stroke="#ffffff" stroke-width="0.8" opacity="0.49"/><line x1="15" y1="44" x2="102" y2="55" stroke="#ffffff" stroke-width="0.7" opacity="0.41"/><line x1="84" y1="45" x2="182" y2="87" stroke="#ffffff" stroke-width="1.1" opacity="0.58"/></svg></div></div><div class="pin"><div class="pi" style="background:#d9cf9a">집에 가고 싶다</div></div>
-  <div class="wrap">
-    <p class="t">온보딩 4단계 · 출장 안내 :/</p>
-    <h2>어디로 갈지, 무엇을 들고 올지</h2>
-    <div class="mi">
-      <div style="max-width:470px;margin:16px auto 0;border-radius:14px;padding:9px;background:linear-gradient(145deg,#2a2e2b,#121513);box-shadow:0 10px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);"><div class="tc-crt" style="font-family:'Galmuri9','Galmuri11','DungGeunMo','IBM Plex Mono',Consolas,monospace;position:relative;border-radius:8px;padding:12px 14px 10px;color:#7dffb0;font-size:12px;line-height:1.6;text-shadow:0 0 5px rgba(92,255,157,.55);background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 40%,#08301a 0%,#031109 70%,#010603 100%);box-shadow:inset 0 0 28px rgba(0,0,0,.85),inset 0 0 2px rgba(92,255,157,.4);"><div style="display:flex;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:.06em;border-bottom:1px solid rgba(92,255,157,.35);padding-bottom:5px;"><span>▣ COMPANY OS 3.1 · ROUTE</span><span style="color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);">CR 60</span></div><div class="tc-moon" data-no="41" data-nm="익스페리멘테이션" title="눌러서 익스페리멘테이션(으)로 이동" style="display:flex;gap:8px;align-items:center;padding:5px 6px;border-top:1px dashed rgba(92,255,157,.2);cursor:pointer;"><span style="min-width:2.6em;color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);">41</span><span style="flex:1;">익스페리멘테이션<br><span style="font-size:10.5px;color:#3fae6c;text-shadow:none;">황무지 · 공장</span></span><span style="text-align:right;font-size:11px;"><span style="color:#ffc94a;text-shadow:0 0 5px #ffc94a;">B</span> · FREE<br><span style="color:#3fae6c;text-shadow:none;">맑음 ◀</span></span></div><div class="tc-moon" data-no="220" data-nm="어슈어런스" title="눌러서 어슈어런스(으)로 이동" style="display:flex;gap:8px;align-items:center;padding:5px 6px;border-top:1px dashed rgba(92,255,157,.2);cursor:pointer;"><span style="min-width:2.6em;color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);">220</span><span style="flex:1;">어슈어런스<br><span style="font-size:10.5px;color:#3fae6c;text-shadow:none;">협곡 · 공장</span></span><span style="text-align:right;font-size:11px;"><span style="color:#5cff9d;text-shadow:0 0 5px #5cff9d;">D</span> · FREE<br><span style="color:#3fae6c;text-shadow:none;">맑음</span></span></div><div class="tc-moon" data-no="56" data-nm="보우" title="눌러서 보우(으)로 이동" style="display:flex;gap:8px;align-items:center;padding:5px 6px;border-top:1px dashed rgba(92,255,157,.2);cursor:pointer;"><span style="min-width:2.6em;color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);">56</span><span style="flex:1;">보우<br><span style="font-size:10.5px;color:#3fae6c;text-shadow:none;">숲·강 · 광산/공장</span></span><span style="text-align:right;font-size:11px;"><span style="color:#9be36b;text-shadow:0 0 5px #9be36b;">C</span> · FREE<br><span style="color:#3fae6c;text-shadow:none;">비</span></span></div><div class="tc-moon" data-no="21" data-nm="오펜스" title="눌러서 오펜스(으)로 이동" style="display:flex;gap:8px;align-items:center;padding:5px 6px;border-top:1px dashed rgba(92,255,157,.2);cursor:pointer;"><span style="min-width:2.6em;color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);">21</span><span style="flex:1;">오펜스<br><span style="font-size:10.5px;color:#3fae6c;text-shadow:none;">사막 철골 · 공장</span></span><span style="text-align:right;font-size:11px;"><span style="color:#ffc94a;text-shadow:0 0 5px #ffc94a;">B</span> · FREE<br><span style="color:#3fae6c;text-shadow:none;">맑음</span></span></div><div class="tc-moon" data-no="61" data-nm="마치" title="눌러서 마치(으)로 이동" style="display:flex;gap:8px;align-items:center;padding:5px 6px;border-top:1px dashed rgba(92,255,157,.2);cursor:pointer;"><span style="min-width:2.6em;color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);">61</span><span style="flex:1;">마치<br><span style="font-size:10.5px;color:#3fae6c;text-shadow:none;">숲 · 공장</span></span><span style="text-align:right;font-size:11px;"><span style="color:#ffc94a;text-shadow:0 0 5px #ffc94a;">B</span> · FREE<br><span style="color:#3fae6c;text-shadow:none;">안개</span></span></div><div class="tc-moon" data-no="20" data-nm="아다만스" title="눌러서 아다만스(으)로 이동" style="display:flex;gap:8px;align-items:center;padding:5px 6px;border-top:1px dashed rgba(92,255,157,.2);cursor:pointer;"><span style="min-width:2.6em;color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);">20</span><span style="flex:1;">아다만스<br><span style="font-size:10.5px;color:#3fae6c;text-shadow:none;">숲 협곡 · 광산</span></span><span style="text-align:right;font-size:11px;"><span style="color:#ffc94a;text-shadow:0 0 5px #ffc94a;">B</span> · FREE<br><span style="color:#3fae6c;text-shadow:none;">맑음</span></span></div><div class="tc-moon" data-no="85" data-nm="렌드" title="눌러서 렌드(으)로 이동" style="display:flex;gap:8px;align-items:center;padding:5px 6px;border-top:1px dashed rgba(92,255,157,.2);cursor:pointer;"><span style="min-width:2.6em;color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);">85</span><span style="flex:1;">렌드<br><span style="font-size:10.5px;color:#3fae6c;text-shadow:none;">설원 · 맨션</span></span><span style="text-align:right;font-size:11px;"><span style="color:#ff9a3a;text-shadow:0 0 5px #ff9a3a;">A</span> · ₡550<br><span style="color:#3fae6c;text-shadow:none;">폭풍</span></span></div><div class="tc-moon" data-no="7" data-nm="다인" title="눌러서 다인(으)로 이동" style="display:flex;gap:8px;align-items:center;padding:5px 6px;border-top:1px dashed rgba(92,255,157,.2);cursor:pointer;"><span style="min-width:2.6em;color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);">7</span><span style="flex:1;">다인<br><span style="font-size:10.5px;color:#3fae6c;text-shadow:none;">설원 · 맨션</span></span><span style="text-align:right;font-size:11px;"><span style="color:#ff6a1a;text-shadow:0 0 5px #ff6a1a;">S</span> · ₡600<br><span style="color:#3fae6c;text-shadow:none;">맑음</span></span></div><div class="tc-moon" data-no="8" data-nm="타이탄" title="눌러서 타이탄(으)로 이동" style="display:flex;gap:8px;align-items:center;padding:5px 6px;border-top:1px dashed rgba(92,255,157,.2);cursor:pointer;"><span style="min-width:2.6em;color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);">8</span><span style="flex:1;">타이탄<br><span style="font-size:10.5px;color:#3fae6c;text-shadow:none;">설산 · 공장</span></span><span style="text-align:right;font-size:11px;"><span style="color:#ff4b3a;text-shadow:0 0 5px #ff4b3a;">S+</span> · ₡700<br><span style="color:#3fae6c;text-shadow:none;">맑음</span></span></div><div class="tc-moon" data-no="68" data-nm="아티피스" title="눌러서 아티피스(으)로 이동" style="display:flex;gap:8px;align-items:center;padding:5px 6px;border-top:1px dashed rgba(92,255,157,.2);cursor:pointer;"><span style="min-width:2.6em;color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);">68</span><span style="flex:1;">아티피스<br><span style="font-size:10.5px;color:#3fae6c;text-shadow:none;">창고 단지 · 맨션/공장</span></span><span style="text-align:right;font-size:11px;"><span style="color:#ff4b3a;text-shadow:0 0 5px #ff4b3a;">S+</span> · ₡1500<br><span style="color:#3fae6c;text-shadow:none;">일식</span></span></div><div class="tc-moon" data-no="5" data-nm="엠브리온" title="눌러서 엠브리온(으)로 이동" style="display:flex;gap:8px;align-items:center;padding:5px 6px;border-top:1px dashed rgba(92,255,157,.2);cursor:pointer;"><span style="min-width:2.6em;color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);">5</span><span style="flex:1;">엠브리온<br><span style="font-size:10.5px;color:#3fae6c;text-shadow:none;">바위 황무지 · 공장</span></span><span style="text-align:right;font-size:11px;"><span style="color:#ff6a1a;text-shadow:0 0 5px #ff6a1a;">S</span> · ₡150<br><span style="color:#3fae6c;text-shadow:none;">맑음</span></span></div><div class="tc-moon" data-no="71" data-nm="고르디온" title="눌러서 고르디온(으)로 이동" style="display:flex;gap:8px;align-items:center;padding:5px 6px;border-top:1px dashed rgba(92,255,157,.2);cursor:pointer;"><span style="min-width:2.6em;color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);">71</span><span style="flex:1;">고르디온<br><span style="font-size:10.5px;color:#3fae6c;text-shadow:none;">회사 건물 · 없음</span></span><span style="text-align:right;font-size:11px;"><span style="color:#8fa597;text-shadow:0 0 5px #8fa597;">—</span> · FREE<br><span style="color:#3fae6c;text-shadow:none;">판매일 전용</span></span></div><div style="margin-top:7px;font-size:10.5px;color:#3fae6c;text-shadow:none;">&gt; 행선지를 고르세요. 확장이 있으면 줄을 눌러 바로 출발, 없으면 위성 이름을 말하면 돼요.<span class="tc-cursor">█</span></div></div></div>
-      <div class="pts">
-        <div class="pt"><h3>위성 12곳 중에 골라 가기</h3><p>아침마다, 그리고 이륙 후랑 판매 후에도 터미널에 경로 화면이 떠요. 등급, 가격, 오늘 날씨 보고 이름이나 번호만 말하면 레이가 경로를 찍어 줘요. 유료 위성은 크레딧이 빠져요.</p></div>
-        <div class="pt"><h3>위성마다 시설도 괴물도 달라요</h3><p>공장·맨션·광산 같은 실내, 숲·설원·사막 같은 지형, 위성별 괴물 분포까지 로어북대로 굴러가요.</p></div>
-        <div class="pt"><h3>주운 건 바로 인벤토리로</h3><p>줍자마자 알림이 뜨고 빈 칸에 「이름 ₡가치」로 들어가요. 손 4칸에 유틸 1칸, 무거울수록 스태미나가 빨리 닳아요. 배에 실으면 함선 스크랩, 팔면 할당량으로 넘어가요.</p></div>
-        <div class="pt"><h3>누르면 바로 답</h3><p>확장을 깔면 입력창 위에 버튼 6개랑 위성 고르기가 떠요. 누르면 바로 답이 와요.</p>
-          <div class="qr"><span>🖥️ 터미널</span><span>🖐️ 줍기</span><span>🔍 스캔</span><span>🫥 숨기</span><span>🏃 도망</span><span>🚀 이륙</span></div></div>
-      </div>
-    </div>
-  </div>
-</section>
+/* moons */
+.moons{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.moon{padding:0}
+.mimg{position:relative;aspect-ratio:16/9;background:#000}
+.mimg img{width:100%;height:100%;object-fit:cover;display:block}
+.mimg i,.oimg i{position:absolute;left:8px;top:6px;font:11px "Galmuri11",monospace;font-style:normal;color:#ff5a4a;text-shadow:1px 1px 0 #000}
+.mb{padding:12px 14px 14px}
+.mh{display:flex;align-items:baseline;gap:8px}
+.mh .no{font:700 14px "Galmuri11",monospace;color:var(--a)}
+.mh h3{flex:1;min-width:0;font-size:16px;overflow-wrap:anywhere}
+.mh .risk{font:700 13px "Galmuri11",monospace}
+.tagl{font-size:14px;color:#d6e2d9;margin:6px 0 4px}
+.meta{font-size:13px;color:var(--dim);margin:0}
+.meta b{color:var(--a);font-weight:600}
+.land{margin-top:44px}
+.land h3{font:700 18px "Galmuri11",monospace;margin-bottom:6px}
 
-<style>
-.uxs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
-.ux{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:16px}
-.ux h3{font-size:20px;color:var(--g)}.ux p{margin:6px 0 0;font-size:15px;color:var(--dim)}
-.uxv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:20px;align-items:start}
-@media(max-width:900px){.uxs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:620px){.uxs,.uxv{grid-template-columns:1fr}}
-</style>
-<section id="unique" class="s4">
-  <div class="wrap">
-    <p class="t">온보딩 4.5단계 · 다른 회사엔 없는 복지 :/</p>
-    <h2>이 봇에만 있는 것</h2>
-    <div class="uxs"><div class="ux"><h3>사망 후 관전 모드</h3><p>죽어도 대화가 안 끝나요. 살아 있는 크루 시점으로 넘어가서, 그들이 내 얘기를 어떻게 하는지 엿들어요. 말은 죽은 사람끼리만 통해요.</p></div><div class="ux"><h3>거리에 따라 끊기는 무전</h3><p>멀어지거나 지하로 내려가면 『신입, 뒤…ㅈ… 돌아…지직』. 중요한 경고일수록 반쯤만 들려요. 워키토키가 없으면 레이는 10자짜리 신호만 보낼 수 있어요.</p></div><div class="ux"><h3>원하면 내가 함선 지기</h3><p>"오늘은 내가 터미널 맡을게"라고 하면 특별 모드가 열려요. 레이더를 보면서 명령어로 동료를 살리는 날. 안 하면 안 나와요.</p></div><div class="ux"><h3>마감날 성과 평가표</h3><p>할당량을 채운 날, 회사가 3일을 돌아보며 등급과 상을 줘요. '가장 겁 많은 직원', '가장 빨리 퇴근한 직원'… 노아 메모는 늘 의미심장해요.</p></div><div class="ux"><h3>겁먹으면 헛것이 보여요</h3><p>공포 수치가 높아질수록 진짜인지 착각인지 모를 발소리, 환청이 섞여요. 단, 죽은 동료로 변장한 괴물(마스크드)은 말투가 어색해서 눈치채면 피할 수 있어요.</p></div><div class="ux"><h3>가벼운 상태창 + 동봉 확장</h3><p>상태창은 한 줄로만 쓰고 카드 속 정규식이 화면에서 카드로 바꿔 줘요. 확장을 깔면 직전 수치를 매 턴 다시 짚고, 진짜 주사위로 판정하고, 📡 레이더 패널도 생겨요.</p></div></div>
-    <div class="uxv"><div style="max-width:440px;margin:0 auto;background:#0b0f0c;border:1px solid #1f6b40;border-radius:12px;padding:16px;font-family:sans-serif;font-size:12.5px;line-height:1.55;color:#d7e6dc;"><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1c2a21;padding-bottom:8px;"><div><div style="color:#5cff9d;font-weight:700;letter-spacing:.06em;">PERFORMANCE REPORT</div><div style="color:#8fa597;">할당량 1회차 · 2일차 · 61-마치</div></div><div style="font-size:42px;font-weight:900;color:#ffc94a;line-height:1;">B</div></div><div style="display:flex;justify-content:space-between;margin:8px 0;"><span>회수 <b style="color:#ff6a1a;">₡143</b></span><span>사망·실종 <b>1</b></span><span>벌금 <b>₡30</b></span></div><div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px dashed #1c2a21;"><span style="color:#8fa597;">가장 겁 많은 직원</span><b>레이</b></div><div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px dashed #1c2a21;"><span style="color:#8fa597;">가장 빨리 퇴근한 직원</span><b>핀</b></div><div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px dashed #1c2a21;"><span style="color:#8fa597;">고철 사랑상</span><b>나</b></div><div style="margin-top:8px;color:#cfe8d6;">【오늘도 수고하셨습니다! 내일은 더 잘할 수 있어요!】</div><div style="margin-top:6px;color:#a9c7ff;font-size:11.5px;">✎ 품질관리관 메모: 시체 회수에 11분. 사일러스 변수 확인 필요.</div></div><div style="max-width:440px;margin:0 auto;background:#050906;border:1px solid #1f6b40;border-radius:12px;padding:12px 14px;font-family:monospace;font-size:12px;color:#5cff9d;"><div style="display:flex;justify-content:space-between;color:#5cff9d;margin-bottom:6px;"><b>◎ RADAR · 61-마치 · 2층</b><span style="color:#8fa597;">함선 지기: 나</span></div><div style="position:relative;height:190px;overflow:hidden;border:1px solid #1c2a21;background:repeating-linear-gradient(0deg,transparent 0 23px,#0f2216 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,#0f2216 23px 24px);"><span style="position:absolute;left:-10%;top:-10%;transform:translate(-50%,-50%);font-size:10px;font-weight:700;color:#070806;background:#5cff9d;border-radius:99px;padding:0 5px;line-height:16px;">레</span><span style="position:absolute;left:38%;top:62%;transform:translate(-50%,-50%);font-size:10px;font-weight:700;color:#070806;background:#b8c4cc;border-radius:99px;padding:0 5px;line-height:16px;">사</span><span style="position:absolute;left:64%;top:30%;transform:translate(-50%,-50%);font-size:10px;font-weight:700;color:#070806;background:#ffc94a;border-radius:99px;padding:0 5px;line-height:16px;">핀</span><span style="position:absolute;left:22%;top:24%;transform:translate(-50%,-50%);font-size:10px;font-weight:700;color:#070806;background:#a9c7ff;border-radius:99px;padding:0 5px;line-height:16px;">노</span><span style="position:absolute;left:80%;top:70%;transform:translate(-50%,-50%);font-size:10px;font-weight:700;color:#070806;background:#ff4b3a;border-radius:99px;padding:0 5px;line-height:16px;">?</span></div><div style="margin-top:8px;color:#8fa597;white-space:pre-wrap;">&gt; door b3 … OPEN
-&gt; turret t1 off … 30초</div></div></div>
-    <p style="color:var(--dim);font-size:13px;margin-top:10px">평가표와 레이더는 예시 화면이에요.</p>
-  </div>
-</section>
+/* monsters */
+.faq{display:grid;gap:10px;margin-bottom:26px}
+.faq div{padding:14px 16px}
+.faq b{display:block;color:#ff8a7a;font:700 15px "Galmuri11",monospace;margin-bottom:4px}
+.faq p{margin:0;font-size:15px;color:var(--dim)}
+.origs{display:grid;gap:14px;margin:34px 0}
+.orig{display:flex;gap:16px;padding:16px;border-color:#5a2a18;background:#140c09}
+.oimg{position:relative;flex:none;width:120px;height:120px;background:#000}
+.oimg img{width:100%;height:100%;display:block}
+.orig h3{font-size:18px;margin-bottom:6px}
+.orig p{font-size:14px;color:#d8cfc2;margin-bottom:6px}
+.orig .sign{color:#ff9a3a;margin:0}
+.mons{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.mon{display:flex;gap:12px;align-items:center;background:#0b0f0d;border:1px solid #1c2a22;padding:8px}
+.mon img{width:64px;height:64px;flex:none}
+.mon h4{margin:0;font-size:15px}
+.mon p{margin:2px 0 0;font-size:12px;color:var(--dim);line-height:1.5}
+.h3s{font:700 19px "Galmuri11",monospace;margin:40px 0 14px}
 
-<style>
-.mcs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 14px;margin-top:26px}
-.mc{flex:0 0 min(320px,84%);scroll-snap-align:start;background:var(--bg2);border:1px solid var(--line);border-top:4px solid var(--mc);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px}
-.mh{display:flex;justify-content:space-between;align-items:baseline}
-.mn{font:44px/1 VT323,monospace;color:var(--g)}
-.mr{color:var(--mc);font-weight:600;font-size:14px}
-.mc h3{font-size:28px}
-.mc p{margin:0;font-size:15px}
-.tg{color:var(--mc)}
-.tp{color:var(--dim)}.tp b{color:var(--o);font-weight:600}
-.mo{margin-top:auto!important;padding-top:8px;border-top:1px dashed var(--line);color:var(--dim);font-size:13px!important}
-</style>
-<section id="moons" class="s5"><div class="stn" aria-hidden="true"><div style="left:60%;top:-10%;width:min(460px,35.4vw);transform:rotate(0deg);opacity:0.4"><svg viewBox="-60 -60 320 320" aria-hidden="true" style="overflow:visible"><defs><filter id="gb13" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter></defs><path d="M162.4,85.1 Q162.8,100.0 159.7,113.6 Q156.6,127.2 149.9,140.7 Q143.2,154.1 126.4,148.2 Q109.7,142.3 99.8,143.2 Q90.0,144.0 81.9,138.4 Q73.9,132.7 66.7,126.1 Q59.5,119.5 47.4,109.7 Q35.3,100.0 49.1,91.1 Q62.9,82.1 63.7,68.8 Q64.6,55.6 77.3,56.1 Q90.1,56.6 100.3,55.1 Q110.6,53.6 121.8,56.1 Q133.0,58.6 147.5,64.4 Q162.0,70.2 162.4,85.1Z" fill="#000" filter="url(#gb13)"/></svg></div><div style="left:2%;top:80%;width:min(520px,40.0vw);transform:rotate(0deg);opacity:0.3"><svg viewBox="0 0 400 160" aria-hidden="true"><line x1="43" y1="112" x2="164" y2="162" stroke="#ffffff" stroke-width="0.9" opacity="0.34"/><line x1="294" y1="105" x2="375" y2="119" stroke="#ffffff" stroke-width="1.0" opacity="0.52"/><line x1="47" y1="36" x2="212" y2="15" stroke="#ffffff" stroke-width="0.9" opacity="0.53"/><line x1="253" y1="24" x2="369" y2="41" stroke="#ffffff" stroke-width="0.8" opacity="0.48"/><line x1="49" y1="54" x2="99" y2="41" stroke="#ffffff" stroke-width="1.6" opacity="0.39"/><line x1="396" y1="70" x2="515" y2="110" stroke="#ffffff" stroke-width="1.3" opacity="0.29"/><line x1="236" y1="101" x2="297" y2="79" stroke="#ffffff" stroke-width="1.5" opacity="0.43"/><line x1="78" y1="72" x2="146" y2="91" stroke="#ffffff" stroke-width="1.1" opacity="0.29"/><line x1="327" y1="14" x2="400" y2="-17" stroke="#ffffff" stroke-width="1.3" opacity="0.29"/><line x1="210" y1="15" x2="316" y2="32" stroke="#ffffff" stroke-width="1.1" opacity="0.41"/><line x1="194" y1="70" x2="310" y2="27" stroke="#ffffff" stroke-width="1.1" opacity="0.33"/><line x1="346" y1="150" x2="393" y2="135" stroke="#ffffff" stroke-width="1.3" opacity="0.45"/><line x1="8" y1="113" x2="179" y2="101" stroke="#ffffff" stroke-width="0.9" opacity="0.45"/><line x1="376" y1="42" x2="455" y2="20" stroke="#ffffff" stroke-width="1.2" opacity="0.41"/></svg></div></div><div class="drp"><i style="left:17.8%;width:9px;height:137px"></i><i style="left:48.0%;width:11px;height:70px"></i><i style="left:79.6%;width:9px;height:112px"></i><i style="left:24.7%;width:8px;height:40px"></i><i style="left:58.2%;width:11px;height:50px"></i><i style="left:24.3%;width:5px;height:73px"></i></div>
-  <div class="wrap">
-    <p class="t">근무지 목록 · 12곳 · :(</p>
-    <h2>위성 도감</h2>
-    <p style="color:var(--dim);max-width:40em">회사가 보내는 위성 열두 곳. 싸고 가까운 데서 시작해서, 크레딧이 쌓일수록 더 춥고 더 비싸고 더 많이 죽는 데로 가요. 안내서가 웃는 건 여기까지예요.</p>
-    <div class="mcs" id="mcs" tabindex="0"><article class="mc" style="--mc:#ffc94a"><div class="mimg"><img src="img/moons/41.png" alt="" loading="lazy"><i>CAM-041 · LIVE</i></div><div class="mh"><span class="mn">41</span><span class="mr">B · 무료</span></div><h3>익스페리멘테이션</h3><p class="tg">「모든 신입의 첫 무덤」</p><p>녹슨 철탑과 마른 풀만 남은 회색 평원. 회사가 신입을 가장 먼저 보내는 곳이고, 그래서 사람들이 가장 쉽게 방심하는 곳이다. 공장 정문은 함선에서 몇 걸음이면 닿는다.</p><p class="tp"><b>공략</b> 스크랩은 싸지만 브래켄이 자주 나온다. 복도에서는 등 뒤를 한 번씩 확인할 것.</p><p class="mo">황무지 · 실내 공장<br>브래켄, 썸퍼, 스네어 플리, 밤의 아이리스 도그</p></article><article class="mc" style="--mc:#5cff9d"><div class="mimg"><img src="img/moons/220.png" alt="" loading="lazy"><i>CAM-220 · LIVE</i></div><div class="mh"><span class="mn">220</span><span class="mr">D · 무료</span></div><h3>어슈어런스</h3><p class="tg">「길 자체가 함정」</p><p>붉은 바위가 갈라진 협곡 위성. 정문까지는 좁은 능선과 절벽을 지나야 하고, 시설 안보다 가는 길에서 사람이 더 많이 죽는다. 해가 지면 협곡 아래가 먼저 어두워진다.</p><p class="tp"><b>공략</b> 무거운 스크랩을 들고 점프하지 말 것. 어두워지기 전에 능선을 건너 돌아올 것.</p><p class="mo">협곡 · 실내 공장<br>배분 호크 무리, 스네어 플리, 하이그로디어, 어스 리바이어던</p></article><article class="mc" style="--mc:#9be36b"><div class="mimg"><img src="img/moons/56.png" alt="" loading="lazy"><i>CAM-056 · LIVE</i></div><div class="mh"><span class="mn">56</span><span class="mr">C · 무료</span></div><h3>보우</h3><p class="tg">「강 건너 숲, 숲 속의 눈」</p><p>낡은 출렁다리가 걸린 강과 끝없이 우거진 숲. 새소리가 들리고 물이 맑아서 평화로워 보이지만, 나무 사이 어딘가에서 늘 무언가가 지켜보고 있다. 최근엔 처음 보는 숲 생물들까지 늘었다.</p><p class="tp"><b>공략</b> 비 오는 날은 강물이 불어 다리가 위험하다. 샙서커 둥지의 알은 비싸지만, 어미가 끝까지 쫓아온다.</p><p class="mo">숲·강 · 실내 광산/공장<br>포레스트 키퍼, 자이언트 샙서커, 페이오파, 백워터 건크피시, 툴립 스네이크</p></article><article class="mc" style="--mc:#ffc94a"><div class="mimg"><img src="img/moons/21.png" alt="" loading="lazy"><i>CAM-021 · LIVE</i></div><div class="mh"><span class="mn">21</span><span class="mr">B · 무료</span></div><h3>오펜스</h3><p class="tg">「녹슨 뼈대의 사막」</p><p>붉은 철골 구조물이 하늘로 뻗은 사막 공업단지. 바람이 불 때마다 쇠기둥이 우는 소리를 낸다. 실내는 좁고 복잡해서 돌진형 괴물과 마주치면 피할 데가 없다.</p><p class="tp"><b>공략</b> 실외의 배분 호크는 혼자인 사람을 노린다. 뭉쳐 다니면 덤비지 않는다.</p><p class="mo">사막 철골 · 실내 공장<br>썸퍼, 벙커 스파이더, 코일헤드, 배분 호크</p></article><article class="mc" style="--mc:#ffc94a"><div class="mimg"><img src="img/moons/61.png" alt="" loading="lazy"><i>CAM-061 · LIVE</i></div><div class="mh"><span class="mn">61</span><span class="mr">B · 무료</span></div><h3>마치</h3><p class="tg">「입구가 너무 많은 숲」</p><p>비가 그칠 날이 없는 축축한 숲. 최근 지형이 통째로 바뀌어 수풀이 허리까지 자랐다. 시설 입구가 여러 개라 들어갈 땐 편하지만, 나올 땐 어느 문이 함선 쪽인지 헷갈린다.</p><p class="tp"><b>공략</b> 들어간 입구를 스프레이 페인트로 표시해 둘 것. 수풀이 흔들리면 멈추지 말고 지나갈 것.</p><p class="mo">숲 · 실내 공장<br>키드내퍼 폭스, 페이오파, 카다버 블룸, 포레스트 키퍼, 아이리스 도그</p></article><article class="mc" style="--mc:#ffc94a"><div class="mimg"><img src="img/moons/20.png" alt="" loading="lazy"><i>CAM-020 · LIVE</i></div><div class="mh"><span class="mn">20</span><span class="mr">B · 무료</span></div><h3>아다만스</h3><p class="tg">「통나무집이 있는 골짜기」</p><p>가파른 협곡 사이에 숲이 들어찬 위성. 골짜기 한가운데 버려진 통나무집이 있는데, 문은 늘 잠겨 있다. 경사가 심해서 오르막에서는 제대로 뛸 수가 없다.</p><p class="tp"><b>공략</b> 도망칠 길을 내리막으로 미리 정해둘 것. 머리 위에서 날갯짓 소리가 나면 바로 엄폐.</p><p class="mo">숲 협곡 · 실내 광산<br>툴립 스네이크, 키드내퍼 폭스, 포레스트 키퍼, 페이오파</p></article><article class="mc" style="--mc:#ff9a3a"><div class="mimg"><img src="img/moons/85.png" alt="" loading="lazy"><i>CAM-085 · LIVE</i></div><div class="mh"><span class="mn">85</span><span class="mr">A · ₡550</span></div><h3>렌드</h3><p class="tg">「눈보라 속의 저택」</p><p>하얀 폭풍이 그치지 않는 설원. 몇 미터 앞도 보이지 않는 길 끝에, 샹들리에와 초상화가 걸린 저택형 시설이 기다린다. 비싼 물건이 많고, 혼자 남은 사람을 노리는 집사가 있다.</p><p class="tp"><b>공략</b> 맨션 안에서는 절대 혼자 다니지 말 것. 바깥 눈보라 속에서는 함선 불빛을 기준으로 움직일 것.</p><p class="mo">설원 · 실내 맨션<br>버틀러, 넛크래커, 고스트 걸, 제스터, 아이리스 도그</p></article><article class="mc" style="--mc:#ff6a1a"><div class="mimg"><img src="img/moons/7.png" alt="" loading="lazy"><i>CAM-007 · LIVE</i></div><div class="mh"><span class="mn">7</span><span class="mr">S · ₡600</span></div><h3>다인</h3><p class="tg">「정문까지가 첫 번째 시험」</p><p>눈 덮인 구릉이 끝없이 이어지는 위성. 착륙 지점에서 정문까지 거리가 멀고, 그 사이에 숨을 곳이 거의 없다. 대신 저택 안의 스크랩은 값이 높다.</p><p class="tp"><b>공략</b> 회사 크루저가 있다면 진가를 발휘하는 곳. 없다면 무거운 건 여럿이 나눠 들 것.</p><p class="mo">설원 · 실내 맨션<br>아이리스 도그, 포레스트 키퍼, 버틀러, 마스크드, 바버</p></article><article class="mc" style="--mc:#ff4b3a"><div class="mimg"><img src="img/moons/8.png" alt="" loading="lazy"><i>CAM-008 · LIVE</i></div><div class="mh"><span class="mn">8</span><span class="mr">S+ · ₡700</span></div><h3>타이탄</h3><p class="tg">「끝나지 않는 계단」</p><p>설산 꼭대기에 박힌 공장. 정문까지 가려면 끝이 보이지 않는 철제 계단을 올라야 하고, 안에는 어느 위성보다 괴물이 많다. 돈을 벌러 왔다가 계단에서 다리가 풀리는 곳.</p><p class="tp"><b>공략</b> 제스터의 오르골 소리가 들리면 하던 걸 전부 버리고 계단 아래로. 스태미나는 귀환용으로 아껴둘 것.</p><p class="mo">설산 · 실내 공장<br>제스터, 코일헤드, 넛크래커, 썸퍼, 바버, 고스트 걸</p></article><article class="mc" style="--mc:#ff4b3a"><div class="mimg"><img src="img/moons/68.png" alt="" loading="lazy"><i>CAM-068 · LIVE</i></div><div class="mh"><span class="mn">68</span><span class="mr">S+ · ₡1500</span></div><h3>아티피스</h3><p class="tg">「회사가 버린 창고」</p><p>녹슨 컨테이너가 미로처럼 쌓인 거대한 창고 단지. 이곳에는 전 직원 시구르드의 마지막 기록이 남아 있다고 한다. 가장 비싼 스크랩이 나오는 대신, 단지 어딘가에 잠든 거대한 기계가 있다.</p><p class="tp"><b>공략</b> 해가 지기 전에 철수할 것. 기계가 우는 소리가 들리면 이미 늦은 거다.</p><p class="mo">창고 단지 · 실내 맨션/공장<br>올드 버드, 넛크래커, 버틀러, 바버, 마스크드</p></article><article class="mc" style="--mc:#ff6a1a"><div class="mimg"><img src="img/moons/5.png" alt="" loading="lazy"><i>CAM-005 · LIVE</i></div><div class="mh"><span class="mn">5</span><span class="mr">S · ₡150</span></div><h3>엠브리온</h3><p class="tg">「쇠붙이 없는 황무지」</p><p>붉은 바위와 날카로운 수정이 솟은 황무지. 금속 스크랩이 거의 없어 폭풍이 와도 번개 걱정은 덜하지만, 평원 곳곳에 거대한 기계들이 무릎을 꿇은 채 잠들어 있다.</p><p class="tp"><b>공략</b> 실외에서는 최대한 조용히. 기계 근처에서 뛰거나 소리를 내지 말 것.</p><p class="mo">바위 황무지 · 실내 공장<br>올드 버드 무리, 썸퍼, 하이그로디어, 마스크드</p></article><article class="mc" style="--mc:#8fa597"><div class="mimg"><img src="img/moons/71.png" alt="" loading="lazy"><i>CAM-071 · LIVE</i></div><div class="mh"><span class="mn">71</span><span class="mr">— · 무료</span></div><h3>고르디온</h3><p class="tg">「회사」</p><p>탐색할 시설도, 주울 고철도 없는 본사 위성. 텅 빈 건물 안에 판매 데스크와 저울, 그리고 벨 하나가 있다. 데스크 안쪽은 늘 어둡고, 가끔 그 어둠이 숨을 쉰다.</p><p class="tp"><b>공략</b> 마감일에 팔면 매입률 100%. 벨은 필요한 만큼만 칠 것.</p><p class="mo">회사 건물 · 실내 없음<br>회사</p></article></div>
-    <div class="navb"><button id="mpv" aria-label="이전 위성">‹</button><button id="mnx" aria-label="다음 위성">›</button></div>
-  </div>
-</section>
+/* features */
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 28px}
+.feat{padding:16px 0;border-top:1px dashed #22362b}
+.feat h3{font:700 16px "Galmuri11",monospace;color:var(--g);margin-bottom:4px}
+.feat p{margin:0;font-size:15px;color:var(--dim)}
+.secretbox{margin-top:30px;padding:18px;border-color:#3a2222;background:#0f0808}
+.secretbox h3{font:700 16px "Galmuri11",monospace;color:#c9a6ff;margin-bottom:4px}
+.secretbox h3.e{color:#ff7a6a;margin-top:14px}
+.secretbox p{margin:0;font-size:15px;color:#b8a7a7}
 
-<style>
-.adv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
-.av{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:18px}
-.av h3{font-size:22px}.av p{margin:6px 0 0;color:var(--dim);font-size:15px}
-.av .big{font:56px/1 VT323,monospace;color:#c9a6ff}
-.cl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.cl span{border:1px solid #4b3a6b;color:#c9a6ff;border-radius:6px;padding:3px 9px;font-size:13px}
-.ens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
-.en{background:#050806;border:1px solid var(--line);border-top:3px solid var(--ec);border-radius:10px;padding:16px;text-align:center}
-.eno{color:var(--ec);font-size:12px;letter-spacing:.14em}
-.en h3{font-size:24px;margin:4px 0}.etag{margin:0;color:var(--dim);font-size:14px}
-.en details{margin-top:10px;font-size:14px;text-align:left}.en summary{cursor:pointer;color:var(--ec);text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center}
-.aft{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--dim);text-align:left}.aft b{color:var(--ec);font-weight:600}
-.en details p{margin:6px 0 0;color:var(--ink)}
-@media(max-width:860px){.adv,.ens{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.adv .av:first-child{grid-column:1/-1}}
-@media(max-width:520px){.adv,.ens{grid-template-columns:1fr}}
-</style>
-<style>
-.mtabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.mtabs button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--gd);background:transparent;color:var(--ink);font:600 15px "IBM Plex Sans KR",sans-serif;cursor:pointer}
-.mtabs button[aria-pressed=true]{background:var(--g);color:#0b0c0b;border-color:var(--g)}
-.mtabs button:focus-visible{outline:2px solid #ff6a1a}
-.mos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.mo{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.mo.og{border-color:#7a3a1a;background:linear-gradient(180deg,#22140c,var(--bg2))}
-.mot{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.mo h3{font-size:21px}.th{color:#ff6a5a;font-size:12px;letter-spacing:1px;white-space:nowrap}
-.mo p{margin:6px 0 0;font-size:14px;color:var(--dim)}.mo p b{color:var(--ink);font-weight:600}
-.mz{color:var(--g)!important;font-size:13px!important}.mcd{color:#ff9a3a!important;font-size:13px!important}
-.mo[hidden]{display:none}
-.encs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:22px}
-.qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
-.qa div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.qa b{display:block;font-size:17px;margin-bottom:4px}.qa span{color:var(--dim);font-size:14px}
-@media(max-width:900px){.mos,.qa{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:620px){.mos,.qa,.encs{grid-template-columns:1fr}}
-</style>
-<section id="monsters" class="s5">
-  <div class="wrap">
-    <p class="t">근무 중 만날 수 있는 동료 아닌 것들 · 31종</p>
-    <h2>괴물 도감</h2>
-    <div class="qa">
-      <div><b>얼마나 나와요?</b><span>새 구역에 들어갈 때마다 확률로 만나요. 위험 B 위성은 25%, S+는 55%. 하루에 실내 괴물은 2~10마리 정도고, 저녁 6시가 넘으면 밖도 위험해져요.</span></div>
-      <div><b>죽일 수 있어요?</b><span>괴물마다 달라요. 삽 몇 대면 쓰러지는 놈도 있고, 코일헤드나 제스터처럼 절대 못 이기는 놈도 있어요. 못 이기는 놈은 규칙대로 피해야 해요.</span></div>
-      <div><b>만나면 어떻게 돼요?</b><span>먼저 소리나 흔적으로 낌새를 줘요. 눈앞에 나타나면 조우 카드가 뜨고, 숨기·도망·싸우기·아이템 중에 고르면 돼요. 스캔해야 이름과 약점이 보여요.</span></div>
-    </div>
-    <div class="encs"><div style="max-width:440px;margin:0 auto;background:#120707;border:1px solid #ff4b3a;border-radius:12px;padding:12px 14px;font-family:sans-serif;font-size:12.5px;line-height:1.55;color:#f1dcd8;"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;"><b style="color:#ff6a5a;letter-spacing:.06em;">⚠ ENCOUNTER</b><span style="color:#c99;">위협 4/5</span></div><div style="font-size:20px;font-weight:800;margin:4px 0 2px;color:#fff;">???</div><div style="color:#c9a8a3;">거리 가까이 · 상태 눈치챔</div><div style="display:flex;justify-content:space-between;gap:8px;margin-top:8px;padding-top:6px;border-top:1px dashed #4a2222;"><span style="color:#c99;">처치</span><b>???</b></div><div style="margin-top:6px;color:#ffb38a;">▸ ???</div><div style="margin-top:8px;color:#f1dcd8;">손전등을 끄고 숨는다 / 왔던 길로 뛴다 / 스캐너를 켠다</div></div><div style="max-width:440px;margin:0 auto;background:#120707;border:1px solid #ff4b3a;border-radius:12px;padding:12px 14px;font-family:sans-serif;font-size:12.5px;line-height:1.55;color:#f1dcd8;"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;"><b style="color:#ff6a5a;letter-spacing:.06em;">⚠ ENCOUNTER</b><span style="color:#c99;">위협 5/5</span></div><div style="font-size:20px;font-weight:800;margin:4px 0 2px;color:#fff;">코일헤드</div><div style="color:#c9a8a3;">거리 코앞 · 상태 추격</div><div style="display:flex;justify-content:space-between;gap:8px;margin-top:8px;padding-top:6px;border-top:1px dashed #4a2222;"><span style="color:#c99;">처치</span><b>사실상 불가 · 스턴으로 잠깐</b></div><div style="margin-top:6px;color:#ffb38a;">▸ 누군가 계속 쳐다보면서 물러난다</div><div style="margin-top:8px;color:#f1dcd8;">핀에게 계속 보라고 외친다 / 스턴 수류탄을 던진다 / 문을 닫고 뛴다</div></div></div>
-    <p style="color:var(--dim);font-size:13px;margin-top:8px">왼쪽은 스캔 전, 오른쪽은 스캔 후 조우 카드 예시예요.</p>
-    <div class="mtabs" role="group" aria-label="괴물 분류">
-      <button type="button" data-f="all" aria-pressed="true">전체</button>
-      <button type="button" data-f="in" aria-pressed="false">실내</button>
-      <button type="button" data-f="out" aria-pressed="false">실외</button>
-      <button type="button" data-f="og" aria-pressed="false">이 봇에만</button>
-    </div>
-    <div class="mos" id="mos"><article class="mo" data-z="in"><div class="mpic tr"><img src="img/monsters/t00.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_sound.png" alt=""></div><div class="mot"><h3>스네어 플리</h3><span class="th" title="위협 2/5">●●○○○</span></div><p class="mz">실내 · 처치 가능 · 삽 2~3타</p><p><b>징후</b> 천장에서 딸깍딸깍</p><p><b>대처</b> 동료가 때려서 떼어 준다. 혼자면 위험</p></article><article class="mo" data-z="in"><div class="mpic tr"><img src="img/monsters/t01.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_web.png" alt=""></div><div class="mot"><h3>벙커 스파이더</h3><span class="th" title="위협 3/5">●●●○○</span></div><p class="mz">실내 · 처치 가능 · 삽 4~5타</p><p><b>징후</b> 끈적한 실, 바스락</p><p><b>대처</b> 거미줄을 건드리지 말고 돌아간다</p></article><article class="mo" data-z="in"><div class="mpic tr"><img src="img/monsters/t02.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_sound.png" alt=""></div><div class="mot"><h3>호딩 버그</h3><span class="th" title="위협 1/5">●○○○○</span></div><p class="mz">실내 · 처치 가능 · 2타</p><p><b>징후</b> '이피!' 소리</p><p><b>대처</b> 둥지 물건만 안 건드리면 귀엽다</p></article><article class="mo" data-z="in"><div class="mpic tr"><img src="img/monsters/t03.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_eye.png" alt=""></div><div class="mot"><h3>브래켄</h3><span class="th" title="위협 4/5">●●●●○</span></div><p class="mz">실내 · 처치 가능 · 4~5타, 위험</p><p><b>징후</b> 등 뒤의 시선</p><p><b>대처</b> 가끔 돌아보되 눈을 오래 마주치지 않는다</p></article><article class="mo" data-z="in"><div class="mpic tr"><img src="img/monsters/t04.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_steps.png" alt=""></div><div class="mot"><h3>썸퍼</h3><span class="th" title="위협 4/5">●●●●○</span></div><p class="mz">실내 · 처치 가능 · 4~5타, 어려움</p><p><b>징후</b> 쿵쿵 발소리, 포효</p><p><b>대처</b> 직선은 빠르니 코너로 꺾는다</p></article><article class="mo" data-z="in"><div class="mpic tr"><img src="img/monsters/t05.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_drip.png" alt=""></div><div class="mot"><h3>하이그로디어</h3><span class="th" title="위협 2/5">●●○○○</span></div><p class="mz">실내 · 처치 불가</p><p><b>징후</b> 바닥의 끈적한 젤리</p><p><b>대처</b> 느리니 돌아간다. 붐박스를 좋아한다</p></article><article class="mo" data-z="in"><div class="mpic tr"><img src="img/monsters/t06.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_cloud.png" alt=""></div><div class="mot"><h3>스포어 리자드</h3><span class="th" title="위협 1/5">●○○○○</span></div><p class="mz">실내 · 처치 불가 · 도망감</p><p><b>징후</b> 포자 냄새</p><p><b>대처</b> 무시해도 된다</p></article><article class="mo" data-z="in"><div class="mpic tr"><img src="img/monsters/t07.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_sound.png" alt=""></div><div class="mot"><h3>코일헤드</h3><span class="th" title="위협 5/5">●●●●●</span></div><p class="mz">실내 · 처치 사실상 불가 · 스턴으로 잠깐</p><p><b>징후</b> 스프링 삐걱</p><p><b>대처</b> 누군가 계속 쳐다보면서 물러난다</p></article><article class="mo" data-z="in"><div class="mpic tr"><img src="img/monsters/t08.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_sound.png" alt=""></div><div class="mot"><h3>제스터</h3><span class="th" title="위협 5/5">●●●●●</span></div><p class="mz">실내 · 처치 불가</p><p><b>징후</b> 따라오는 상자, 크랭크 소리</p><p><b>대처</b> 오르골 소리가 나면 전부 버리고 밖으로</p></article><article class="mo" data-z="in"><div class="mpic tr"><img src="img/monsters/t09.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_sound.png" alt=""></div><div class="mot"><h3>넛크래커</h3><span class="th" title="위협 4/5">●●●●○</span></div><p class="mz">실내 · 처치 가능 · 여러 타, 샷건 드롭</p><p><b>징후</b> 철컥 장전 소리</p><p><b>대처</b> 머리를 열고 볼 때는 멈춘다</p></article><article class="mo" data-z="in"><div class="mpic tr"><img src="img/monsters/t10.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_sound.png" alt=""></div><div class="mot"><h3>버틀러</h3><span class="th" title="위협 4/5">●●●●○</span></div><p class="mz">실내(맨션) · 처치 가능 · 3~4타, 죽으면 말벌</p><p><b>징후</b> 청소 소리가 멈춤</p><p><b>대처</b> 혼자 다니지 않는다</p></article><article class="mo" data-z="in"><div class="mpic tr"><img src="img/monsters/t11.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_sound.png" alt=""></div><div class="mot"><h3>고스트 걸</h3><span class="th" title="위협 5/5">●●●●●</span></div><p class="mz">실내 · 처치 불가</p><p><b>징후</b> 나만 들리는 웃음소리</p><p><b>대처</b> 표적이 된 사람을 혼자 두지 않는다</p></article><article class="mo" data-z="in"><div class="mpic tr"><img src="img/monsters/t12.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_sound.png" alt=""></div><div class="mot"><h3>마스크드</h3><span class="th" title="위협 4/5">●●●●○</span></div><p class="mz">실내 · 처치 가능 · 4타</p><p><b>징후</b> 익숙한 목소리</p><p><b>대처</b> 동료 말투가 어색하면 의심. 가면은 줍지 않는다</p></article><article class="mo" data-z="in"><div class="mpic tr"><img src="img/monsters/t13.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_skull.png" alt=""></div><div class="mot"><h3>바버</h3><span class="th" title="위협 5/5">●●●●●</span></div><p class="mz">실내 · 처치 어려움</p><p><b>징후</b> 어둠 속 드럼 비트</p><p><b>대처</b> 드럼 리듬으로 거리를 잰다</p></article><article class="mo" data-z="in"><div class="mpic tr"><img src="img/monsters/t14.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_sound.png" alt=""></div><div class="mot"><h3>매니터</h3><span class="th" title="위협 3/5">●●●○○</span></div><p class="mz">실내 · 처치 아기: 달래기 / 성체: 어려움</p><p><b>징후</b> 아기 울음</p><p><b>대처</b> 울면 안아서 달랜다</p></article><article class="mo" data-z="out"><div class="mpic tr"><img src="img/monsters/t15.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_sound.png" alt=""></div><div class="mot"><h3>백워터 건크피시</h3><span class="th" title="위협 1/5">●○○○○</span></div><p class="mz">물가 · 처치 가능</p><p><b>징후</b> 철벅 소리</p><p><b>대처</b> 들러붙으면 떼어 낸다</p></article><article class="mo" data-z="in"><div class="mpic tr"><img src="img/monsters/t16.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_skull.png" alt=""></div><div class="mot"><h3>카다버 블룸</h3><span class="th" title="위협 4/5">●●●●○</span></div><p class="mz">실내·숲 · 처치 제초제로 제거</p><p><b>징후</b> 기침, 피부의 녹색 반점</p><p><b>대처</b> 포자 근처를 피하고 감염자는 격리</p></article><article class="mo" data-z="out"><div class="mpic tr"><img src="img/monsters/t17.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_sound.png" alt=""></div><div class="mot"><h3>아이리스 도그</h3><span class="th" title="위협 4/5">●●●●○</span></div><p class="mz">실외 · 처치 가능 · 여럿이, 어려움</p><p><b>징후</b> 킁킁, 낮은 울음</p><p><b>대처</b> 뛰거나 소리치지 않는다</p></article><article class="mo" data-z="out"><div class="mpic tr"><img src="img/monsters/t18.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_skull.png" alt=""></div><div class="mot"><h3>포레스트 키퍼</h3><span class="th" title="위협 5/5">●●●●●</span></div><p class="mz">실외 · 처치 사실상 불가</p><p><b>징후</b> 땅울림</p><p><b>대처</b> 숨거나 실내로 들어간다</p></article><article class="mo" data-z="out"><div class="mpic tr"><img src="img/monsters/t19.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_steps.png" alt=""></div><div class="mot"><h3>어스 리바이어던</h3><span class="th" title="위협 5/5">●●●●●</span></div><p class="mz">실외 · 처치 불가</p><p><b>징후</b> 발밑 진동</p><p><b>대처</b> 진동이 느껴지면 바로 자리를 뜬다</p></article><article class="mo" data-z="out"><div class="mpic tr"><img src="img/monsters/t20.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_sound.png" alt=""></div><div class="mot"><h3>배분 호크</h3><span class="th" title="위협 2/5">●●○○○</span></div><p class="mz">실외 · 처치 가능</p><p><b>징후</b> 무리 지은 울음</p><p><b>대처</b> 뭉쳐 다니면 안 덤빈다</p></article><article class="mo" data-z="out"><div class="mpic tr"><img src="img/monsters/t21.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_sound.png" alt=""></div><div class="mot"><h3>올드 버드</h3><span class="th" title="위협 5/5">●●●●●</span></div><p class="mz">실외 · 처치 불가</p><p><b>징후</b> 금속이 우는 소리</p><p><b>대처</b> 근처에서 소리 내지 않는다</p></article><article class="mo" data-z="out"><div class="mpic tr"><img src="img/monsters/t22.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_skull.png" alt=""></div><div class="mot"><h3>서킷 비</h3><span class="th" title="위협 3/5">●●●○○</span></div><p class="mz">실외 · 처치 불가</p><p><b>징후</b> 전기 웅웅</p><p><b>대처</b> 벌집을 건드리지 않는다</p></article><article class="mo" data-z="out"><div class="mpic tr"><img src="img/monsters/t23.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_skull.png" alt=""></div><div class="mot"><h3>툴립 스네이크</h3><span class="th" title="위협 2/5">●●○○○</span></div><p class="mz">실외 · 처치 가능</p><p><b>징후</b> 날갯짓</p><p><b>대처</b> 머리에 붙으면 동료가 떼어 준다</p></article><article class="mo" data-z="out"><div class="mpic tr"><img src="img/monsters/t24.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_steps.png" alt=""></div><div class="mot"><h3>키드내퍼 폭스</h3><span class="th" title="위협 3/5">●●●○○</span></div><p class="mz">실외(숲) · 처치 가능</p><p><b>징후</b> 여우 비명, 흔들리는 수풀</p><p><b>대처</b> 끌려가면 동료가 쫓아가 때린다</p></article><article class="mo" data-z="out"><div class="mpic tr"><img src="img/monsters/t25.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_sound.png" alt=""></div><div class="mot"><h3>자이언트 샙서커</h3><span class="th" title="위협 4/5">●●●●○</span></div><p class="mz">실외(숲) · 처치 가능 · 어려움</p><p><b>징후</b> 날카로운 울음</p><p><b>대처</b> 둥지 알을 건드리지 않는다</p></article><article class="mo" data-z="out"><div class="mpic tr"><img src="img/monsters/t26.png" alt="" loading="lazy"><i>● REC · 흔적만 포착</i><img class="ico" src="img/monsters/icon_sound.png" alt=""></div><div class="mot"><h3>페이오파</h3><span class="th" title="위협 4/5">●●●●○</span></div><p class="mz">실외(숲) · 처치 가능 · 어려움</p><p><b>징후</b> 가지 밟는 소리 뒤의 정적</p><p><b>대처</b> 등을 보이지 않는다</p></article><article class="mo og" data-z="og"><div class="mpic"><img src="img/monsters/hr.png" alt="" loading="lazy"><i>● REC</i></div><div class="mot"><h3>인사담당자</h3><span class="th">●●●○○</span></div><p class="mz">이 봇에만 · 실내 · 처치 불가</p><p>회사 정장을 입은 키 큰 형체. 얼굴 자리에 스마일 스티커가 붙어 있다. 복도 한가운데 서서 '잠깐 면담 가능하세요?'라고 묻는다.</p><p><b>징후</b> 복도 끝에서 구두 소리가 또각또각, 그리고 '잠깐만요'</p><p><b>규칙</b> 대답하면 질문 세 개를 한다(입사 동기, 동료 평가, 회사에 대한 생각). 회사가 듣고 싶은 답을 하면 그냥 비켜 주고, 솔직하게 답하면 공포가 오르지만 단서 실마리를 흘린다. 무시하고 지나가면 따라오지 않지만, 그날 판매 매입률이 10% 깎인다.</p><p class="mcd">등장: 단서가 2개 이상 모였을 때부터, 할당량마다 최대 한 번.</p></article><article class="mo og" data-z="og"><div class="mpic"><img src="img/monsters/copy.png" alt="" loading="lazy"><i>● REC</i></div><div class="mot"><h3>미처리 사본</h3><span class="th">●●●○○</span></div><p class="mz">이 봇에만 · 실내 · 처치 가능 · 삽 3타 (공포 +20)</p><p>나와 똑같은 얼굴, 똑같은 방호복. 깨어나지 못한 사본이다. 내 인벤토리와 똑같은 물건을 들고, 내 말투를 반 박자 늦게 따라 한다.</p><p><b>징후</b> 무전에서 내 목소리가 들린다. 나는 말하지 않았는데.</p><p><b>규칙</b> 크루가 누가 진짜인지 헷갈린다. 진짜임을 증명하려면 그 크루와 나만 아는 이야기를 꺼내야 한다. 처치하면 공포가 크게 오르고, 사본이 들고 있던 물건 하나가 스크랩으로 떨어진다.</p><p class="mcd">등장: 내가 한 번 이상 죽은 뒤부터, 할당량마다 최대 한 번.</p></article><article class="mo og" data-z="og"><div class="mpic"><img src="img/monsters/overtime.png" alt="" loading="lazy"><i>● REC</i></div><div class="mot"><h3>야근자</h3><span class="th">●●●●○</span></div><p class="mz">이 봇에만 · 실내 · 처치 불가 · 손전등을 비추면 물러남</p><p>퇴근하지 못한 직원의 잔재. 형광등이 꺼진 사무 구역에서 타자 치는 소리로 먼저 나타나고, 등을 굽힌 채 천천히 따라온다.</p><p><b>징후</b> 꺼진 사무실에서 타닥타닥 타자 소리, 커피 냄새</p><p><b>규칙</b> 근처에 있는 동안 시계가 두 배로 빨리 간다(구역 하나에 1~2시간). 손전등을 정면으로 비추면 물러나지만 배터리가 빨리 닳는다. 잡히면 시간이 통째로 사라진다(정신 차려 보니 자정 30분 전).</p><p class="mcd">등장: 오후 6시 이후 시설 안, 하루 최대 한 번.</p></article><article class="mo og" data-z="og"><div class="mpic"><img src="img/monsters/collector.png" alt="" loading="lazy"><i>● REC</i></div><div class="mot"><h3>수금원</h3><span class="th">●●●●○</span></div><p class="mz">이 봇에만 · 실내·실외 · 처치 가능 · 5타, 금 저울 드롭</p><p>저울 모양 갑각을 등에 진 거대한 갑각류. 할당량이 모자란 크루를 냄새로 찾아온다.</p><p><b>징후</b> 멀리서 저울 접시가 짤랑짤랑</p><p><b>규칙</b> 가장 비싼 스크랩을 든 사람부터 노린다. 스크랩을 하나 던져 주면 그걸 저울에 올리고 사라진다. 처치하면 비싼 '금 저울'(₡150~250, 양손)을 떨어뜨린다.</p><p class="mcd">등장: 마감 전날이나 마감일에, 할당량 달성률이 50% 미만일 때.</p></article></div>
-    <p style="color:var(--dim);font-size:13px;margin-top:10px">처치 타수는 원작을 참고해 GM이 쓰기 좋게 정리한 값이에요. ●는 위협도예요.</p>
-  </div>
-</section>
+/* greetings */
+.greets{display:grid;gap:14px}
+.greet{padding:18px 20px;border-top:4px solid var(--c)}
+.greet .lbl{color:var(--c)}
+.greet h3{font:700 19px "Galmuri11",monospace;margin:4px 0 10px}
+.greet blockquote{font:italic 16px/1.6 Georgia,"Times New Roman",serif;color:#efe9dd;border-color:var(--c)}
+.greet p{margin:0;font-size:15px;color:var(--dim)}
 
-<div class="band2" aria-hidden="true"><span>오늘도 수고하셨습니다 · 오늘도 수고하셨습니다 · 내일도 수고하십시오 · 오늘도 수고하셨습니다 · 오늘도 수고하셨습니다 · 내일도 수고하십시오 ·&nbsp;</span></div>
-<section id="adventure" class="s6"><div class="stn" aria-hidden="true"><div style="left:-10%;top:10%;width:min(520px,40.0vw);transform:rotate(0deg);opacity:0.45"><svg viewBox="-60 -60 320 320" aria-hidden="true" style="overflow:visible"><defs><filter id="gb15" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter></defs><path d="M146.2,88.1 Q143.1,100.0 155.9,116.6 Q168.8,133.1 149.9,136.0 Q131.1,139.0 125.3,162.3 Q119.5,185.6 104.9,163.9 Q90.4,142.3 69.3,153.5 Q48.3,164.8 40.9,148.4 Q33.5,132.0 25.8,116.0 Q18.1,100.0 19.2,80.8 Q20.3,61.6 43.5,59.9 Q66.6,58.1 76.8,50.7 Q87.1,43.4 101.9,35.1 Q116.7,26.8 125.6,41.7 Q134.6,56.6 141.9,66.5 Q149.2,76.3 146.2,88.1Z" fill="#000" filter="url(#gb15)"/></svg></div><div style="left:70%;top:46%;width:min(520px,40.0vw);transform:rotate(0deg);opacity:0.4"><svg viewBox="-60 -60 320 320" aria-hidden="true" style="overflow:visible"><defs><filter id="gb16" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter></defs><path d="M159.1,85.1 Q156.3,100.0 152.4,111.7 Q148.4,123.3 141.3,133.1 Q134.3,142.9 123.1,147.5 Q111.9,152.1 98.9,156.9 Q85.9,161.8 78.2,149.4 Q70.4,137.1 57.1,132.1 Q43.7,127.1 53.1,113.5 Q62.5,100.0 59.1,89.3 Q55.7,78.7 62.1,69.6 Q68.5,60.5 79.5,59.4 Q90.5,58.3 102.7,46.6 Q114.9,34.9 122.9,48.1 Q130.8,61.3 146.3,65.8 Q161.8,70.2 159.1,85.1Z" fill="#000" filter="url(#gb16)"/></svg></div><div style="left:30%;top:2%;width:min(600px,46.2vw);transform:rotate(0deg);opacity:0.35"><svg viewBox="0 0 400 160" aria-hidden="true"><line x1="209" y1="129" x2="380" y2="97" stroke="#ffffff" stroke-width="1.4" opacity="0.50"/><line x1="265" y1="18" x2="308" y2="13" stroke="#ffffff" stroke-width="1.3" opacity="0.34"/><line x1="201" y1="51" x2="347" y2="111" stroke="#ffffff" stroke-width="1.0" opacity="0.60"/><line x1="25" y1="130" x2="180" y2="81" stroke="#ffffff" stroke-width="1.3" opacity="0.45"/><line x1="382" y1="34" x2="491" y2="71" stroke="#ffffff" stroke-width="1.2" opacity="0.36"/><line x1="33" y1="150" x2="129" y2="195" stroke="#ffffff" stroke-width="0.7" opacity="0.53"/><line x1="325" y1="147" x2="368" y2="142" stroke="#ffffff" stroke-width="0.7" opacity="0.51"/><line x1="142" y1="154" x2="232" y2="175" stroke="#ffffff" stroke-width="1.5" opacity="0.33"/><line x1="223" y1="153" x2="336" y2="139" stroke="#ffffff" stroke-width="0.9" opacity="0.53"/><line x1="77" y1="97" x2="195" y2="102" stroke="#ffffff" stroke-width="0.7" opacity="0.48"/><line x1="367" y1="51" x2="448" y2="81" stroke="#ffffff" stroke-width="1.2" opacity="0.35"/><line x1="4" y1="121" x2="93" y2="118" stroke="#ffffff" stroke-width="0.9" opacity="0.47"/><line x1="292" y1="50" x2="338" y2="70" stroke="#ffffff" stroke-width="1.5" opacity="0.26"/><line x1="226" y1="110" x2="320" y2="129" stroke="#ffffff" stroke-width="1.6" opacity="0.46"/></svg></div><div style="left:0%;top:70%;width:min(520px,40.0vw);transform:rotate(0deg);opacity:0.3"><svg viewBox="0 0 400 160" aria-hidden="true"><line x1="73" y1="106" x2="156" y2="83" stroke="#ffffff" stroke-width="1.1" opacity="0.42"/><line x1="192" y1="73" x2="267" y2="57" stroke="#ffffff" stroke-width="1.3" opacity="0.36"/><line x1="270" y1="126" x2="419" y2="187" stroke="#ffffff" stroke-width="0.8" opacity="0.33"/><line x1="294" y1="92" x2="361" y2="103" stroke="#ffffff" stroke-width="1.5" opacity="0.54"/><line x1="86" y1="48" x2="124" y2="64" stroke="#ffffff" stroke-width="0.8" opacity="0.50"/><line x1="215" y1="95" x2="324" y2="127" stroke="#ffffff" stroke-width="1.2" opacity="0.36"/><line x1="46" y1="76" x2="207" y2="25" stroke="#ffffff" stroke-width="1.3" opacity="0.47"/><line x1="64" y1="33" x2="200" y2="26" stroke="#ffffff" stroke-width="1.0" opacity="0.42"/><line x1="40" y1="113" x2="163" y2="116" stroke="#ffffff" stroke-width="0.9" opacity="0.53"/><line x1="330" y1="87" x2="380" y2="71" stroke="#ffffff" stroke-width="0.8" opacity="0.28"/><line x1="259" y1="87" x2="324" y2="111" stroke="#ffffff" stroke-width="1.2" opacity="0.53"/><line x1="327" y1="109" x2="431" y2="156" stroke="#ffffff" stroke-width="0.7" opacity="0.49"/><line x1="354" y1="77" x2="502" y2="34" stroke="#ffffff" stroke-width="1.0" opacity="0.34"/><line x1="159" y1="112" x2="218" y2="104" stroke="#ffffff" stroke-width="1.4" opacity="0.36"/></svg></div></div><div class="drp"><i style="left:94.0%;width:5px;height:60px"></i><i style="left:97.9%;width:6px;height:66px"></i><i style="left:64.5%;width:11px;height:88px"></i><i style="left:24.2%;width:7px;height:174px"></i><i style="left:59.7%;width:10px;height:170px"></i><i style="left:90.7%;width:5px;height:139px"></i><i style="left:86.6%;width:7px;height:123px"></i><i style="left:20.3%;width:9px;height:159px"></i><i style="left:92.0%;width:12px;height:148px"></i><i style="left:56.4%;width:9px;height:138px"></i></div>
-  <div class="wrap">
-    <p class="t">열람 제한 · 이 페이지는 안내서에 없어요 · ...</p>
-    <h2>연애 안 해도 할 얘기는 많아요</h2>
-    <p style="color:var(--dim);max-width:42em">크루랑 관계는 곁들임이에요. 호감도가 바닥이어도 미스터리, 사건, 엔딩은 다 열려 있어요.</p>
-    <div class="adv">
-      <div class="av"><span class="big">◈ —</span><h3>회사의 진실</h3><p>어딘가에 뭔가 숨어 있어요. 안내서엔 안 적혀 있어요. 찾으면 상태창에 ◈ 표시가 생겨요.</p><div class="cl"><span>? ? ?</span></div></div>
-      <div class="av"><h3>랜덤 이벤트</h3><p>가끔, 아주 가끔 평소랑 다른 일이 생겨요. 뭔지는 그때 가서.</p></div>
-      <div class="av"><h3>회사 의뢰</h3><p>가끔 아침 방송으로 특별 의뢰가 내려와요. 해내면 보너스.</p></div>
-    </div>
-    <div class="av" style="margin-top:14px;border-left:3px solid #ff4b3a"><h3>부활에도 대가가 있어요</h3><p>같은 할당량 안에서 세 번째로 죽으면 다음 날 안 깨어날 수도 있어요. 나도, 크루도.</p></div>
-    <h2 style="margin-top:44px">엔딩 6종</h2>
-    <p style="color:var(--dim);max-width:42em">제일 흔한 건 해고예요. 나머지는 직접 찾아보세요. 엔딩 뒤에는 후일담도 있어요.</p>
-    <div class="ens"><div class="en" style="--ec:#8fa597"><span class="eno">ENDING 1</span><h3>해고</h3><p class="etag">가장 흔한 결말</p><details><summary>조건 보기</summary><p>할당량 미달</p></details><p class="aft"><b>후일담 · 전 회차의 흔적</b><br>후일담은 없어요. 대신 다음 회차 위성에 지난 회차의 내가 남긴 흔적이 나와요.</p></div><div class="en" style="--ec:#ffc94a"><span class="eno">ENDING 2</span><h3>???</h3><p class="etag">일만 열심히 한 사람의 결말</p><p class="aft"><b>후일담</b><br>있음</p></div><div class="en" style="--ec:#c9a6ff"><span class="eno">ENDING 3</span><h3>???</h3><p class="etag">미스터리 루트</p><p class="aft"><b>후일담</b><br>있음</p></div><div class="en" style="--ec:#5cff9d"><span class="eno">ENDING 4</span><h3>???</h3><p class="etag">모험 루트의 정점</p><p class="aft"><b>후일담</b><br>있음</p></div><div class="en" style="--ec:#ff4b3a"><span class="eno">ENDING 5</span><h3>???</h3><p class="etag">호러 루트</p><p class="aft"><b>후일담</b><br>있음</p></div><div class="en" style="--ec:#ff7a9a"><span class="eno">ENDING 6</span><h3>???</h3><p class="etag">선택 변주</p><p class="aft"><b>후일담</b><br>있음</p></div></div>
-  </div>
-</section>
-
-<style>
-.gr{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:28px}
-.g{flex:0 0 min(320px,82%);scroll-snap-align:start;background:var(--bg2);border:1px solid var(--line);border-top:4px solid var(--gc);border-radius:8px;padding:18px}
-.g small{color:var(--gc);font-weight:600}
-.g h3{font-size:22px;margin:6px 0 8px}
-.g p{margin:0;font-size:15px;color:var(--dim)}
-.gq{margin:0 0 10px;padding:0 0 0 12px;border-left:2px solid var(--gc);font:italic 16px/1.55 Georgia,"Times New Roman",serif;color:var(--ink)}
-.navb{display:flex;gap:8px;margin-top:8px}
-.navb button{width:44px;height:44px;border-radius:50%;border:1px solid var(--gd);background:transparent;color:var(--g);font-size:18px;cursor:pointer}
-.navb button:focus-visible{outline:2px solid var(--o)}
-</style>
-<section id="greet" class="s7"><div class="stn" aria-hidden="true"><div style="left:60%;top:20%;width:min(480px,36.9vw);transform:rotate(0deg);opacity:0.25"><svg viewBox="0 0 400 160" aria-hidden="true"><line x1="271" y1="126" x2="384" y2="127" stroke="#ffffff" stroke-width="1.0" opacity="0.60"/><line x1="116" y1="24" x2="191" y2="8" stroke="#ffffff" stroke-width="0.9" opacity="0.34"/><line x1="43" y1="52" x2="126" y2="57" stroke="#ffffff" stroke-width="0.8" opacity="0.27"/><line x1="81" y1="87" x2="173" y2="106" stroke="#ffffff" stroke-width="1.4" opacity="0.40"/><line x1="40" y1="116" x2="185" y2="103" stroke="#ffffff" stroke-width="1.3" opacity="0.35"/><line x1="366" y1="133" x2="505" y2="192" stroke="#ffffff" stroke-width="0.8" opacity="0.44"/><line x1="293" y1="128" x2="383" y2="99" stroke="#ffffff" stroke-width="1.2" opacity="0.29"/><line x1="282" y1="1" x2="386" y2="-1" stroke="#ffffff" stroke-width="0.7" opacity="0.42"/><line x1="200" y1="59" x2="357" y2="111" stroke="#ffffff" stroke-width="1.5" opacity="0.34"/><line x1="10" y1="60" x2="65" y2="70" stroke="#ffffff" stroke-width="0.9" opacity="0.29"/><line x1="113" y1="65" x2="256" y2="60" stroke="#ffffff" stroke-width="0.9" opacity="0.49"/><line x1="18" y1="33" x2="151" y2="63" stroke="#ffffff" stroke-width="0.7" opacity="0.27"/><line x1="202" y1="105" x2="245" y2="103" stroke="#ffffff" stroke-width="0.9" opacity="0.28"/><line x1="68" y1="46" x2="168" y2="11" stroke="#ffffff" stroke-width="1.2" opacity="0.56"/></svg></div></div><div class="drp"><i style="left:90.8%;width:11px;height:173px"></i><i style="left:10.0%;width:8px;height:123px"></i><i style="left:52.9%;width:6px;height:58px"></i><i style="left:44.7%;width:8px;height:71px"></i><i style="left:4.4%;width:10px;height:52px"></i><i style="left:42.4%;width:10px;height:112px"></i></div>
-  <div class="wrap">
-    <p class="t">&gt; SELECT GREETING</p>
-    <h2>그리팅 4종</h2>
-    <div class="gr" id="gr">
-      <div class="g" style="--gc:#5cff9d"><small>그리팅 1 · 기본</small><h3>첫 출근</h3><blockquote class="gq">Landing arrived as a tremor before it arrived as sound.</blockquote><p>레이는 이미 끝까지 내려간 레버를 놓지 못하고, 사일러스는 매여 있는 헬멧 끈을 두 번 확인한다. 문이 열리면 어둠이 햇빛 끝에서 딱 멈춰 있다.</p></div>
-      <div class="g" style="--gc:#ff4b3a"><small>그리팅 2 · 진지한 호러</small><h3>일식 속에 혼자</h3><blockquote class="gq">The lights went out one floor at a time.</blockquote><p>무전은 끊겼고 배터리는 한 칸. 금괴를 내려놓아야 뛸 수 있는데, 팔이 놓지 않는다. 복도 끝에서 쇠 끌리는 소리가 멈췄다가 다시 시작된다.</p></div>
-      <div class="g" style="--gc:#ffc94a"><small>그리팅 3 · 건조한 코미디</small><h3>마감일의 벨</h3><blockquote class="gq">On 71-Gordion the wind has nowhere to go, so it doesn't bother.</blockquote><p>할당량까지 59크레딧이 모자란다. 핀은 하면 안 되는 걸 알면서 벨로 손이 가고, 다 치고 나서도 손을 떼지 않는다. 데스크 안쪽 어둠이 몸을 일으킨다.</p></div>
-      <div class="g" style="--gc:#a9c7ff"><small>그리팅 4 · 관계</small><h3>이륙 1분 후</h3><blockquote class="gq">One minute to midnight, the lever went down.</blockquote><p>레이가 레버를 보며 말한다. 기다렸을 거라고, 아마, 아니 기다렸을 거라고. 뒤에서 바늘과 펜이 동시에 멈춘다.</p></div>
-    </div>
-    <div class="navb"><button id="pv" aria-label="이전">‹</button><button id="nx" aria-label="다음">›</button></div>
-  </div>
-</section>
-
-<style>
-.use{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
-.u{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:18px}
-.u h3{font-size:20px;color:var(--o)}
-.u p{margin:6px 0 0;font-size:15px;color:var(--dim)}
-.u code{color:var(--g);font-size:13px}
-@media(max-width:760px){.use{grid-template-columns:1fr}}
-footer{padding:80px 0 56px;color:var(--dim);font-size:13px;border-top:1px solid var(--line)}
-</style>
-<style>
-#use .wrap{max-width:1080px}
-.ap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;background:#f3efe6;color:#1d1b17;border-radius:20px;padding:34px;margin-top:26px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.ap::before{content:"";position:absolute;inset:14px;border:1.5px dashed #c9c1b0;border-radius:12px;pointer-events:none}
-.ap-k{font:600 13px/1 "IBM Plex Sans KR",sans-serif;letter-spacing:.12em;color:#8a7f6a}
-.ap h3{font:800 clamp(28px,4.4vw,40px)/1.15 "IBM Plex Sans KR",sans-serif;margin:10px 0 10px;color:#1d1b17}
-.ap p{margin:0;color:#5b5446;font-size:16px}
-.ap-st{display:block;width:min(220px,60%);margin:-6px 0 10px -6px;transform:rotate(-5deg);pointer-events:none}
-.ap-f{margin:18px 0 0;padding:0;list-style:none;font-size:15px;color:#3b362d}
-.ap-f li{padding:7px 0;border-top:1px solid #ded6c5;display:flex;gap:10px}.ap-f li::before{content:"☑";color:#d8481c}
+/* join */
+.form{background:#f2eee4;color:#1d1b17;padding:26px 22px;box-shadow:6px 6px 0 #000}
+.form .fh{font:12px "Galmuri11",monospace;letter-spacing:.1em;color:#8a7f6a}
+.form h3{font:700 26px/1.3 "Galmuri11",monospace;margin:8px 0 12px}
+.form ul{list-style:none;padding:0;margin:0 0 18px}
+.form li{padding:8px 0;border-top:1px solid #dcd3c1;font-size:15px}
+.form li::before{content:"☑";color:#d8481c;margin-right:8px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.cards a{display:block;text-decoration:none;color:#1d1b17;text-align:center;border-radius:12px;transition:transform .15s}
-.cards a:hover{transform:translateY(-3px) rotate(-1deg)}.cards a:focus-visible{outline:3px solid #ff6a1a;outline-offset:3px}
-.cards img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
-.cards b{display:block;margin-top:10px;font:800 15px "IBM Plex Sans KR",sans-serif}
-.cards span{display:inline-block;margin-top:6px;background:#1d1b17;color:#f3efe6;border-radius:99px;padding:8px 16px;font-weight:700;font-size:14px}
-.fl{margin:26px 0 0;padding:0;list-style:none;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0a0d0b}
-.fl li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
-.fl li:first-child{border-top:0}
-.fl b{display:block;font:700 16px "IBM Plex Sans KR",sans-serif;color:var(--ink)}.fl span{color:var(--dim);font-size:14px}
-.fl em{font-style:normal;font:500 12px "IBM Plex Mono",monospace;color:#6f8a77;white-space:nowrap}
-.fl a{min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:99px;border:1px solid var(--g);color:var(--g);text-decoration:none;font-weight:700;font-size:14px}
-.fl a:hover{background:var(--g);color:#07100a}.fl a:focus-visible{outline:2px solid #ff6a1a}
-.term{margin-top:26px;border:1px solid #1f6b40;border-radius:16px;overflow:hidden;background:#020403}
-.term-h{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#0b130e;border-bottom:1px solid #1c2a21;font:500 13px "IBM Plex Mono",monospace;color:#6f8a77}
-.term-h i{width:11px;height:11px;border-radius:50%;background:#2a3a30}.term-h i:first-child{background:#ff5f57}.term-h i:nth-child(2){background:#febc2e}.term-h i:nth-child(3){background:#28c840}
-.term-h span{margin-left:8px}
-.term-b{padding:22px}
-.term-b h3{font:800 24px "IBM Plex Sans KR",sans-serif;color:#e6efe8}.term-b h3 small{font:500 14px "Galmuri9",monospace;color:#5cff9d;margin-left:8px}
-.term-b>p{margin:6px 0 0;color:#8fa597}
-.cmd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 18px}
-.cmd{display:block}
-.cpu{position:relative;display:block;width:100%;text-align:left;font:500 15px "IBM Plex Mono",monospace;color:#5cff9d;background:#000;border:1px solid #1f6b40;border-radius:10px;padding:16px 18px;overflow-wrap:anywhere;cursor:pointer;transition:border-color .15s,background .15s}
-.cpu::before{content:"$ ";color:#3d6b4c}
-.cpu:hover{border-color:#5cff9d;background:#03110a}.cpu:focus-visible{outline:2px solid #ff6a1a}
-.cpu small{display:block;margin-top:6px;font:500 12px "Galmuri9",monospace;color:#6f8a77}
-.cpu.ok{border-color:#5cff9d;background:#062012}.cpu.ok small{color:#5cff9d}
-.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#1c2a21;border:1px solid #1c2a21;border-radius:12px;overflow:hidden}
-.feat div{background:#050806;padding:14px}.feat b{display:block;font:700 15px "IBM Plex Sans KR",sans-serif;color:#e6efe8}.feat span{font-size:13.5px;color:#8fa597}
-.warnx{margin-top:18px;background:#2a0f08;border:2px solid #ff6a1a;border-radius:14px;padding:16px 18px}.warnx b{display:block;font:900 19px "IBM Plex Sans KR",sans-serif;color:#ff8a3a}.warnx span{display:block;margin-top:6px;font-size:15px;color:#f1d9c8}.warnx em{font-style:normal;font-weight:800;color:#fff}
-.tips{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
-.tips div{border-left:3px solid var(--gd);padding:4px 0 4px 14px}.tips b{display:block;font:700 15px "IBM Plex Sans KR",sans-serif;color:var(--ink)}.tips span{font-size:14px;color:var(--dim)}
-@media(max-width:860px){.ap{grid-template-columns:1fr;padding:28px 22px}.feat{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.fl li{grid-template-columns:minmax(0,1fr) auto}.fl em{display:none}.tips,.feat{grid-template-columns:1fr}}
-</style>
-<section id="use" class="s7">
-  <div class="wrap">
-    <p class="t">입사 서류 · 다운로드</p>
-    <h2>입사하기</h2>
-    <div class="ap">
-      <div>
-        <img class="ap-st" src="img/stamp.png" alt="">
-        <div class="ap-k">THE COMPANY · 신규 직원 입사 신청서</div>
-        <h3>카드 한 장이면<br>입사 끝이에요</h3>
-        <p>PNG를 실리태번에 불러오면 아래가 전부 같이 들어와요.</p>
-        <ul class="ap-f"><li>크루 4명과 GM 설정</li><li>로어북 77항목 (위성·괴물·규칙)</li><li>상태창을 그려 주는 정규식 11개</li><li>그리팅 4종</li></ul>
-      </div>
-      <div class="cards">
-        <a href="files/THE-COMPANY-card.png" download><img src="img/card-light.jpg" alt="흰 배경 봇 카드"><b>흰 배경</b><span>받기</span></a>
-        <a href="files/THE-COMPANY-card-dark.png" download><img src="img/card-dark.jpg" alt="검은 배경 봇 카드"><b>검은 배경</b><span>받기</span></a>
-      </div>
-    </div>
-    <ul class="fl"><li><div><b>세계관 전용 로어북</b><span>크루 없이 리썰 컴퍼니 세계관만. 다른 캐릭터에 그대로 붙여요.</span></div><em>JSON · 64항목</em><a href="files/lethal-company-world-lorebook-en.json" download>받기</a></li></ul>
-    <div class="term">
-      <div class="term-h"><i></i><i></i><i></i><span>the-company-companion · 실리태번 확장</span></div>
-      <div class="term-b">
-        <h3>동봉 확장<small style="color:#ff8a3a">번역 쓰면 필수</small></h3>
-        <p>없어도 봇은 돌아가요. 깔면 훨씬 편해요. <b style="color:#ff8a3a">번역 쓸 땐 필수예요.</b> 실리태번 확장 → 확장 설치에 붙여 넣으세요.</p>
-        <div class="cmd"><button class="cpu" type="button" id="cpyBtn">https://github.com/lolopresent/the-company-companion<small>누르면 복사돼요</small></button></div>
-        <div class="feat">
-          <div><b>행동 버튼</b><span>터미널·줍기·스캔·숨기·도망·이륙·위성. 누르면 바로 답.</span></div>
-          <div><b>상태창 대신 그리기</b><span>정규식이 안 돌거나 번역을 켜도 상태창 그대로.</span></div>
-          <div><b>숫자 고정 · 주사위</b><span>수치가 안 꼬이고, 진짜 난수로 판정.</span></div>
-          <div><b>레이더 패널</b><span>할당량·크루·인벤토리 한눈에.</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="warnx"><b>⚠ 번역 기능 쓸 거면 확장 필수!</b><span>영챗 봇이라 번역을 켜면 상태창 줄까지 번역돼서 화면에서 사라져요. 동봉 확장(1.6 이상)을 깔면 원문으로 상태창을 다시 그려 줘서, <em>본문은 한국어로 읽고 상태창은 그대로</em> 볼 수 있어요.</span></div>
-    <div class="tips">
-      <div><b>정규식은 꼭 허용</b><span>카드를 불러올 때 물어보면 허용. 놓쳤다면 확장 → 정규식 → 범위 지정 스크립트에서 켜고 새로고침.</span></div>
-      <div><b>권장 설정</b><span>컨텍스트 16k 이상, 로어북 스캔 깊이 4 이상, 응답 길이 1000토큰 정도.</span></div>
+.cards a{display:block;text-align:center;text-decoration:none;color:#1d1b17}
+.cards img{display:block;width:100%;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+.cards b{display:block;margin:10px 0 6px;font-size:14px}
+.cards span{display:inline-block;font:700 13px "Galmuri11",monospace;background:#1d1b17;color:#f2eee4;padding:8px 16px}
+.file{display:flex;align-items:center;gap:14px;margin-top:18px;padding:16px 18px}
+.file div{flex:1;min-width:0}
+.file h4{margin:0;font-size:16px}
+.file p{margin:2px 0 0;font-size:13px;color:var(--dim)}
+.file a{flex:none;font:700 13px "Galmuri11",monospace;color:var(--g);border:2px solid var(--g);padding:8px 14px;text-decoration:none}
+.warn{margin-top:18px;padding:18px;background:#2a0f08;border:2px solid #ff6a1a}
+.warn h4{margin:0 0 6px;font:700 18px "Galmuri11",monospace;color:#ff8a3a}
+.warn p{margin:0;font-size:15px;color:#f1d9c8}
+.warn em{font-style:normal;font-weight:700;color:#fff}
+.ext{margin-top:18px;padding:20px}
+.ext h4{margin:0;font:700 19px "Galmuri11",monospace}
+.ext h4 small{font-size:12px;color:#ff8a3a;margin-left:8px}
+.ext > p{margin:6px 0 0;font-size:15px;color:var(--dim)}
+.cpu{display:block;width:100%;margin-top:14px;text-align:left;background:#000;border:2px solid #1f6b40;padding:14px 16px;font:14px/1.6 "Galmuri9",monospace;color:var(--g);cursor:pointer;overflow-wrap:anywhere}
+.cpu small{display:block;font-size:11px;color:#6f8a77;margin-top:4px}
+.cpu.ok small{color:var(--a)}
+.exl{margin:14px 0 0;padding:0;list-style:none}
+.exl li{padding:9px 0;border-top:1px solid #1c2a21;font-size:14px;color:var(--dim)}
+.exl b{color:var(--ink);margin-right:6px}
+.tips{display:grid;gap:12px;margin-top:20px}
+.tips div{border-left:3px solid #1f6b40;padding:2px 0 2px 12px;font-size:14px;color:var(--dim)}
+.tips b{display:block;color:var(--ink);font-size:15px}
+footer{padding:56px 0 70px;text-align:center;color:#56685c;font:12px/1.8 "Galmuri11",monospace}
+footer b{display:block;font-size:22px;color:#cfc6b8;margin-bottom:8px}
+@media (max-width:520px){section{padding:70px 0} h2{font-size:25px} .orig{flex-direction:column} .oimg{width:min(220px,100%);height:auto;aspect-ratio:1;margin:0 auto} .cards{gap:10px} }
+@media (prefers-reduced-motion:reduce){#chase{height:auto} #chase .st{position:relative;height:80vh} .radio,.big{opacity:1}}
+</style></head><body>
+
+<section id="chase" style="padding:0"><div class="st" id="st">
+  <div class="cor" id="cor"></div><div class="red" id="red"></div><div class="vig"></div>
+  <div class="txt">
+    <span class="radio" data-t="0.08">『신입… 들려? 지금 어디야.』</span>
+    <span class="radio" data-t="0.22">『레이더에 점이 하나 더 있어. 네 바로 뒤에.』</span>
+    <span class="radio" data-t="0.38">『뛰어. 지직… 정문까지… 지직…』</span>
+    <span class="radio" data-t="0.52">『…ㅈ… 뒤 보지 마.』</span>
+    <div class="big" data-t="0.66">뛰어.</div>
+  </div>
+  <div class="door l"></div><div class="door r"></div><div class="clank">철컥.</div>
+  <a class="skip" href="#top">건너뛰기 ▸</a>
+</div></section>
+
+<section class="hero" id="top"><div class="scene"><img src="img/hero.png" alt="위성에 내린 함선과 공장"></div>
+<div class="wrap inner">
+  <img class="stamp" src="img/stamp.png" alt="THE COMPANY">
+  <span class="lbl">리썰 컴퍼니 배경 · 실리태번 GM봇</span>
+  <h1>THE COMPANY</h1>
+  <p class="tl">어서 오세요, 신규 직원 여러분! 버려진 위성에서 고철을 줍고, 자정 전에 돌아오면 돼요. 걱정 마세요. 회사는 여러분을 믿으니까요. 진짜로요.</p>
+  <div class="quota">이번 할당량 · 130 크레딧 / 기한 3일</div>
+  <ul class="chips"><li>미남 크루 4인</li><li>위성 12곳</li><li>괴물 31종</li><li>인벤토리 연동</li><li>관전 모드</li><li>엔딩 6종</li><li>영챗 · 상태창은 한국어</li></ul>
+  <div class="cta"><a class="btn" href="#join">입사하기 · 봇 카드 받기</a><a class="btn ghost" href="#crew">먼저 둘러보기</a></div>
+</div></section>
+
+<section id="crew"><div class="wrap">
+  <span class="lbl">&gt; CREW_ROSTER</span><h2>같이 일할 동료들</h2>
+  <p class="lead">다들 성실하고 착한 사람들이에요. 호감도는 사람마다 따로 오르내리고, 어느 선을 넘으면 숨겨 둔 얘기가 풀려요.</p>
+  <div class="grid2">
+    <article class="crew px" style="--c:#5cff9d">
+      <div class="crew-top"><img src="img/ray.jpg" alt="레이 코왈스키" loading="lazy"><div>
+        <span class="lbl">무전 너머 목소리</span><h3>레이 코왈스키</h3><p class="sub">27 · 함선 터미널 담당</p></div></div>
+      <p>부스스한 곱슬 흑발에 은테 안경. 다크서클이 진하고, 웃으면 이상하게 어려 보인다.</p><p>겁 많고 말 많다. 레이더로 다 지켜보면서 문을 열어 주고, 상황이 나빠질수록 실없는 농담이 는다.</p>
+      <blockquote>「어, 레이더에 빨간 점 있는데. 아니 괜찮아. 아마도.」</blockquote>
+      <p class="secret"><b>비밀</b> 이륙 레버만 잡으면 손이 떨린다.</p>
+      <div class="aff"><span>시작 호감 40</span><div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div>
+    </article>
+    <article class="crew px" style="--c:#b8c4cc">
+      <div class="crew-top"><img src="img/silas.jpg" alt="사일러스 베인" loading="lazy"><div>
+        <span class="lbl">등 뒤의 벽</span><h3>사일러스 베인</h3><p class="sub">34 · 전직 광부, 호위 담당</p></div></div>
+      <p>190에 가까운 키, 짧은 잿빛 머리에 회색 눈. 턱에서 목까지 흉터가 있고, 어깨엔 늘 삽.</p><p>무뚝뚝하고 말이 없다. 앞장서서 길을 뚫고, 신입은 투덜대면서도 다 챙긴다.</p>
+      <blockquote>「아무도 두고 가지 않는다. 너도.」</blockquote>
+      <p class="secret"><b>비밀</b> 다친 사람을 업고 뛸 때면 누군가의 이름을 작게 부른다.</p>
+      <div class="aff"><span>시작 호감 25</span><div class="seg"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div>
+    </article>
+    <article class="crew px" style="--c:#ffc94a">
+      <div class="crew-top"><img src="img/finn.jpg" alt="핀 오세이" loading="lazy"><div>
+        <span class="lbl">대형견</span><h3>핀 오세이</h3><p class="sub">21 · 신입</p></div></div>
+      <p>갈색 피부에 대충 묶은 곱슬머리. 웃으면 보조개랑 덧니가 보이고, 방호복엔 스티커가 덕지덕지.</p><p>밝고 시끄럽고 호기심이 넘친다. 고무오리만 보면 정신을 못 차린다. 무섭다면서 늘 맨 앞에 서 있다.</p>
+      <blockquote>「괜찮아요. 원래 이래요. 맞죠?」</blockquote>
+      <p class="secret"><b>비밀</b> 죽었다 돌아온 날 밤엔 혼자 못 잔다.</p>
+      <div class="aff"><span>시작 호감 60</span><div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div>
+    </article>
+    <article class="crew px" style="--c:#a9c7ff">
+      <div class="crew-top"><img src="img/noah.jpg" alt="노아 서" loading="lazy"><div>
+        <span class="lbl">정체불명 냉미남</span><h3>노아 서</h3><p class="sub">30 · 회사 파견 품질관리관</p></div></div>
+      <p>깔끔하게 넘긴 흑발, 길게 찢어진 눈에 옅은 회색 눈동자. 검은 가죽 장갑에 회사 배지.</p><p>존댓말을 꼬박꼬박 쓰고 예의도 바른데, 온기가 하나도 없다. 괴물 습성을 이상할 만큼 잘 안다.</p>
+      <blockquote>「첫 근무 시작, 08시 02분. 기록해 두겠습니다.」</blockquote>
+      <p class="secret"><b>비밀</b> 보고서에서 내 항목만 유독 길다.</p>
+      <div class="aff"><span>시작 호감 15</span><div class="seg"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div></div>
+    </article></div>
+  <div class="pairs"><div class="pair px"><div class="pn"><span style="color:#5cff9d">레이</span><em>↔</em><span style="color:#a9c7ff">노아</span></div><p>터미널 권한을 두고 신경전. 솔직히 레이는 노아가 무섭다.</p></div><div class="pair px"><div class="pn"><span style="color:#b8c4cc">사일러스</span><em>↔</em><span style="color:#ffc94a">핀</span></div><p>형 동생 같은 사이. 핀이 사고를 치면 사일러스가 말없이 수습한다.</p></div><div class="pair px"><div class="pn"><span style="color:#a9c7ff">노아</span><em>↔</em><span style="color:#b8c4cc">사일러스</span></div><p>서로 안 믿는다. 사일러스는 노아를 '회사 개'라고 부른다.</p></div><div class="pair px"><div class="pn"><span style="color:#5cff9d">레이</span><em>↔</em><span style="color:#ffc94a">핀</span></div><p>함선 소음 담당 2인조. 무전이 조용할 날이 없다.</p></div></div>
+  <p class="note">나랑은 우정이든 라이벌이든 로맨스든 어느 쪽으로든 갈 수 있어요. 관계를 안 쌓아도 모험만으로 충분히 굴러가요.</p>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <span class="lbl">&gt; JOB_GUIDE</span><h2>업무는 간단해요</h2>
+  <div class="steps">
+    <div class="step px"><span class="n">1</span><div><h3>위성에 착륙</h3><p>오전 8시. 터미널에서 위성을 고르고 장비를 사요.</p></div></div>
+    <div class="step px"><span class="n">2</span><div><h3>고철 줍기</h3><p>어두운 시설 안에서요. 괴물은 덮치기 전에 꼭 낌새가 있어요.</p></div></div>
+    <div class="step px"><span class="n">3</span><div><h3>자정 전에 복귀</h3><p>자정이 되면 배는 알아서 떠요. 밖에 있으면 두고 가요.</p></div></div>
+    <div class="step px"><span class="n">4</span><div><h3>마감일에 팔기</h3><p>71-고르디온에서 팔아 할당량을 채워요. 첫 할당량은 130 크레딧이에요.</p></div></div>
+    <div class="step px bad"><span class="n">✕</span><div><h3>못 채우면 해고</h3><p>크루 전원이 에어록 밖으로 나가요.</p></div></div>
+  </div>
+  <span class="lbl">&gt; STATUS_SCREEN</span><h2>매 답장 끝에 뜨는 상태창</h2>
+  <p class="lead">봇은 한 줄만 쓰고, 화면에서는 함선 컴퓨터처럼 그려져요. 주운 건 바로 인벤토리에 들어가고, 노선도에서 누가 어디 있는지 보여요.</p>
+  <div class="screen"><div style="max-width:470px;margin:16px auto 0;border-radius:14px;padding:9px;background:linear-gradient(145deg,#2a2e2b,#121513);box-shadow:0 10px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);"><div class="tc-crt" style="font-family:'Galmuri9','Galmuri11','DungGeunMo','IBM Plex Mono',Consolas,monospace;position:relative;border-radius:8px;padding:12px 14px 10px;color:#7dffb0;font-size:12px;line-height:1.6;text-shadow:0 0 5px rgba(92,255,157,.55);background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 40%,#08301a 0%,#031109 70%,#010603 100%);box-shadow:inset 0 0 28px rgba(0,0,0,.85),inset 0 0 2px rgba(92,255,157,.4);"><div style="display:flex;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:.06em;border-bottom:1px solid rgba(92,255,157,.35);padding-bottom:5px;"><span>▣ COMPANY OS · SHIP TERMINAL</span><span style="color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);white-space:nowrap;">Q1·D-2·14:20</span></div><div style="margin-top:6px;font-size:11.5px;"><span style="color:#3fae6c;text-shadow:none;">&gt; ORBIT</span> 61-마치 <span style="color:#3fae6c;text-shadow:none;">· WX</span> 비 <span style="color:#3fae6c;text-shadow:none;">· LOC</span> 시설 2층 사무실</div><div style="font-size:11.5px;"><span style="color:#3fae6c;text-shadow:none;">&gt; CLUE</span> <span style="color:#c9a6ff;text-shadow:0 0 5px rgba(201,166,255,.6);">◈ 1/8</span> <span style="color:#3fae6c;text-shadow:none;">· TASK</span> 없음</div><div style="border:1px solid rgba(92,255,157,.35);border-radius:4px;padding:6px 9px 7px;margin-top:9px;position:relative;"><span style="position:absolute;top:-8px;left:8px;background:#04170c;padding:0 5px;font-size:10px;letter-spacing:.12em;color:#3fae6c;text-shadow:none;">QUOTA</span><div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:20px;color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);">40<span style="font-size:12px;"> / 130</span></span><span style="font-size:11px;">SHIP ₡62 · CR 45</span></div><div style="height:9px;margin:4px 0 2px;background:repeating-linear-gradient(90deg,rgba(92,255,157,.10) 0 7px,transparent 7px 9px);"><div style="height:9px;width:31%;background:repeating-linear-gradient(90deg,#ffb347 0 7px,transparent 7px 9px);box-shadow:0 0 6px #ffb347;"></div></div></div><div style="border:1px solid rgba(92,255,157,.35);border-radius:4px;padding:6px 9px 7px;margin-top:9px;position:relative;"><span style="position:absolute;top:-8px;left:8px;background:#04170c;padding:0 5px;font-size:10px;letter-spacing:.12em;color:#3fae6c;text-shadow:none;">OPERATOR</span><div style="display:flex;justify-content:space-between;"><span>나</span><span>HP 82</span></div><div style="height:9px;margin:4px 0 2px;background:repeating-linear-gradient(90deg,rgba(92,255,157,.10) 0 7px,transparent 7px 9px);"><div style="height:9px;width:82%;background:repeating-linear-gradient(90deg,#5cff9d 0 7px,transparent 7px 9px);box-shadow:0 0 6px #5cff9d;"></div></div><div style="font-size:11px;color:#3fae6c;text-shadow:none;">STA 헐떡임 · FEAR 55 · WT 24lb</div><div><span style="display:inline-block;min-width:23%;box-sizing:border-box;border:1px solid rgba(92,255,157,.4);border-radius:3px;padding:2px 5px;margin:3px 2% 0 0;font-size:11px;"><span style="color:#3fae6c;text-shadow:none;">1</span> 손전등 🔋60%</span><span style="display:inline-block;min-width:23%;box-sizing:border-box;border:1px solid rgba(92,255,157,.4);border-radius:3px;padding:2px 5px;margin:3px 2% 0 0;font-size:11px;"><span style="color:#3fae6c;text-shadow:none;">2</span> 금색 컵 ₡88</span><span style="display:inline-block;min-width:23%;box-sizing:border-box;border:1px solid rgba(92,255,157,.4);border-radius:3px;padding:2px 5px;margin:3px 2% 0 0;font-size:11px;"><span style="color:#3fae6c;text-shadow:none;">3</span> —</span><span style="display:inline-block;min-width:23%;box-sizing:border-box;border:1px solid rgba(92,255,157,.4);border-radius:3px;padding:2px 5px;margin:3px 2% 0 0;font-size:11px;"><span style="color:#3fae6c;text-shadow:none;">4</span> —</span><span style="display:inline-block;border:1px solid rgba(255,179,71,.6);border-radius:3px;padding:2px 5px;margin-top:3px;font-size:11px;color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);">UTIL 삽</span></div></div><div style="border:1px solid rgba(92,255,157,.35);border-radius:4px;padding:9px 6px 8px;margin-top:9px;position:relative;"><span style="position:absolute;top:-8px;left:8px;background:#04170c;padding:0 5px;font-size:10px;letter-spacing:.12em;color:#3fae6c;text-shadow:none;">POSITION</span><div style="position:relative;display:grid;grid-template-columns:repeat(5,1fr);"><div style="position:absolute;left:10%;right:10%;top:6px;height:2px;opacity:.75;background:linear-gradient(90deg,#5cff9d,#b8f06a 25%,#ffd34a 50%,#ff9a3a 75%,#ff4b3a);"></div><div style="position:absolute;left:10%;right:10%;top:6px;height:2px;background:repeating-linear-gradient(90deg,transparent 0 6px,#04170c 6px 9px);"></div><div style="text-align:center;position:relative;z-index:1;"><div style="width:11px;height:11px;margin:0 auto;border-radius:2px;background:#04170c;border:2px solid #5cff9d;box-shadow:0 0 7px #5cff9d;"></div><div style="font-size:10px;margin-top:3px;color:#5cff9d;text-shadow:0 0 4px #5cff9d;letter-spacing:.02em;">함선</div></div><div style="text-align:center;position:relative;z-index:1;"><div style="width:11px;height:11px;margin:0 auto;border-radius:2px;background:#04170c;border:2px solid #b8f06a;box-shadow:0 0 7px #b8f06a;"></div><div style="font-size:10px;margin-top:3px;color:#b8f06a;text-shadow:0 0 4px #b8f06a;letter-spacing:.02em;">실외</div></div><div style="text-align:center;position:relative;z-index:1;"><div style="width:11px;height:11px;margin:0 auto;border-radius:2px;background:#04170c;border:2px solid #ffd34a;box-shadow:0 0 7px #ffd34a;"></div><div style="font-size:10px;margin-top:3px;color:#ffd34a;text-shadow:0 0 4px #ffd34a;letter-spacing:.02em;">입구</div></div><div style="text-align:center;position:relative;z-index:1;"><div style="width:11px;height:11px;margin:0 auto;border-radius:2px;background:#04170c;border:2px solid #ff9a3a;box-shadow:0 0 7px #ff9a3a;"></div><div style="font-size:10px;margin-top:3px;color:#ff9a3a;text-shadow:0 0 4px #ff9a3a;letter-spacing:.02em;">안쪽</div></div><div style="text-align:center;position:relative;z-index:1;"><div style="width:11px;height:11px;margin:0 auto;border-radius:2px;background:#04170c;border:2px solid #ff4b3a;box-shadow:0 0 7px #ff4b3a;"></div><div style="font-size:10px;margin-top:3px;color:#ff4b3a;text-shadow:0 0 4px #ff4b3a;letter-spacing:.02em;">깊은 곳</div></div></div><div style="display:grid;grid-template-columns:repeat(5,1fr);grid-auto-flow:row dense;margin-top:2px;"><div style="grid-column:4;justify-self:center;margin-top:4px;padding:1px 6px;border-radius:3px;border:1px solid #ffffff;background:rgba(0,0,0,.35);color:#ffffff;font-size:10.5px;line-height:15px;white-space:nowrap;text-shadow:0 0 4px #ffffff;"><span style="display:inline-block;width:6px;height:6px;margin-right:4px;vertical-align:1px;background:#ffffff;box-shadow:0 0 4px #ffffff;"></span>나</div><div style="grid-column:1;justify-self:center;margin-top:4px;padding:1px 6px;border-radius:3px;border:1px solid #5cff9d;background:rgba(0,0,0,.35);color:#5cff9d;font-size:10.5px;line-height:15px;white-space:nowrap;text-shadow:0 0 4px #5cff9d;"><span style="display:inline-block;width:6px;height:6px;margin-right:4px;vertical-align:1px;background:#5cff9d;box-shadow:0 0 4px #5cff9d;"></span>레이</div><div style="grid-column:4;justify-self:center;margin-top:4px;padding:1px 6px;border-radius:3px;border:1px solid #b8c4cc;background:rgba(0,0,0,.35);color:#b8c4cc;font-size:10.5px;line-height:15px;white-space:nowrap;text-shadow:0 0 4px #b8c4cc;"><span style="display:inline-block;width:6px;height:6px;margin-right:4px;vertical-align:1px;background:#b8c4cc;box-shadow:0 0 4px #b8c4cc;"></span>사일러스</div><div style="grid-column:3;justify-self:center;margin-top:4px;padding:1px 6px;border-radius:3px;border:1px solid #ffc94a;background:rgba(0,0,0,.35);color:#ffc94a;font-size:10.5px;line-height:15px;white-space:nowrap;text-shadow:0 0 4px #ffc94a;"><span style="display:inline-block;width:6px;height:6px;margin-right:4px;vertical-align:1px;background:#ffc94a;box-shadow:0 0 4px #ffc94a;"></span>핀</div><div style="grid-column:5;justify-self:center;margin-top:4px;padding:1px 6px;border-radius:3px;border:1px solid #a9c7ff;background:rgba(0,0,0,.35);color:#a9c7ff;font-size:10.5px;line-height:15px;white-space:nowrap;text-shadow:0 0 4px #a9c7ff;"><span style="display:inline-block;width:6px;height:6px;margin-right:4px;vertical-align:1px;background:#a9c7ff;box-shadow:0 0 4px #a9c7ff;"></span>노아</div></div></div><div style="border:1px solid rgba(92,255,157,.35);border-radius:4px;padding:6px 9px 7px;margin-top:9px;position:relative;"><span style="position:absolute;top:-8px;left:8px;background:#04170c;padding:0 5px;font-size:10px;letter-spacing:.12em;color:#3fae6c;text-shadow:none;">CREW BIO-MONITOR</span><div style="display:flex;gap:8px;align-items:baseline;padding:2px 0;border-top:1px dashed rgba(92,255,157,.18);"><span style="color:#5cff9d;text-shadow:0 0 5px #5cff9d;min-width:5.4em;">■ 레이</span><span style="min-width:4.6em;">HP 100</span><span style="flex:1;color:#3fae6c;text-shadow:none;">터미널</span><span style="color:#ff8fb0;text-shadow:0 0 5px rgba(255,120,160,.6);">♥44</span></div><div style="display:flex;gap:8px;align-items:baseline;padding:2px 0;border-top:1px dashed rgba(92,255,157,.18);"><span style="color:#b8c4cc;text-shadow:0 0 5px #b8c4cc;min-width:5.4em;">■ 사일러스</span><span style="min-width:4.6em;">HP 90</span><span style="flex:1;color:#3fae6c;text-shadow:none;">바로 옆</span><span style="color:#ff8fb0;text-shadow:0 0 5px rgba(255,120,160,.6);">♥30</span></div><div style="display:flex;gap:8px;align-items:baseline;padding:2px 0;border-top:1px dashed rgba(92,255,157,.18);"><span style="color:#ffc94a;text-shadow:0 0 5px #ffc94a;min-width:5.4em;">■ 핀</span><span style="min-width:4.6em;">HP 100</span><span style="flex:1;color:#3fae6c;text-shadow:none;">정문 홀 · 볼트 운반</span><span style="color:#ff8fb0;text-shadow:0 0 5px rgba(255,120,160,.6);">♥61</span></div><div style="display:flex;gap:8px;align-items:baseline;padding:2px 0;border-top:1px dashed rgba(92,255,157,.18);"><span style="color:#a9c7ff;text-shadow:0 0 5px #a9c7ff;min-width:5.4em;">■ 노아</span><span style="min-width:4.6em;">HP 100</span><span style="flex:1;color:#3fae6c;text-shadow:none;">지하 단독 정찰</span><span style="color:#ff8fb0;text-shadow:0 0 5px rgba(255,120,160,.6);">♥16</span></div></div><div class="tc-blink" style="margin-top:9px;border:1px solid rgba(255,179,71,.55);background:rgba(255,150,40,.08);border-radius:3px;padding:5px 8px;color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);">!! 위층에서 쿵 소리</div><div style="display:flex;justify-content:space-between;margin-top:6px;font-size:10.5px;color:#3fae6c;text-shadow:none;"><span>LOG ☠ 없음</span><span class="tc-cursor">█</span></div></div></div></div>
+  <p class="cap">QUOTA 40 / 130 크레딧 · 나는 시설 안쪽, 노아는 혼자 깊은 곳</p>
+</div></section>
+
+<section id="moons"><div class="wrap">
+  <span class="lbl">&gt; ROUTE_LIST</span><h2>근무지는 열두 곳</h2>
+  <p class="lead">싸고 가까운 데서 시작해서, 크레딧이 쌓일수록 더 춥고 더 비싸고 더 많이 죽는 데로 가요. 경로 화면에서 위성 줄을 누르면 바로 출발해요.</p>
+  <div class="moons">
+    <article class="moon px"><div class="mimg"><img src="img/moons/41.png" alt="익스페리멘테이션" loading="lazy"><i>CAM-041</i></div>
+      <div class="mb"><div class="mh"><span class="no">41</span><h3>익스페리멘테이션</h3><span class="risk" style="color:#ffc94a">B</span></div>
+      <p class="tagl">「모든 신입의 첫 무덤」</p><p class="meta">황무지 · 공장 · <b>무료</b></p></div></article>
+    <article class="moon px"><div class="mimg"><img src="img/moons/220.png" alt="어슈어런스" loading="lazy"><i>CAM-220</i></div>
+      <div class="mb"><div class="mh"><span class="no">220</span><h3>어슈어런스</h3><span class="risk" style="color:#5cff9d">D</span></div>
+      <p class="tagl">「길 자체가 함정」</p><p class="meta">협곡 · 공장 · <b>무료</b></p></div></article>
+    <article class="moon px"><div class="mimg"><img src="img/moons/56.png" alt="보우" loading="lazy"><i>CAM-056</i></div>
+      <div class="mb"><div class="mh"><span class="no">56</span><h3>보우</h3><span class="risk" style="color:#9be36b">C</span></div>
+      <p class="tagl">「강 건너 숲, 숲 속의 눈」</p><p class="meta">숲·강 · 광산/공장 · <b>무료</b></p></div></article>
+    <article class="moon px"><div class="mimg"><img src="img/moons/21.png" alt="오펜스" loading="lazy"><i>CAM-021</i></div>
+      <div class="mb"><div class="mh"><span class="no">21</span><h3>오펜스</h3><span class="risk" style="color:#ffc94a">B</span></div>
+      <p class="tagl">「녹슨 뼈대의 사막」</p><p class="meta">사막 철골 · 공장 · <b>무료</b></p></div></article>
+    <article class="moon px"><div class="mimg"><img src="img/moons/61.png" alt="마치" loading="lazy"><i>CAM-061</i></div>
+      <div class="mb"><div class="mh"><span class="no">61</span><h3>마치</h3><span class="risk" style="color:#ffc94a">B</span></div>
+      <p class="tagl">「입구가 너무 많은 숲」</p><p class="meta">숲 · 공장 · <b>무료</b></p></div></article>
+    <article class="moon px"><div class="mimg"><img src="img/moons/20.png" alt="아다만스" loading="lazy"><i>CAM-020</i></div>
+      <div class="mb"><div class="mh"><span class="no">20</span><h3>아다만스</h3><span class="risk" style="color:#ffc94a">B</span></div>
+      <p class="tagl">「통나무집이 있는 골짜기」</p><p class="meta">숲 협곡 · 광산 · <b>무료</b></p></div></article>
+    <article class="moon px"><div class="mimg"><img src="img/moons/85.png" alt="렌드" loading="lazy"><i>CAM-085</i></div>
+      <div class="mb"><div class="mh"><span class="no">85</span><h3>렌드</h3><span class="risk" style="color:#ff9a3a">A</span></div>
+      <p class="tagl">「눈보라 속의 저택」</p><p class="meta">설원 · 맨션 · <b>550 크레딧</b></p></div></article>
+    <article class="moon px"><div class="mimg"><img src="img/moons/7.png" alt="다인" loading="lazy"><i>CAM-007</i></div>
+      <div class="mb"><div class="mh"><span class="no">7</span><h3>다인</h3><span class="risk" style="color:#ff6a1a">S</span></div>
+      <p class="tagl">「정문까지가 첫 번째 시험」</p><p class="meta">설원 · 맨션 · <b>600 크레딧</b></p></div></article>
+    <article class="moon px"><div class="mimg"><img src="img/moons/8.png" alt="타이탄" loading="lazy"><i>CAM-008</i></div>
+      <div class="mb"><div class="mh"><span class="no">8</span><h3>타이탄</h3><span class="risk" style="color:#ff4b3a">S+</span></div>
+      <p class="tagl">「끝나지 않는 계단」</p><p class="meta">설산 · 공장 · <b>700 크레딧</b></p></div></article>
+    <article class="moon px"><div class="mimg"><img src="img/moons/68.png" alt="아티피스" loading="lazy"><i>CAM-068</i></div>
+      <div class="mb"><div class="mh"><span class="no">68</span><h3>아티피스</h3><span class="risk" style="color:#ff4b3a">S+</span></div>
+      <p class="tagl">「회사가 버린 창고」</p><p class="meta">창고 단지 · 맨션/공장 · <b>1,500 크레딧</b></p></div></article>
+    <article class="moon px"><div class="mimg"><img src="img/moons/5.png" alt="엠브리온" loading="lazy"><i>CAM-005</i></div>
+      <div class="mb"><div class="mh"><span class="no">5</span><h3>엠브리온</h3><span class="risk" style="color:#ff6a1a">S</span></div>
+      <p class="tagl">「쇠붙이 없는 황무지」</p><p class="meta">바위 황무지 · 공장 · <b>150 크레딧</b></p></div></article>
+    <article class="moon px"><div class="mimg"><img src="img/moons/71.png" alt="고르디온" loading="lazy"><i>CAM-071</i></div>
+      <div class="mb"><div class="mh"><span class="no">71</span><h3>고르디온</h3><span class="risk" style="color:#8fa597">—</span></div>
+      <p class="tagl">「회사」</p><p class="meta">회사 건물 · 없음 · <b>무료</b></p></div></article></div>
+  <div class="land"><h3>위성에 내리면 이렇게 떠요</h3><p class="lead" style="margin-bottom:0">착륙하는 순간 그 위성이 감시카메라 화면으로 떠요. 아래는 85-렌드에 내렸을 때예요.</p>
+  <div class="screen"><div style="max-width:470px;margin:16px auto 0;border-radius:14px;padding:9px;background:linear-gradient(145deg,#2a2e2b,#121513);box-shadow:0 10px 30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);"><div class="tc-crt" style="font-family:'Galmuri9','Galmuri11','DungGeunMo','IBM Plex Mono',Consolas,monospace;position:relative;border-radius:8px;padding:12px 14px 10px;color:#7dffb0;font-size:12px;line-height:1.6;text-shadow:0 0 5px rgba(92,255,157,.55);background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 40%,#08301a 0%,#031109 70%,#010603 100%);box-shadow:inset 0 0 28px rgba(0,0,0,.85),inset 0 0 2px rgba(92,255,157,.4);padding:10px;"><div style="display:flex;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:.06em;padding-bottom:6px;"><span>▣ 착륙 · 85-렌드</span><span style="color:#ffb347;text-shadow:0 0 6px rgba(255,170,60,.6);white-space:nowrap;">08:04</span></div><div style="position:relative;border-radius:4px;overflow:hidden;border:1px solid rgba(92,255,157,.35);"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAABICAMAAAAJWw0gAAAAwFBMVEXf4+vR1dzLz9bHy9LDx86+w8u8v8S5vcS1ucCxu8qytr2ws7qttL+sr7WpsL2mr7+pq7CkqrWiqrmipqyfqLaeprSeo6ubo7GZoK2Zn6mWnqyXnKaUnKqTmqmSmaSQmKeSlp6PlqSNlaOMk6CMkZuJkZ+Ij52HjZmFjJuFi5WCipiBiJaAhpJ+hZR8hJJ7gpF5gI92fox0e4lxeYdvdYRrcoBob3xkanheY3A/PUI6Nz44NTw1NDk0MTgzMDYxLTPYNkybAAAKyUlEQVR42pWZC1faShSFJy+SQmNTqRTEoviiiLWK1kdV+P//6p7nzJkEu9bdt6JCyMz+zj4nkeuenqbTKTw8eT2S/qAeHuqHh4d70npdwX/r6u7fWov4TQ90BjoXn/Zp9BTLPaOWy+Wz18nJCTw+hU09Bv1pq6Z/sR6H/viwENikk+squqSL9yOr1HXtvffXbLuEr9tIv4PiFywM4YAY6roJu5oKeiHwbNUqRmT8QVQ/dCXPGRQq4D6hMz535GL3fhGu+npNVozjG9KvoNw88ouGiAehHPy+WhmISq+7GfKGGmtcE9lSP/w4CIe2QERZiAhMtPZYel6DzZd3pVi3tlerVbYiXalWXnoQo2AOvV5PMdC+oiwQgfOnpxNyPeUiBK/cUrYOPnzVjVUrjP1b05P39w0ITzkcDomH9BcReJxo0dfrmtchw+C0xx5/oi5RFxcXKXydkU6N0tNTfvKCRUfT+5QPMcEN9vuDO9qUFMmdP9sIjnA3w2A+imAJ6rUyGMvwMDFcd2I48ZF4diNYsaHleClxH8yz9RSNn54mKHY9Pz5Ojr3mwiIRHB4EnCEXDL9K3BuU5/aOIUBZ/jhvH0oxAvO6nXrtzUvzlSGEqGJlpL/0er+ihhQMg7sQBqGAgaMQyoJ3A0zOb8JL7vMsI/cXF+xdXcf6AUpazyVKgzkQhRzSUFxRk/TKkmvDbeH8+G3Pn9vbqqrEPLytKFqtV1ztliApoPl6Nz55SsFEgVvRSfn7t9Y+FC5j86mYR2dJwpZRRyJ35JUgDfhiDHQ8SDBk0hIEobz5zQzq9b17nE5G3PvDB2vfjp/I+s+OcvtLBILjUEkYwlh+8EF4dLhgv6rYv9rn2kvppbKJGnfusCvHzxISQoQQAIMPQ8YdIRCgMhXnwPnZd38Pkzi2z+6LVbDOZi+zSyP9JcuyNohAIYJw3xAEYuBurq+v+ys8PbrO8+x0Pud4Hx2BpfE4+c46ALmDg2+i/bb4afftgCXvGo/HBIazMYcGyc+wM3CLqxWs7WgGr4foG13DUystxIIrUejgBYvZvNOJkTJYYz6nPsx1NF9eQkcIfFySaQiLe4cLqn9cB1cQ+7D7sXfvyDuUWh27/a6cJ0G0PITkMKEMpcTgzDJw5L/x/vvivwxD6CzHETSfZ3MzfazS8CO8mqZpwHAWhtHiZ7mLgbtG/4sF+s+Df6r+2Nf+wHXK/qUtIsBYgBNRcJoFSQLt0DNYLJCB06sQtiGWo0L/i1IbEYqSo/15bB7bMT1qiTHLJDqOITADzQG2oYxjFwJwqvmX+nv/sfsvXbnwU8jIPgYmZoDNkB5nxEBj4BiAb4CrqoSdWv/ePl14koTM2hmUJPBFP+ArIQy4EvTNDgYcg5oQuBYADsBH/sXkl39S4DjoaDiIGfgY5ILAKYDra0kAJtLWP5tnGG1f+sMPlfAwPjraeAg+BwUxWAQEA+kE1waAWRIAwb/7oPg7KfxFGQaSg2ScSAykExiBixOABVEA0v5UfgKAMVe3OF3GuFMVnh31Dtqkm80mYqAxWPy0KUAEjtcLABKfAAHQqv/uBIj+ur9er6+vwkBj4DvBIFg4dL6sl1D4/iXXfT6f8TCWcTQ2V6NwMWrNpQSeAO/JO2sjGuvFiNI34yF0dgFrwe35cgkk3NnpfDaT1qdV9NToaO/L3mfRpyCgYH+Tb2DaKQAnCECf4Ry+MwhHAsM6xU3leTE/ddcNDGMAwJUAAlAK2BFsKd8BQN1DGtQ6/dt/b4kBwEpAQRHMZogeCcDdZr+/qK+QABOPCPA8JwJ7e10AXf3dLQzMK369GgQYh1TCgDUBAqvVMhCACBRFPutGQBKQSP2TUP73XUo3hsFmuyUCGgIeCQvIwIoJ0PgfGwIJZx3KBwQcEXD/z72EgPyT3gwB6gfaEhK4bhOAkhSWQMoEUpuB/ZCA3QR8HwCDbJO3CFRMoFYCuzJAY21XBtwHDFwnAADAQ4gy8D3OQLcLCp8B7Jh0RxfYIQDdv0XPjX9IEECzgX5rkMEWrolxF0gGrj6eA4nMAec+gwNEoL3v2gPB/SMCQXyjkMQEZjOcA9AGSwwB3gO0J2HGbZCmya5JiAGAgaBVT8z3jVGWbbc5AIC5U+gkRAJLnoQ/ppMJej+Ec39FonuoJCo8/eKKrlxBGXD/AMBd8IZngNPyAPv6ja4OYyYAxTg/P8cQzEDldDo5nIwLez2SScCxx+192xMRCbRsQLT80xTYbrHzCjjzdDqbVbjw2dk5jgHMwOnhZPYDPg4A3F/3U0EQsu+vBp8/oWnJQRF+DrE3/RAF4PXtjQCA9j0AiAB+ruL4RgBDAH+i+kkALSt/mx2Os3A9kBxwEmQo4kUQuyCRLkDL6LuRhy0Jh8COOYgESvzgw/RB64JoZoEgceYSuHsW+tKr/7c3vRR+Nz2AAM7c74DAjwLszJmfBdQJygCmAhKAmsMD0/i4+NAAGQPYwvl60gIRgBt3UdGCx3w3nPEs0HHoGRgIn6O7AkcETPVfW4LD3pLkjYfggbk7hjEIG6rcrdwQL5cvQbQlZCAQsjQVCqmmIdU4HLR9p1H8QQX8o+VsAHAGAIDf7rKPwesBIlo6e3lJX17s3aBAkIHYJfEpLrxr5x/1/g6ZNf5xCFIrXly6W0WwMgTw4wDMAfcCQMgpCZkJQxDkoeXcVD/Pc/qut8aXNgAA4NYNmroeDAbwMZxfPmUWoJTFn3clLtkpueK5XdVH0ZDKchQOD/icsKRbMlgVPjd3J/AB/mQyGm02sBE4fMDQ3l77oIqEnxHn+LEf7LLI4mEMZ910te0Il6vgQ6i6GTQNfGg+bEajCczFqYMPT2tkAFs+1j5+eXl+eYFTGwhp17kTJt3C+9pj9enytEnFfq/Mjf+6AQInzIC3/hYERwQIRAE+K+8piN2S12ER4lxUVa/Ckwx4uRr/vwH5H4n/kxM3HNbEAKC/vgqBHCEUVLXMUkhj/x/Gwh9P7/bVR/9o3/hvhkiAGGy1fkqgrjCcREExCAcw2NulUlXI4X12X0n1tfxDtj+a4tJuhIGAlzh5DCHHB4mYUggYUJDwfxgX8wm8KYS/5+PfV/vwfejOz5UBNcOItogvYl0onoNBGWEQFHDi0gh+tQeI+QG8UkfVH44aLv+U13VDXpOboSbksoKkjU0oB7EZuw0J0bpT5eGd8HsBz6D7ojL2ax9Gt4TboRYET0F2xRgkDi0UrCIyLrHnlWp4LrjH9A+9fVza8aKyoCwmawQKmgZQkn2kJGQ+BD/UPoS/lg1RLRzeEROEqYfgowDHGwzMoTQoOhqo4Oi+Vh4Wq9l+MzHVx0XhogBtOJoOJ5NGk9DAO4U3oqWomdkTDELF81ipda7e1bwOIy2HRPEE/i5YeggmCj4LtYQBhJ7ImKdRloOBde1FbeTXktoH92p/ubz2g0jA18K8qu0oLsIgtpM3s98zO47NPIJzlFA424s6iCc4iIAAQ1ieEATY4gQ3NFQMHAeZDREMUV8e7evgYehzP+LSj6TzyT6tiLcETMCTlzf65Gn39eJZHK5LOwcxWe/1w2WoH2ovc1hrgQRYtCUcCvraCI+awl6Yg4IwMyJIrNtDRsZ7WO7cu1/yqoHAznlMHMC3nUNVz06ezjQCWr4h6/YUbrmPCEQUfEvwprgvYGt4qjYNC2Y08sbVul/svO2e9R+Joz+sZ1mfZQAAAABJRU5ErkJggg==" alt="Rend" style="display:block;width:100%;height:auto;image-rendering:pixelated;"><span style="position:absolute;left:8px;top:6px;font-size:10.5px;color:#ff5a4a;text-shadow:0 0 4px #000;" class="tc-blink">● CAM-085 LIVE</span><span style="position:absolute;right:8px;bottom:6px;font-size:11px;color:#7dffb0;text-shadow:0 0 4px #000;">WX 폭풍</span></div><div style="margin-top:6px;font-size:11px;color:#3fae6c;text-shadow:none;">&gt; 「눈보라 속의 저택」<span class="tc-cursor">█</span></div></div></div></div></div>
+</div></section>
+
+<section id="monsters"><div class="wrap">
+  <span class="lbl">&gt; BESTIARY</span><h2>괴물 31종</h2>
+  <div class="faq">
+    <div class="px"><b>얼마나 나와요?</b><p>새 구역에 들어갈 때마다 확률로 만나요. 위험 B 위성은 25%, S+는 55%예요.</p></div>
+    <div class="px"><b>죽일 수 있어요?</b><p>삽 몇 대면 쓰러지는 놈도 있고, 절대 못 이기는 놈도 있어요.</p></div>
+    <div class="px"><b>만나면요?</b><p>먼저 소리나 흔적으로 낌새가 와요. 눈앞에 나타나면 조우 카드가 뜨고, 숨기·도망·싸우기 중에 골라요.</p></div>
+  </div>
+  <div class="screen"><div style="max-width:440px;margin:14px auto 0;background:#120707;border:1px solid #ff4b3a;border-radius:12px;padding:12px 14px;font-family:sans-serif;font-size:12.5px;line-height:1.55;color:#f1dcd8;"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;"><b style="color:#ff6a5a;letter-spacing:.06em;">⚠ ENCOUNTER</b><span style="color:#c99;">위협 4/5</span></div><div style="font-size:20px;font-weight:800;margin:4px 0 2px;color:#fff;">???</div><div style="color:#c9a8a3;">거리 가까이 · 상태 눈치챔</div><div style="display:flex;justify-content:space-between;gap:8px;margin-top:8px;padding-top:6px;border-top:1px dashed #4a2222;"><span style="color:#c99;">처치</span><b>???</b></div><div style="margin-top:6px;color:#ffb38a;">▸ ???</div><div style="margin-top:8px;color:#f1dcd8;">['손전등을 끄고 숨는다', '왔던 길로 뛴다', '스캐너를 켠다']</div></div></div>
+  <h3 class="h3s">이 봇에만 나오는 괴물</h3>
+  <div class="origs">
+    <article class="orig px"><div class="oimg"><img src="img/monsters/hr.png" alt="" loading="lazy"><i>● REC</i></div>
+      <div><h3>인사담당자 <span class="dots">●●●○○</span></h3><p>회사 정장을 입은 키 큰 형체. 얼굴 자리에 스마일 스티커가 붙어 있다. 복도 한가운데 서서 '잠깐 면담 가능하세요?'라고 묻는다.</p><p class="sign">징후 · 복도 끝에서 구두 소리가 또각또각, 그리고 '잠깐만요'</p></div></article>
+    <article class="orig px"><div class="oimg"><img src="img/monsters/copy.png" alt="" loading="lazy"><i>● REC</i></div>
+      <div><h3>미처리 사본 <span class="dots">●●●○○</span></h3><p>나와 똑같은 얼굴, 똑같은 방호복. 깨어나지 못한 사본이다. 내 인벤토리와 똑같은 물건을 들고, 내 말투를 반 박자 늦게 따라 한다.</p><p class="sign">징후 · 무전에서 내 목소리가 들린다. 나는 말하지 않았는데.</p></div></article>
+    <article class="orig px"><div class="oimg"><img src="img/monsters/overtime.png" alt="" loading="lazy"><i>● REC</i></div>
+      <div><h3>야근자 <span class="dots">●●●●○</span></h3><p>퇴근하지 못한 직원의 잔재. 형광등이 꺼진 사무 구역에서 타자 치는 소리로 먼저 나타나고, 등을 굽힌 채 천천히 따라온다.</p><p class="sign">징후 · 꺼진 사무실에서 타닥타닥 타자 소리, 커피 냄새</p></div></article>
+    <article class="orig px"><div class="oimg"><img src="img/monsters/collector.png" alt="" loading="lazy"><i>● REC</i></div>
+      <div><h3>수금원 <span class="dots">●●●●○</span></h3><p>저울 모양 갑각을 등에 진 거대한 갑각류. 할당량이 모자란 크루를 냄새로 찾아온다.</p><p class="sign">징후 · 멀리서 저울 접시가 짤랑짤랑</p></div></article></div>
+  <h3 class="h3s">원작 괴물 · 감시카메라에 남은 흔적</h3>
+  <div class="mons"><article class="mon"><img src="img/monsters/t00.png" alt="" loading="lazy"><div><h4>스네어 플리</h4><span class="dots">●●○○○</span><p>실내 · 가능 · 삽 2~3타</p></div></article><article class="mon"><img src="img/monsters/t01.png" alt="" loading="lazy"><div><h4>벙커 스파이더</h4><span class="dots">●●●○○</span><p>실내 · 가능 · 삽 4~5타</p></div></article><article class="mon"><img src="img/monsters/t02.png" alt="" loading="lazy"><div><h4>호딩 버그</h4><span class="dots">●○○○○</span><p>실내 · 가능 · 2타</p></div></article><article class="mon"><img src="img/monsters/t03.png" alt="" loading="lazy"><div><h4>브래켄</h4><span class="dots">●●●●○</span><p>실내 · 가능 · 4~5타, 위험</p></div></article><article class="mon"><img src="img/monsters/t04.png" alt="" loading="lazy"><div><h4>썸퍼</h4><span class="dots">●●●●○</span><p>실내 · 가능 · 4~5타, 어려움</p></div></article><article class="mon"><img src="img/monsters/t05.png" alt="" loading="lazy"><div><h4>하이그로디어</h4><span class="dots">●●○○○</span><p>실내 · 불가</p></div></article><article class="mon"><img src="img/monsters/t06.png" alt="" loading="lazy"><div><h4>스포어 리자드</h4><span class="dots">●○○○○</span><p>실내 · 불가 · 도망감</p></div></article><article class="mon"><img src="img/monsters/t07.png" alt="" loading="lazy"><div><h4>코일헤드</h4><span class="dots">●●●●●</span><p>실내 · 사실상 불가 · 스턴으로 잠깐</p></div></article><article class="mon"><img src="img/monsters/t08.png" alt="" loading="lazy"><div><h4>제스터</h4><span class="dots">●●●●●</span><p>실내 · 불가</p></div></article><article class="mon"><img src="img/monsters/t09.png" alt="" loading="lazy"><div><h4>넛크래커</h4><span class="dots">●●●●○</span><p>실내 · 가능 · 여러 타, 샷건 드롭</p></div></article><article class="mon"><img src="img/monsters/t10.png" alt="" loading="lazy"><div><h4>버틀러</h4><span class="dots">●●●●○</span><p>실내(맨션) · 가능 · 3~4타, 죽으면 말벌</p></div></article><article class="mon"><img src="img/monsters/t11.png" alt="" loading="lazy"><div><h4>고스트 걸</h4><span class="dots">●●●●●</span><p>실내 · 불가</p></div></article><article class="mon"><img src="img/monsters/t12.png" alt="" loading="lazy"><div><h4>마스크드</h4><span class="dots">●●●●○</span><p>실내 · 가능 · 4타</p></div></article><article class="mon"><img src="img/monsters/t13.png" alt="" loading="lazy"><div><h4>바버</h4><span class="dots">●●●●●</span><p>실내 · 어려움</p></div></article><article class="mon"><img src="img/monsters/t14.png" alt="" loading="lazy"><div><h4>매니터</h4><span class="dots">●●●○○</span><p>실내 · 아기: 달래기 / 성체: 어려움</p></div></article><article class="mon"><img src="img/monsters/t15.png" alt="" loading="lazy"><div><h4>백워터 건크피시</h4><span class="dots">●○○○○</span><p>물가 · 가능</p></div></article><article class="mon"><img src="img/monsters/t16.png" alt="" loading="lazy"><div><h4>카다버 블룸</h4><span class="dots">●●●●○</span><p>실내·숲 · 제초제로 제거</p></div></article><article class="mon"><img src="img/monsters/t17.png" alt="" loading="lazy"><div><h4>아이리스 도그</h4><span class="dots">●●●●○</span><p>실외 · 가능 · 여럿이, 어려움</p></div></article><article class="mon"><img src="img/monsters/t18.png" alt="" loading="lazy"><div><h4>포레스트 키퍼</h4><span class="dots">●●●●●</span><p>실외 · 사실상 불가</p></div></article><article class="mon"><img src="img/monsters/t19.png" alt="" loading="lazy"><div><h4>어스 리바이어던</h4><span class="dots">●●●●●</span><p>실외 · 불가</p></div></article><article class="mon"><img src="img/monsters/t20.png" alt="" loading="lazy"><div><h4>배분 호크</h4><span class="dots">●●○○○</span><p>실외 · 가능</p></div></article><article class="mon"><img src="img/monsters/t21.png" alt="" loading="lazy"><div><h4>올드 버드</h4><span class="dots">●●●●●</span><p>실외 · 불가</p></div></article><article class="mon"><img src="img/monsters/t22.png" alt="" loading="lazy"><div><h4>서킷 비</h4><span class="dots">●●●○○</span><p>실외 · 불가</p></div></article><article class="mon"><img src="img/monsters/t23.png" alt="" loading="lazy"><div><h4>툴립 스네이크</h4><span class="dots">●●○○○</span><p>실외 · 가능</p></div></article><article class="mon"><img src="img/monsters/t24.png" alt="" loading="lazy"><div><h4>키드내퍼 폭스</h4><span class="dots">●●●○○</span><p>실외(숲) · 가능</p></div></article><article class="mon"><img src="img/monsters/t25.png" alt="" loading="lazy"><div><h4>자이언트 샙서커</h4><span class="dots">●●●●○</span><p>실외(숲) · 가능 · 어려움</p></div></article><article class="mon"><img src="img/monsters/t26.png" alt="" loading="lazy"><div><h4>페이오파</h4><span class="dots">●●●●○</span><p>실외(숲) · 가능 · 어려움</p></div></article></div>
+</div></section>
+
+<section id="unique"><div class="wrap">
+  <span class="lbl" style="color:#ff7a6a">&gt; RESTRICTED · 안내서에 없는 페이지</span><h2>이 봇에만 있는 것</h2>
+  <div class="feats"><div class="feat"><h3>죽어도 안 끝나요</h3><p>살아 있는 크루 시점으로 넘어가서, 그들이 내 얘기를 어떻게 하는지 엿들어요.</p></div><div class="feat"><h3>끊기는 무전</h3><p>멀어질수록 『신입, 뒤… 지직… 돌아…』처럼 끊겨요. 중요한 경고일수록 반쯤만 들려요.</p></div><div class="feat"><h3>착륙하면 카메라 화면</h3><p>위성에 내리는 순간 그 위성의 픽셀 그림이 감시카메라 화면으로 떠요.</p></div><div class="feat"><h3>위치 노선도</h3><p>상태창에서 나랑 크루가 함선부터 깊은 곳까지 어디 있는지 한눈에 보여요.</p></div><div class="feat"><h3>겁먹으면 헛것이</h3><p>공포가 아주 높으면 진짜인지 모를 발소리가 섞여요. 마스크드는 말투가 어색해서 눈치챌 수 있어요.</p></div><div class="feat"><h3>마감날 평가표</h3><p>할당량을 채운 날 회사가 등급과 상을 줘요. '가장 빨리 퇴근한 직원' 같은 거요.</p></div><div class="feat"><h3>원하면 함선 지기</h3><p>'오늘은 내가 터미널 맡을게'라고 하면 열리는 특별 모드예요.</p></div><div class="feat"><h3>가벼운 상태창</h3><p>봇은 한 줄만 쓰고, 화면에서는 터미널 모니터로 그려져요. 길게 해도 안 무거워요.</p></div></div>
+  <div class="secretbox px"><h3>◈ 회사의 진실</h3><p>어딘가에 뭔가 숨어 있어요. 안내서엔 안 적혀 있어요.</p>
+  <h3 class="e">엔딩 6종</h3><p>1. 해고 · 2. ??? · 3. ??? · 4. ??? · 5. ??? · 6. ???<br>제일 흔한 건 해고예요. 엔딩 뒤에는 후일담도 있어요.</p></div>
+</div></section>
+
+<section id="greet"><div class="wrap">
+  <span class="lbl">&gt; SELECT_GREETING</span><h2>그리팅 4종</h2>
+  <p class="lead">본문은 영어 소설체로, 상태창은 한국어로 나와요.</p>
+  <div class="greets"><article class="greet px" style="--c:#5cff9d"><span class="lbl">그리팅 1 · 기본</span><h3>첫 출근</h3><blockquote>Landing arrived as a tremor before it arrived as sound.</blockquote><p>레이는 이미 끝까지 내려간 레버를 놓지 못하고, 사일러스는 매여 있는 헬멧 끈을 두 번 확인한다. 문이 열리면 어둠이 햇빛 끝에서 딱 멈춰 있다.</p></article><article class="greet px" style="--c:#ff4b3a"><span class="lbl">그리팅 2 · 진지한 호러</span><h3>일식 속에 혼자</h3><blockquote>The lights went out one floor at a time.</blockquote><p>무전은 끊겼고 배터리는 한 칸. 금괴를 내려놓아야 뛸 수 있는데, 팔이 놓지 않는다. 복도 끝에서 쇠 끌리는 소리가 멈췄다가 다시 시작된다.</p></article><article class="greet px" style="--c:#ffc94a"><span class="lbl">그리팅 3 · 건조한 코미디</span><h3>마감일의 벨</h3><blockquote>On 71-Gordion the wind has nowhere to go, so it doesn't bother.</blockquote><p>할당량까지 59크레딧이 모자란다. 핀은 하면 안 되는 걸 알면서 벨로 손이 가고, 다 치고 나서도 손을 떼지 않는다. 데스크 안쪽 어둠이 몸을 일으킨다.</p></article><article class="greet px" style="--c:#a9c7ff"><span class="lbl">그리팅 4 · 관계</span><h3>이륙 1분 후</h3><blockquote>One minute to midnight, the lever went down.</blockquote><p>레이가 레버를 보며 말한다. 기다렸을 거라고, 아마, 아니 기다렸을 거라고. 뒤에서 바늘과 펜이 동시에 멈춘다.</p></article></div>
+</div></section>
+
+<section id="join"><div class="wrap">
+  <span class="lbl">&gt; ONBOARDING_FORM</span><h2>입사하기</h2>
+  <div class="form">
+    <div class="fh">THE COMPANY · 신규 직원 입사 신청서</div>
+    <h3>카드 한 장이면<br>입사 끝이에요</h3>
+    <ul><li>크루 4명과 GM 설정</li><li>로어북 77항목 (위성 · 괴물 · 규칙)</li><li>상태창 · 착륙 화면을 그려 주는 정규식</li><li>그리팅 4종 (영챗)</li></ul>
+    <div class="cards">
+      <a href="files/THE-COMPANY-card.png" download><img src="img/card-light.jpg" alt=""><b>흰 배경</b><span>받기</span></a>
+      <a href="files/THE-COMPANY-card-dark.png" download><img src="img/card-dark.jpg" alt=""><b>검은 배경</b><span>받기</span></a>
     </div>
   </div>
-</section>
-<script>{const b=document.getElementById('cpyBtn');if(b){const s=b.querySelector('small');b.addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText('https://github.com/lolopresent/the-company-companion');ok=true}catch(e){try{const r=document.createRange();r.selectNodeContents(b.firstChild.parentNode);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);ok=document.execCommand('copy');sel.removeAllRanges()}catch(_){}}b.classList.toggle('ok',ok);s.textContent=ok?'복사됐어요! 실리태번 확장 설치에 붙여 넣으세요':'길게 눌러서 복사해 주세요';setTimeout(()=>{b.classList.remove('ok');s.textContent='누르면 복사돼요'},2200)})}}</script>
-<footer class="s7"><div class="drp"><i style="left:53.8%;width:5px;height:80px"></i><i style="left:64.7%;width:7px;height:69px"></i><i style="left:40.1%;width:12px;height:130px"></i><i style="left:46.3%;width:12px;height:179px"></i><i style="left:25.3%;width:6px;height:50px"></i><i style="left:82.8%;width:11px;height:124px"></i><i style="left:95.3%;width:9px;height:132px"></i><i style="left:8.5%;width:11px;height:43px"></i></div><div class="wrap">팬메이드 비공식 봇이에요. Lethal Company는 Zeekerss의 게임이고, 캐릭터 이미지는 NovelAI로 만들었어요.</div></footer>
+  <div class="file px"><div><h4>세계관 전용 로어북</h4><p>크루 없이 리썰 컴퍼니 세계관만. 다른 캐릭터에 그대로 붙여요. JSON · 64항목</p></div><a href="files/lethal-company-world-lorebook-en.json" download>받기</a></div>
+  <div class="warn"><h4>⚠ 번역 기능 쓸 거면 확장 필수!</h4><p>영챗 봇이라 번역을 켜면 상태창 줄까지 번역돼서 화면에서 사라져요. 동봉 확장(1.6 이상)을 깔면 원문으로 상태창을 다시 그려 줘서, <em>본문은 한국어로 읽고 상태창은 그대로</em> 볼 수 있어요.</p></div>
+  <div class="ext px"><h4>동봉 확장<small>번역 쓰면 필수</small></h4>
+    <p>없어도 봇은 돌아가요. 실리태번 확장 → 확장 설치에 아래 주소를 붙여 넣으세요.</p>
+    <button class="cpu" id="cpy">https://github.com/lolopresent/the-company-companion<small>누르면 복사돼요</small></button>
+    <ul class="exl"><li><b>퀵리플라이 버튼</b>행동 6개 · 위성 12곳, 누르면 바로 답</li><li><b>번역해도 상태창 유지</b>원문으로 다시 그려 줘요</li><li><b>숫자 고정 · 주사위</b>수치가 안 꼬이고, 진짜 난수로 판정</li><li><b>레이더 패널</b>할당량 · 크루 · 인벤토리를 한눈에</li></ul>
+  </div>
+  <div class="tips"><div><b>정규식은 꼭 허용</b>카드를 불러올 때 물어보면 허용하세요. 놓쳤다면 확장 → 정규식 → 범위 지정 스크립트에서 켜고 새로고침하면 돼요.</div>
+  <div><b>권장 설정</b>컨텍스트 16k 이상, 로어북 스캔 깊이 4 이상, 응답 길이 1000토큰 정도.</div></div>
+</div></section>
+
+<footer><b>오늘도 수고 많으셨어요 :)</b>리썰 컴퍼니(Zeekerss) 팬메이드 · 비공식<br>크루와 오리지널 괴물은 이 봇에만 있어요</footer>
 
 <script>
-{
-const C=[
- {k:"ray",cl:"#14864a",c:"#5cff9d",i:"R",nick:"무전 너머 목소리",n:"레이 코왈스키",role:"27 · 함선 터미널 담당",look:"부스스한 곱슬 흑발에 은테 안경, 다크서클이 진하다. 늘어난 회색 후드에 헤드셋. 늘 피곤해 보이는데 웃으면 애 같다.",per:"겁 많고 말 많음. 레이더로 다 지켜보면서 문 열어 주고, 상황이 나빠질수록 아재개그가 는다.",q:"어, 레이더에 빨간 점 있는데. 아니 괜찮아. 아마도.",sec:"이륙 레버만 잡으면 손이 떨린다. 왜인지는 아직 말 안 했다.",a:40},
- {k:"silas",cl:"#5d6a73",c:"#b8c4cc",i:"S",nick:"등 뒤의 벽",n:"사일러스 베인",role:"34 · 전직 광부, 호위 담당",look:"190 가까운 키에 짧은 잿빛 머리, 회색 눈. 턱부터 목까지 흉터가 있고, 소매는 늘 걷어 올린 채 삽을 어깨에 걸치고 다닌다.",per:"무뚝뚝하고 말이 없다. 앞장서서 길 뚫고, 신입은 투덜대면서도 다 챙긴다.",q:"아무도 안 두고 간다. 너도.",sec:"다친 사람을 업고 뛸 때면 누군가의 이름을 작게 부른다.",a:25},
- {k:"finn",cl:"#a87400",c:"#ffc94a",i:"F",nick:"대형견",n:"핀 오세이",role:"21 · 신입",look:"갈색 피부에 대충 묶은 곱슬머리, 웃으면 보조개랑 덧니가 보인다. 방호복엔 스티커가 덕지덕지, 목엔 고무오리 키링. 덩치는 큰데 하는 짓은 강아지.",per:"밝고 시끄럽고 호기심 폭발. 반짝이는 고철이랑 고무오리만 보면 정신 못 차린다. 무섭다면서 맨 앞에 서 있음.",q:"이번엔 고무오리 꼭 주울 거예요! …근데 이 손전등 원래 이래요?",sec:"죽었다 돌아온 날 밤엔 혼자 못 잔다.",a:60},
- {k:"noah",cl:"#3d63b8",c:"#a9c7ff",i:"N",nick:"정체불명 냉미남",n:"노아 서",role:"30 · 회사 파견 품질관리관",look:"깔끔하게 넘긴 흑발에서 몇 가닥이 이마로 흘러내린다. 길게 찢어진 눈에 옅은 회색 눈동자, 창백한 피부. 검은 가죽 장갑에 회사 배지.",per:"존댓말 꼬박꼬박, 예의는 바른데 온기가 하나도 없다. 크루 성과를 본사에 보고하고, 괴물 습성을 이상하리만치 잘 안다.",q:"첫 할당량에서 살아남는 신입, 생각보다 적어요. 기대할게요.",sec:"보고서에 내 항목만 유독 길다.",a:15}
-];
-const IMG={ray:"img/ray.jpg",silas:"img/silas.jpg",finn:"img/finn.jpg",noah:"img/noah.jpg"};
-document.getElementById('crewList').innerHTML=C.map(x=>`
-<article class="card" style="--c:${x.cl}">
-  <div class="ph">${IMG[x.k]?`<img src="${IMG[x.k]}" alt="${x.n}">`:`<b>${x.i}</b>`}</div>
-  <div class="info">
-    <span class="nick">${x.nick}</span>
-    <h3>${x.n}</h3>
-    <p class="role">${x.role}</p>
-    <p>${x.look}</p>
-    <p>${x.per}</p>
-    <p class="q">${x.q}</p>
-    <p class="sec"><strong>비밀</strong> · ${x.sec}</p>
-    <div class="aff">시작 호감 <div><span style="width:${x.a}%"></span></div> ${x.a}</div>
-  </div>
-</article>`).join('');
-document.querySelectorAll('.rmap image').forEach(im=>{const u=IMG[im.dataset.k];if(u)im.setAttribute('href',u)});
-const gr=document.getElementById('gr');
-const mv=d=>gr.scrollBy({left:d*(gr.firstElementChild.offsetWidth+16),behavior:'smooth'});
-document.getElementById('pv').onclick=()=>mv(-1);
-document.getElementById('nx').onclick=()=>mv(1);
-const mcs=document.getElementById('mcs');const mm=d=>mcs.scrollBy({left:d*(mcs.firstElementChild.offsetWidth+14),behavior:'smooth'});
-document.getElementById('mpv').onclick=()=>mm(-1);document.getElementById('mnx').onclick=()=>mm(1);
-mcs.addEventListener('keydown',e=>{if(e.key==='ArrowRight')mm(1);if(e.key==='ArrowLeft')mm(-1)});
-gr.tabIndex=0;gr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')mv(1);if(e.key==='ArrowLeft')mv(-1)});
-}
+(function(){
+  var ch=document.getElementById('chase'),st=document.getElementById('st'),cor=document.getElementById('cor'),red=document.getElementById('red');
+  var items=[].slice.call(st.querySelectorAll('[data-t]'));
+  function f(){
+    var r=ch.getBoundingClientRect(),h=ch.offsetHeight-innerHeight,t=Math.min(1,Math.max(0,-r.top/h));
+    cor.style.transform='scale('+(1+t*1.6)+')';
+    cor.style.filter='brightness('+(1-t*0.55)+') saturate('+(1+t)+')';
+    red.style.background='rgba(255,30,20,'+(t*0.55)+')';
+    items.forEach(function(e){e.classList.toggle('on',t>=+e.dataset.t)});
+    st.classList.toggle('shake',t>0.6&&t<0.84);
+    st.classList.toggle('shut',t>=0.84);
+  }
+  addEventListener('scroll',f,{passive:true});f();
+  var b=document.getElementById('cpy');
+  b.addEventListener('click',function(){
+    var u='https://github.com/lolopresent/the-company-companion';
+    function done(){b.classList.add('ok');b.querySelector('small').textContent='복사했어요!';}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,fb);else fb();
+    function fb(){var a=document.createElement('textarea');a.value=u;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove();}
+  });
+})();
 </script>
-<div class="vig" aria-hidden="true"></div>
-<script>{const tb=document.querySelectorAll('.mtabs button');tb.forEach(b=>b.addEventListener('click',()=>{tb.forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;document.querySelectorAll('#mos .mo').forEach(m=>{m.hidden=!(f==='all'||m.dataset.z===f)})}))}</script>
-<script>{const r=document.documentElement;const f=()=>{const m=r.scrollHeight-innerHeight;const t=m>0?Math.min(1,scrollY/m):0;r.style.setProperty("--t",(t*t).toFixed(3))};addEventListener("scroll",f,{passive:true});addEventListener("resize",f);f()}</script>
-<script>{
-const sec=document.getElementById('chase');if(sec){
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const N=9,fw=document.getElementById('frames');const fr=[];for(let i=0;i<N;i++){const d=document.createElement('div');d.className='fr';fw.append(d);fr.push(d)}
-const $=id=>document.getElementById(id),beats=[...sec.querySelectorAll('.beat')];
-const cl=v=>Math.max(0,Math.min(1,v));let lastThump=0,last=-1;
-function paint(){const r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight;const p=cl(-r.top/tot);if(Math.abs(p-last)<.0005)return;last=p;
- const run=p*7;fr.forEach((d,i)=>{const z=((i/N)+run)%1;const s=.06+Math.pow(z,2.6)*1.15;d.style.transform=`translate(-50%,-50%) scale(${s})`;d.style.opacity=(z<.95?z:(1-z)*20)*.9});
- const dp=cl((p-.1)/.82);$('door').style.transform=`translate(-50%,-50%) scale(${.12+Math.pow(dp,2.2)*3.4})`;$('door').style.opacity=1-cl((p-.9)/.05)*.6;
- let rr=20-p*6;if(!reduce&&p>.5)rr+=(Math.random()-.5)*p*8;$('lite').style.setProperty('--r',rr+'vmin');
- $('red').style.setProperty('--red',(cl((p-.15)/.6)*.75).toFixed(3));
- const show=cl((p-.25)/.03)*cl((.93-p)/.03);$('rad').style.opacity=show;$('dist').style.opacity=show;
- const bd=1-cl((p-.25)/.65);$('blip').style.top=(50+bd*42)+'%';$('blip').style.left=(50+Math.sin(p*20)*4)+'%';
- $('dist').textContent='정문까지 '+Math.max(0,Math.round(120*(1-cl((p-.25)/.65))))+'m';
- beats.forEach(b=>{const a=+b.dataset.a,e=+b.dataset.b;b.style.opacity=(cl((p-a)/.02)*cl((e-p)/.02)).toFixed(3)});
- $('hint').style.opacity=1-cl(p/.04);
- const dc=cl((p-.89)/.06);$('dl').style.transform=`translateX(${-101+dc*101}%)`;$('dr').style.transform=`translateX(${101-dc*101}%)`;
- const amp=reduce?0:Math.max(0,p-.55)*(p<.95?22:0);$('csIn').style.transform=amp?`translate(${(Math.random()-.5)*amp}px,${(Math.random()-.5)*amp}px)`:'';
- const gap=.09-p*.075;if(!reduce&&p>.16&&p<.9&&p-lastThump>gap){lastThump=p;const t=document.createElement('span');t.className='thump';t.textContent='쿵';t.style.left=(10+Math.random()*70)+'%';t.style.top=(15+Math.random()*55)+'%';$('csIn').append(t);setTimeout(()=>t.remove(),950)}
-}
-const glyph='▒░▓#%&$*';setInterval(()=>{if(reduce)return;sec.querySelectorAll('.beat.radio span').forEach(s=>{const o=s.dataset.t;if(getComputedStyle(s.parentNode).opacity<.05){s.textContent=o;return}const a=[...o];for(let k=0;k<2;k++){const i=Math.floor(Math.random()*a.length);if(a[i]!==' '&&a[i]!=='『'&&a[i]!=='』')a[i]=glyph[Math.floor(Math.random()*glyph.length)]}s.textContent=Math.random()<.55?a.join(''):o})},140);
-addEventListener('scroll',()=>requestAnimationFrame(paint),{passive:true});addEventListener('resize',()=>{last=-1;paint()});paint();
-}}</script>
-</body>
-</html>
+</body></html>
