@@ -77,6 +77,10 @@ main{max-width:1100px;margin:auto;padding:28px 16px 48px}h1{margin:0;font-size:c
 .tc-find i{font-style:normal;opacity:.65}
 .tc-find b{color:#ffc94a;white-space:nowrap}
 #tc-find{max-height:230px;overflow-y:auto}
+#tc-game-wrap{contain:strict}
+#tc-game-wrap canvas.tcg-bar{flex:1;min-width:0;width:100%;height:10px;display:block;border-radius:5px}
+#tc-game-wrap canvas.tcg-swing{display:block;width:100%;height:44px;border-radius:9px}
+#tc-game-wrap canvas.tcg-air{display:block;width:100%;height:auto;min-height:0;padding:0;border-radius:9px}
 .back{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0 6px;color:#ffb27a;text-decoration:none}.back:hover{text-decoration:underline}</style></head><body><main><a class="back" href="../">◀ THE COMPANY 소개로</a><header><h1>더 컴퍼니 미니게임</h1><div class="modes" role="group" aria-label="난이도"><button type="button">인턴</button><button type="button" class="on">정규</button><button type="button">야근</button></div></header><div id="list"></div></main>
 <script>// THE COMPANY Companion — 미니게임 5종 (도트 그림은 전부 코드로 찍는다)
 // 결과는 'good'(성공) / 'close'(아슬아슬) / 'bad'(실패) 로 돌려준다. 실리태번에 의존하지 않는다.
@@ -87,7 +91,7 @@ main{max-width:1100px;margin:auto;padding:28px 16px 48px}h1{margin:0;font-size:c
   const calm = () => !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
   // ───────── 도트 도구 (288×192로 그리고 3배로 또렷하게 키운다) ─────────
-  const W = 288, H = 192, UP = 3, INK = '#140c12', TAU = Math.PI * 2;
+  const W = 288, H = 192, UP = 2, INK = '#140c12', TAU = Math.PI * 2;
   const FUR = ['#2a1f45', '#43326b', '#6650a0', '#8d74cf', '#b7a2f0'], BELLY = ['#8a76b6', '#b9a6dc', '#ddd0f5', '#f6f0ff'], PAW = ['#c65f86', '#f08fb0', '#ffc0d3'];
   const SUIT = ['#7d2a0b', '#bb480f', '#ee6f1a', '#ff9640', '#ffc68a'], STEEL = ['#2c3633', '#4a5651', '#74827c', '#a2b0aa', '#dbe5e0'], WOOD = ['#38190a', '#5a2e14', '#854820', '#b06a33', '#d99a58'];
   const GLASS = ['#0c211d', '#143a31', '#22614f'], SKIN = ['#d98a62', '#f7bd93', '#ffdcbf'], BRASS = ['#8a5a10', '#d99a22', '#ffd04f', '#fff0a8'], BOOT = ['#24130b', '#432616', '#6a4026'], MINT = ['#1d5a52', '#2f8a7b', '#58bda6', '#93e4cb', '#d2fbe9'];
@@ -140,8 +144,18 @@ main{max-width:1100px;margin:auto;padding:28px 16px 48px}h1{margin:0;font-size:c
   function glare(g, x, y, k, { c = '#ffffff', halo = '#ff3b3b', a = 1, slit = 1 } = {}) { if (slit > 0.08) shine(g, [{ x, y, r: Math.max(4, 11 * k), c: halo, a: 0.75 * a, pow: 1.5 }]); if (slit <= 0.08) return; g.globalAlpha = a; oval(g, c, x, y, 2.5 * k, 2.9 * k * slit); g.globalAlpha = 1; }
   function grin(g, x, y, k, o, c = '#ffe9e0') { const n = 9, w = 13 * k; shine(g, [{ x, y, r: 24 * k * (0.5 + o * 0.5), c: '#ff2a2a', a: 0.5 * o }]); for (let i = 0; i < n; i++) { const u = (i / (n - 1)) * 2 - 1, xx = x + u * w, sag = (1 - u * u) * 7 * k, h = (2 + o * 6 * (1 - u * u * 0.7)) * k, gap = o * 9 * k * (1 - u * u); for (let j = 0; j < h; j++) { const q = Math.max(1, (w / n) * 1.5 * (1 - j / h)); box(g, c, xx - q / 2, y - gap / 2 + sag * 0.5 + j, q, 1); box(g, c, xx - q / 2, y + gap / 2 + sag + h * 0.4 - j, q, 1); } } }
   // 굵기가 변하는 살덩이: 점들을 매끄럽게 잇고 굵기를 이어 준다. pts = [[x, y, 반지름], …]
+  let SA = new Int16Array(1024), SB = new Int16Array(1024), S0 = 1e9, S1 = -1e9; SA.fill(1); SB.fill(0);
+  function blob(g, cx, cy, r) {
+    seen(cx - r, cy - r, r * 2, r * 2); const X = R(cx), Y = R(cy);
+    for (let y = -Math.ceil(r); y < r; y++) { const q = 1 - ((y + 0.5) / r) ** 2; if (q <= 0) continue; const w = R(r * Math.sqrt(q)), i = Y + y + 400; if (w <= 0 || i < 0 || i > 1023) continue;
+      const a = X - w, b = X + w; if (SA[i] > SB[i]) { SA[i] = a; SB[i] = b; } else if (a <= SB[i] && b >= SA[i]) { if (a < SA[i]) SA[i] = a; if (b > SB[i]) SB[i] = b; } else { g.fillRect(SA[i], i - 400, SB[i] - SA[i], 1); SA[i] = a; SB[i] = b; }
+      if (i < S0) S0 = i; if (i > S1) S1 = i; }
+  }
+  function blobs(g) { for (let i = S0; i <= S1; i++) if (SA[i] <= SB[i]) { let n = 1; while (i + n <= S1 && SA[i + n] === SA[i] && SB[i + n] === SB[i]) { SA[i + n] = 1; SB[i + n] = 0; n++; } g.fillRect(SA[i], i - 400, SB[i] - SA[i], n); SA[i] = 1; SB[i] = 0; i += n - 1; } S0 = 1e9; S1 = -1e9; }
   function flesh(g, c, pts, ox = 0, oy = 0, grow = 0) {
-    const n = pts.length; for (let i = 0; i < n - 1; i++) { const a = pts[Math.max(0, i - 1)], b = pts[i], d = pts[i + 1], e = pts[Math.min(n - 1, i + 2)], m = Math.max(1, Math.ceil(Math.hypot(d[0] - b[0], d[1] - b[1]) / Math.max(0.9, Math.min(b[2], d[2]) * 0.42))); for (let j = 0; j <= m; j++) { const u = j / m, u2 = u * u, u3 = u2 * u, f = (q) => 0.5 * (2 * b[q] + (d[q] - a[q]) * u + (2 * a[q] - 5 * b[q] + 4 * d[q] - e[q]) * u2 + (3 * b[q] - a[q] - 3 * d[q] + e[q]) * u3), r = mix(b[2], d[2], u) + grow; if (r < 1) box(g, c, f(0) + ox - 0.5, f(1) + oy - 0.5, 1, 1); else oval(g, c, f(0) + ox, f(1) + oy, r, r); } }
+    g.fillStyle = c;
+    const n = pts.length; for (let i = 0; i < n - 1; i++) { const a = pts[Math.max(0, i - 1)], b = pts[i], d = pts[i + 1], e = pts[Math.min(n - 1, i + 2)], m = Math.max(1, Math.ceil(Math.hypot(d[0] - b[0], d[1] - b[1]) / Math.max(0.9, Math.min(b[2], d[2]) * 0.42))); for (let j = 0; j <= m; j++) { const u = j / m, u2 = u * u, u3 = u2 * u, f = (q) => 0.5 * (2 * b[q] + (d[q] - a[q]) * u + (2 * a[q] - 5 * b[q] + 4 * d[q] - e[q]) * u2 + (3 * b[q] - a[q] - 3 * d[q] + e[q]) * u3), r = mix(b[2], d[2], u) + grow; if (r < 1) box(g, c, f(0) + ox - 0.5, f(1) + oy - 0.5, 1, 1); else blob(g, f(0) + ox, f(1) + oy, r); } }
+    blobs(g);
   }
   const meat = (g, pts) => { flesh(g, EDGE, pts, 0, 0, 0.9); flesh(g, VOID, pts); }; // 겹쳐도 구분되게 옅은 테를 두른다
   // 두 마디 관절: 시작과 끝을 주면 무릎·팔꿈치 자리를 찾는다. bend = 접히는 쪽(+1/-1)
@@ -377,14 +391,14 @@ main{max-width:1100px;margin:auto;padding:28px 16px 48px}h1{margin:0;font-size:c
     },
     // s: {t, pile:[{x,w}], cur:{x,w}|null, fall:{x,w,y,vx}|null, left, tilt}
     적재(g, s) {
-      const t = s.t, near = 1 - s.left, base = 158, bh = 15, lift = Math.max(0, s.pile.length - 5) * bh; shake(g, near > 0.85 ? 1 : 0);
+      const t = s.t, near = 1 - s.left, base = 158, bh = 17, lift = Math.max(0, s.pile.length - 5) * bh; shake(g, near > 0.85 ? 1 : 0);
       bake(g, 'hold-bay', (q) => { box(q, '#4a5751', 0, 0, W, H); for (let i = 0; i < 8; i++) { slab(q, STEEL, i * 38 - 6, 0, 36, 160, 2); for (let y = 12; y < 156; y += 22) { box(q, STEEL[1], i * 38 - 2, y, 28, 1); oval(q, STEEL[1], i * 38 + 1, y + 6, 1.4, 1.4); } } box(q, INK, 190, 26, 98, 134); box(q, '#05070c', 196, 32, 92, 128); const r = seed(41); for (let i = 0; i < 50; i++) box(q, '#7f93ab', 197 + r() * 90, 34 + r() * 60, 1, 1); for (let x = 0; x < 92; x++) box(q, '#0b0f14', 196 + x, 116 + Math.sin(x * 0.09) * 5, 1, 44); for (let i = 0; i < 18; i++) box(q, i % 2 ? INK : BRASS[2], 190, 26 + i * 8, 6, 8); box(q, STEEL[1], 0, 160, W, 32); box(q, STEEL[3], 0, 160, W, 2); for (let x = -20; x < W; x += 16) for (let k = 0; k < 14; k++) box(q, STEEL[0], x + k, 166 + k * 1.6, 3, 1); });
       if (near > 0.15) for (const [d, x, k] of [[0.15, 262, 0.62], [0.5, 232, 0.7], [0.72, 276, 0.8]]) if (near > d) shade(g, x - (near - d) * 34, 152 + k * 10, k, t + x, { look: -1, pace: 0.8, step: near * 40 + x, a: clamp((near - d) * 5), rim: '#7a5a3a' });
       box(g, BRASS[2], 28, 158, 124, 3); box(g, INK, 28, 161, 124, 2); g.save(); g.translate(0, lift);
       const one = (b, y, i, tilt = 0) => { g.save(); if (tilt) { g.translate(R(b.x), R(y)); g.rotate(tilt); g.translate(-R(b.x), -R(y)); } const x = b.x - b.w / 2; if (i % 3 === 0) crate(g, x, y - bh, b.w, bh, i + 1); else if (i % 3 === 1) inked(g, (q) => { slab(q, STEEL, x, y - bh, b.w, bh, 2); for (let k = 6; k < b.w - 4; k += 7) box(q, STEEL[1], x + k, y - bh + 3, 2, bh - 6); box(q, '#a8542a', x + 3, y - 4, Math.max(2, b.w * 0.3), 2); }); else inked(g, (q) => { slab(q, SUIT, x, y - bh, b.w, bh, 3); box(q, '#f3ead2', b.x - Math.min(8, b.w * 0.25), y - bh + 4, Math.min(16, b.w * 0.5), 6); box(q, SUIT[0], x + 2, y - 3, b.w - 4, 1); }); g.restore(); };
       s.pile.forEach((b, i) => one(b, base - i * bh, i)); if (s.fall) one(s.fall, s.fall.y, s.pile.length, s.fall.rot || 0);
-      if (s.cur) { const y = base - s.pile.length * bh - 26; line(g, INK, s.cur.x, -lift - 20, s.cur.x, y - bh - 8, 3); line(g, BRASS[1], s.cur.x, -lift - 20, s.cur.x, y - bh - 8, 1); inked(g, (q) => { slab(q, BRASS, s.cur.x - 7, y - bh - 10, 14, 6, 2); for (const d of [-1, 1]) line(q, STEEL[3], s.cur.x + d * 5, y - bh - 4, s.cur.x + d * (s.cur.w / 2 - 2), y - bh + 1, 2); }); one(s.cur, y, s.pile.length); const top = s.pile.at(-1); if (top) { g.globalAlpha = 0.25; box(g, '#ffe9a8', s.cur.x - s.cur.w / 2, y + 2, 1, 24); box(g, '#ffe9a8', s.cur.x + s.cur.w / 2, y + 2, 1, 24); g.globalAlpha = 1; } } g.restore();
-      const spin = Math.sin(t * 5); light(g, '#262b33', [{ x: 92, y: 4, len: 190, spread: 0.55, c: '#ffd08a', a: 1 }, { x: 92, y: 120, r: 90, c: '#ffd9a8', a: 0.5 }, { x: 186, y: 20, r: 110, c: near > 0.6 ? '#ff3a26' : '#ffb04a', a: 0.35 + 0.5 * Math.max(0, spin) }, { x: 246, y: 90, r: 70, c: '#6a86a8', a: 0.6 }]);
+      if (s.cur) { const y = base - s.pile.length * bh - 26; line(g, INK, s.cur.x, -lift - 20, s.cur.x, y - bh - 8, 3); line(g, BRASS[1], s.cur.x, -lift - 20, s.cur.x, y - bh - 8, 1); inked(g, (q) => { slab(q, BRASS, s.cur.x - 7, y - bh - 10, 14, 6, 2); for (const d of [-1, 1]) line(q, STEEL[3], s.cur.x + d * 5, y - bh - 4, s.cur.x + d * (s.cur.w / 2 - 2), y - bh + 1, 2); }); one(s.cur, y, s.pile.length); } g.restore();
+      const spin = Math.sin(t * 5); const lit = s.fall || (s.cur && { x: s.cur.x, y: base - s.pile.length * bh - 26 }); light(g, '#3a4048', [...(lit ? [{ x: lit.x, y: lit.y + lift - 8, r: 62, c: '#fff0d0', a: 0.95 }] : []), { x: 92, y: base - Math.min(5, s.pile.length) * bh / 2, r: 84, c: '#ffe6c0', a: 0.8 }, { x: 92, y: 4, len: 190, spread: 0.55, c: '#ffd08a', a: 1 }, { x: 92, y: 120, r: 90, c: '#ffd9a8', a: 0.5 }, { x: 186, y: 20, r: 110, c: near > 0.6 ? '#ff3a26' : '#ffb04a', a: 0.35 + 0.5 * Math.max(0, spin) }, { x: 246, y: 90, r: 70, c: '#6a86a8', a: 0.6 }]);
       shine(g, [{ x: 92, y: 4, len: 190, spread: 0.55, c: '#ffd08a', a: 0.12 }, { x: 186, y: 18, r: 26, c: near > 0.6 ? '#ff3a26' : '#ffb04a', a: 0.4 + 0.6 * Math.max(0, spin) }]); inked(g, (q) => { slab(q, STEEL, 180, 20, 13, 5, 1); oval(q, near > 0.6 ? '#ff5a45' : BRASS[2], 186, 18, 5, 5); }); if (near > 0.15) for (const [d, x, k] of [[0.15, 262, 0.62], [0.5, 232, 0.7], [0.72, 276, 0.8]]) if (near > d) { const xx = x - (near - d) * 34, y = 152 + k * 10; for (const e of [-1, 1]) glare(g, xx - 16 * k + e * 3, y - 103 * k, 0.55, { a: clamp((near - d) * 5) }); }
       const mm = Math.max(0, Math.ceil(s.left * 20)); inked(g, (q) => { slab(q, STEEL, 10, 12, 50, 20, 2); box(q, '#1a0505', 13, 15, 44, 14); }); const seg = '23:' + String(59 - Math.floor(mm * 0.9)).padStart(2, '0'); digits(g, seg, 17, 18, '#ff5a45'); shine(g, [{ x: 35, y: 22, r: 28, c: '#ff3a26', a: 0.35 }]); motes(g, t, 40, 20, 110, 130, 18, '#ffe0a8'); vignette(g, 0.75);
     },
@@ -415,7 +429,7 @@ main{max-width:1100px;margin:auto;padding:28px 16px 48px}h1{margin:0;font-size:c
   const SAMPLE = {
     숨참기: { t: 1, near: true, x: 1, on: true, breath: 0.6 }, 질주: { t: 0.42, x: 1, rows: [{ p: 0.45, blocks: [0, 1] }, { p: 0.76, blocks: [2] }], hits: 2, flash: 0 },
     문코드: { t: 2.35, left: 0.25, typed: 2, n: 4, bad: false, open: 0 }, 타격: { t: 0.2, swing: 0.6, res: 'ok', n: 1 }, 벨: { t: 0.3, n: 4, since: 0.2, wake: 0 },
-    무전: { t: 0.8, dial: 0.36, sig: 0.95, lock: 0.6, left: 0.35 }, 적재: { t: 0.7, pile: [{ x: 92, w: 74 }, { x: 95, w: 68 }, { x: 91, w: 60 }, { x: 93, w: 56 }], cur: { x: 118, w: 56 }, fall: null, left: 0.35 }, 응급: { t: 1.35, beat: 0.4, press: 0.1, life: 0.6, flash: 0, rate: 1.4 },
+    무전: { t: 0.8, dial: 0.36, sig: 0.95, lock: 0.6, left: 0.35 }, 적재: { t: 0.7, pile: [{ x: 92, w: 84 }, { x: 96, w: 82 }, { x: 90, w: 78 }], cur: { x: 116, w: 76 }, fall: null, left: 0.35 }, 응급: { t: 1.35, beat: 0.4, press: 0.1, life: 0.6, flash: 0, rate: 1.4 },
     안내: { t: 1.2, cols: 11, rows: 7, map: [[6, 10, 12, 6, 10, 10, 14, 10, 12, 6, 12], [5, 6, 11, 9, 6, 12, 5, 6, 9, 5, 5], [5, 5, 6, 10, 9, 5, 5, 5, 6, 9, 5], [7, 11, 13, 6, 10, 9, 5, 3, 13, 6, 9], [5, 6, 9, 5, 6, 10, 15, 12, 5, 3, 12], [5, 3, 12, 5, 5, 6, 9, 5, 3, 12, 5], [3, 10, 11, 9, 3, 11, 10, 11, 10, 11, 9]], me: [3, 3], goal: [10, 4], foes: [[7, 2], [5, 5]], caught: 0 },
   };
   const LOW = mk(W, H);
@@ -423,7 +437,11 @@ main{max-width:1100px;margin:auto;padding:28px 16px 48px}h1{margin:0;font-size:c
   function blow(cv, src) { const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(src, 0, 0, cv.width, cv.height); }
   // 그림은 초당 30장까지만, 폰이 느리면 더 드물게 그린다. 판정과 버튼은 매 프레임 그대로 돈다
   let cost = 0, drawn = 0;
-  function paint(cv, name, st, must) { const t0 = performance.now(); if (!must && t0 - drawn < Math.max(30, Math.min(75, cost * 1.7))) return; drawn = t0; const g = LOW.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.imageSmoothingEnabled = false; g.save(); DRAW[name](g, st); g.restore(); blow(cv, LOW); cost += (performance.now() - t0 - cost) * 0.15; }
+let seenAt = 0, gap = 16, after = false;
+  function paint(cv, name, st, must) {
+    const t0 = performance.now(); if (!must) { const d = t0 - seenAt; seenAt = t0; if (d < 1000) { if (after) gap += (d - gap) * 0.2; after = false; if (t0 - drawn < Math.max(30, Math.min(80, gap * 1.8))) return; } }
+    drawn = t0; after = !must; const g = LOW.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.imageSmoothingEnabled = false; g.save(); DRAW[name](g, st); g.restore(); blow(cv, LOW); 
+  }
   function thumb(name) { if (!DRAW[name]) return null; const c = canvas('tcg-thumb'); c.setAttribute('aria-hidden', 'true'); paint(c, name, SAMPLE[name], true); return c; }
   // 성공: 열린 해치 너머 새벽. 바닥으로 빛이 길게 들어온다
   function dawn(g) {
@@ -454,22 +472,28 @@ main{max-width:1100px;margin:auto;padding:28px 16px 48px}h1{margin:0;font-size:c
     vignette(g, 0.6); const c = mk(W * UP, 96 * UP), z = c.getContext('2d'); z.imageSmoothingEnabled = false; z.drawImage(lo, 0, 84, W, 96, 0, 0, c.width, c.height); return c; }
 
   // ───────── 규칙 ─────────
+  // 매 장면 바뀌는 막대와 글자는 작은 캔버스에 그린다. 페이지 요소를 계속 고치면 실리태번이 채팅 전체를 다시 계산해 느려진다
+  const gauge = (cls, w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; c.className = cls; c.setAttribute('aria-hidden', 'true'); c.getContext('2d'); return c; };
+  function fill(cv, v, col) { const w = Math.round(cv.width * clamp(v)), key = w + col; if (cv.was === key) return; cv.was = key; const g = cv.getContext('2d'); g.fillStyle = '#2a1409'; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = col; g.fillRect(0, 0, w, cv.height); }
+  const text = (e, t) => { if (e.was !== t) { e.was = t; e.textContent = t; } };
+  const mark = (e, cls, v) => { const k = '_' + cls; if (e[k] !== v) { e[k] = v; e.classList.toggle(cls, v); } };
+
   // 숨참기: 붉을 때 누르고 버티고, 지나가면 떼서 숨을 쉰다
   function hold(root, k, done) {
-    const cv = canvas(); root.append(el('<p class="tcg-how">놈이 앞에 오면 <b>누르고 버티고</b>, 지나가면 <b>떼서 숨을 쉬세요.</b></p>'), cv, el('<div class="tcg-hud"><span class="tcg-say">조용하다</span><div class="tcg-bar"><i></i></div></div>'), el('<button type="button" class="tcg-big">숨 참기 (누르고 있기)</button>'));
-    const say = root.querySelector('.tcg-say'), bar = root.querySelector('i'), btn = root.querySelector('.tcg-big');
+    const cv = canvas(); root.append(el('<p class="tcg-how">놈이 앞에 오면 <b>누르고 버티고</b>, 지나가면 <b>떼서 숨을 쉬세요.</b></p>'), cv, el('<div class="tcg-hud"><span class="tcg-say">조용하다</span></div>'), el('<button type="button" class="tcg-big">숨 참기 (누르고 있기)</button>'));
+    const say = root.querySelector('.tcg-say'), bar = gauge('tcg-bar', 400, 10), btn = root.querySelector('.tcg-big'); say.after(bar);
     const waves = []; let t = 1.6; for (let i = 0; i < 3; i++) { const len = rnd(1.5, 2.1) * (0.85 + 0.15 * k); waves.push([t, t + len]); t += len + rnd(1.3, 1.9) / k; }
-    const end = waves[2][1] + 0.7; let on = false, breath = 1, exposed = 0, last = 0, t0 = 0;
+    const end = waves[2][1] + 0.7; let phase = '', on = false, breath = 1, exposed = 0, last = 0, t0 = 0;
     const press = (v) => (e) => { e.preventDefault(); on = v; btn.classList.toggle('on', v); };
     btn.addEventListener('pointerdown', (e) => { press(true)(e); try { btn.setPointerCapture(e.pointerId); } catch { /* 없는 포인터면 무시 */ } }); for (const n of ['pointerup', 'pointercancel']) btn.addEventListener(n, press(false));
     btn.addEventListener('contextmenu', e => e.preventDefault());
     const key = (v) => (e) => { if (e.code === 'Space' && !e.repeat) press(v)(e); };
-    return { keydown: key(true), keyup: key(false), tick(now) {
+    return { get phase() { return phase; }, get breath() { return breath; }, keydown: key(true), keyup: key(false), tick(now) {
       if (!t0) { t0 = last = now; } const s = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000); last = now;
       const w = waves.find(v => s >= v[0] - 0.55 && s <= v[1] + 0.6), near = !!w && s >= w[0] && s <= w[1], soon = !!w && s < w[0];
       breath = clamp(breath + (on ? -0.3 : 0.75) * dt); const heard = near && (!on || breath <= 0); if (heard) exposed += dt;
-      root.dataset.phase = near ? 'near' : soon ? 'soon' : ''; say.textContent = heard ? '들렸다' : near ? '바로 앞에 있다' : soon ? '온다' : '멀어졌다';
-      bar.style.width = breath * 100 + '%'; bar.style.background = breath < 0.25 ? '#ff4b3a' : '#5cff9d';
+      phase = near ? 'near' : soon ? 'soon' : ''; text(say, heard ? '들렸다' : near ? '바로 앞에 있다' : soon ? '온다' : '멀어졌다');
+      fill(bar, breath, breath < 0.25 ? '#ff4b3a' : '#5cff9d');
       paint(cv, '숨참기', { t: s, near, x: !w ? 0 : near ? 1 : soon ? clamp((s - w[0] + 0.55) / 0.55) : clamp(1 - (s - w[1]) / 0.6), on, breath, heard });
       if (s > end) done(exposed < 0.45 ? 'good' : exposed < 1.3 ? 'close' : 'bad');
     } };
@@ -498,11 +522,11 @@ main{max-width:1100px;margin:auto;padding:28px 16px 48px}h1{margin:0;font-size:c
     const out = root.querySelector('.tcg-code'), pad = root.querySelector('.tcg-pad');
     const put = (c) => { if (shown > 0 || over) return; if (ans[typed] === c) typed++; else { miss++; typed = 0; bad = 0.3; } };
     pad.addEventListener('pointerdown', (e) => { const b = e.target.closest('button'); if (b) { e.preventDefault(); put(b.dataset.c); } });
-    return { keydown(e) { const c = e.key.toUpperCase(); if (KEYS.includes(c)) { e.preventDefault(); put(c); } }, tick(now) {
+    return { ans, get open() { return shown <= 0 && !over; }, get typed() { return typed; }, keydown(e) { const c = e.key.toUpperCase(); if (KEYS.includes(c)) { e.preventDefault(); put(c); } }, tick(now) {
       if (!t0) { t0 = last = now; } const dt = Math.min(0.05, (now - last) / 1000), s = (now - t0) / 1000; last = now; bad = Math.max(0, bad - dt);
-      if (shown > 0) { shown -= dt; out.textContent = ans.join(' '); pad.classList.add('off'); }
-      else { pad.classList.remove('off'); out.textContent = ans.map((c, i) => i < typed ? c : '_').join(' '); if (!over) { left -= dt; if (typed === n) { over = miss ? 'close' : 'good'; at = s; } else if (left <= 0 || miss >= 3) { over = 'bad'; at = s; } } }
-      out.classList.toggle('no', bad > 0); const q = over ? clamp((s - at) / 0.45) : 0;
+      if (shown > 0) { shown -= dt; text(out, ans.join(' ')); mark(pad, 'off', true); }
+      else { mark(pad, 'off', false); text(out, ans.map((c, i) => i < typed ? c : '_').join(' ')); if (!over) { left -= dt; if (typed === n) { over = miss ? 'close' : 'good'; at = s; } else if (left <= 0 || miss >= 3) { over = 'bad'; at = s; } } }
+      mark(out, 'no', bad > 0); const q = over ? clamp((s - at) / 0.45) : 0;
       paint(cv, '문코드', { t: s, left: over === 'bad' ? 0 : clamp(left / limit), typed, n, bad: bad > 0 || over === 'bad', open: over && over !== 'bad' ? q : 0 });
       if (over && s - at > 0.7) done(over);
     } };
@@ -510,18 +534,19 @@ main{max-width:1100px;margin:auto;padding:28px 16px 48px}h1{margin:0;font-size:c
 
   // 타격: 바늘이 밝은 칸에 올 때 친다. 세 번
   function hit(root, k, done) {
-    const cv = canvas(); root.append(el('<p class="tcg-how">바늘이 <b>밝은 칸</b>에 왔을 때 휘두르세요. 세 번이에요.</p>'), cv, el('<div class="tcg-swing"><b></b><i></i></div>'), el('<div class="tcg-pips"><s></s><s></s><s></s></div>'), el('<button type="button" class="tcg-big">휘두른다</button>'));
-    const zone = root.querySelector('.tcg-swing b'), pin = root.querySelector('.tcg-swing i'), pips = root.querySelectorAll('s'); let n = 0, ok = 0, pos = 0, t0 = 0, c = 0.5, w = 0, at = 0, res = '';
-    const place = () => { w = [0.3, 0.26, 0.22][n] / k; c = rnd(0.25, 0.75); zone.style.left = (c - w / 2) * 100 + '%'; zone.style.width = w * 100 + '%'; }; place();
+    const cv = canvas(); root.append(el('<p class="tcg-how">바늘이 <b>밝은 칸</b>에 왔을 때 휘두르세요. 세 번이에요.</p>'), cv, gauge('tcg-swing', 600, 44), el('<div class="tcg-pips"><s></s><s></s><s></s></div>'), el('<button type="button" class="tcg-big">휘두른다</button>'));
+    const sw = root.querySelector('.tcg-swing'), pips = root.querySelectorAll('s'); let n = 0, ok = 0, pos = 0, t0 = 0, c = 0.5, w = 0, at = 0, res = '';
+    const place = () => { w = [0.3, 0.26, 0.22][n] / k; c = rnd(0.25, 0.75); }; place();
+    const needle = () => { const g = sw.getContext('2d'); g.fillStyle = '#2a1409'; g.fillRect(0, 0, 600, 44); g.fillStyle = '#ffc94a'; g.fillRect((c - w / 2) * 600, 0, w * 600, 44); g.fillStyle = '#fff'; g.fillRect(clamp(pos) * 592, 0, 8, 44); };
     let from = 0, since = 0; // 휘두른 뒤에는 바늘이 멈춘 자리에서 이어서 움직인다
     const where = (now) => { const p = (from + Math.max(0, now - since) / 1000 * (0.75 + 0.15 * n) * k) % 2; return p < 1 ? p : 2 - p; }; // 누른 순간과 그 직전(0.07초)까지 본다. 화면이 조금 밀려도 눈에 보인 대로 맞는다
     const strike = (e) => { e?.preventDefault(); if (at || n > 2 || !t0) return; const at0 = performance.now(); res = [0, 35, 70].some(d => Math.abs(where(at0 - d) - c) <= w / 2 + 0.012) ? 'ok' : 'no'; pos = where(at0); if (res === 'ok') ok++; pips[n].className = res; n++; at = performance.now(); };
     root.querySelector('.tcg-big').addEventListener('pointerdown', strike);
-    return { keydown(e) { if (e.code === 'Space' && !e.repeat) strike(e); }, tick(now) {
+    return { get off() { return at || n > 2 || !t0 ? null : Math.abs(where(performance.now()) - c); }, keydown(e) { if (e.code === 'Space' && !e.repeat) strike(e); }, tick(now) {
       if (!t0) t0 = since = now; const s = (now - t0) / 1000, q = at ? clamp((now - at) / 560) : 0;
       paint(cv, '타격', { t: s, swing: q, res: at ? res : '', n, down: n > 2 && ok === 3 && q > 0.45 });
       if (at) { if (now - at < (n > 2 ? 950 : 560)) return; at = 0; if (n > 2) return done(ok === 3 ? 'good' : ok >= 1 ? 'close' : 'bad'); from = pos; since = now; place(); }
-      pos = where(now); pin.style.left = pos * 100 + '%'; if (s > 25) done('bad');
+      pos = where(now); needle(); if (s > 25) done('bad');
     } };
   }
 
@@ -533,49 +558,50 @@ main{max-width:1100px;margin:auto;padding:28px 16px 48px}h1{margin:0;font-size:c
     const ringIt = (e) => { e?.preventDefault(); if (woke) return; n++; at = performance.now(); if (Math.random() < Math.min(0.9, (RISK[n - 1] ?? 0.75) * k)) { woke = at + 260; say.textContent = '깨어났다'; return; } pct.textContent = `+${n * 5}%`; say.textContent = LINES[Math.min(6, n)]; };
     cv.addEventListener('pointerdown', ringIt); root.querySelector('[data-a=ring]').addEventListener('pointerdown', ringIt);
     root.querySelector('[data-a=ring]').addEventListener('click', (e) => { if (e.detail === 0) ringIt(e); }); // 키보드·보조기기로 눌렀을 때
-    root.querySelector('[data-a=stop]').addEventListener('click', () => { if (!woke) done(n ? 'good' : 'close', n ? `매입가 +${n * 5}%` : '울리지 않음'); });
-    return { tick(now) { if (!t0) t0 = now; const q = woke ? clamp((now - woke) / 420) : 0; paint(cv, '벨', { t: (now - t0) / 1000, n, since: (now - at) / 1000, wake: q }); if (woke && now - woke > 850) done('bad', '무언가 깨어남'); } };
+    root.querySelector('[data-a=stop]').addEventListener('click', () => { if (!woke) done(n ? 'good' : 'close', n ? `매입가를 ${n * 5}% 올렸다.` : '벨을 울리지 않았다.'); });
+    return { tick(now) { if (!t0) t0 = now; const q = woke ? clamp((now - woke) / 420) : 0; paint(cv, '벨', { t: (now - t0) / 1000, n, since: (now - at) / 1000, wake: q }); if (woke && now - woke > 850) done('bad', '카운터 너머의 무언가를 깨웠다.'); } };
   }
 
   // 무전: 다이얼을 돌려 레이 목소리를 찾고, 놓치지 않게 붙들고 있는다
   function radio(root, k, done) {
-    const cv = canvas(); root.append(el('<p class="tcg-how">다이얼을 돌려 <b>파형이 또렷한 곳</b>을 찾고 그대로 버티세요.</p>'), cv, el('<div class="tcg-air">…치지직…</div>'), el('<input type="range" class="tcg-dial" min="0" max="1000" value="500" aria-label="주파수">'));
+    const cv = canvas(); root.append(el('<p class="tcg-how">다이얼을 돌려 <b>파형이 또렷한 곳</b>을 찾고 그대로 버티세요.</p>'), cv, gauge('tcg-air', 720, 88), el('<input type="range" class="tcg-dial" min="0" max="1000" value="500" aria-label="주파수">'));
     const dial = root.querySelector('input'), air = root.querySelector('.tcg-air'), TXT = ['신입, 들려? 나야, 레이.', '왼쪽 문이야. 왼쪽. 뛰지 말고.', '네 뒤에 있는 거, 보지 마.', '숨소리 들린다. 계속 말해 줘.'][Math.floor(rnd(0, 4))];
     let goal = rnd(0.08, 0.92), lock = 0, t0 = 0, last = 0, moved = false; if (Math.abs(goal - 0.5) < 0.18) goal = goal < 0.5 ? goal - 0.2 : goal + 0.2; goal = clamp(goal, 0.05, 0.95); dial.value = 500; const wide = 0.075 / k, limit = 18 / (0.6 + 0.4 * k), drift = rnd(-1, 1) > 0 ? 1 : -1;
     const step = (d) => { dial.value = clamp(+dial.value + d, 0, 1000); };
     return { get goal() { return goal; }, keydown(e) { if (e.code === 'ArrowLeft') { e.preventDefault(); step(-12); } if (e.code === 'ArrowRight') { e.preventDefault(); step(12); } }, tick(now) {
       if (!t0) t0 = last = now; const s = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000); last = now; if (lock > 0.5 && !moved) { moved = true; } if (moved) { goal += drift * 0.018 * k * dt; if (goal < 0.04 || goal > 0.96) goal = clamp(goal, 0.04, 0.96); }
-      const d = Math.abs(dial.value / 1000 - goal), sig = clamp(1.25 - d / wide / 1.6), on = d < wide; lock = clamp(lock + (on ? dt / 2.6 : -dt / 4)); air.textContent = [...TXT].map((c, i) => c === ' ' ? ' ' : ((i * 7.3 + Math.floor(s * 9)) % 10) / 10 < sig ? c : '░▒▓'[(i + Math.floor(s * 12)) % 3]).join(''); air.classList.toggle('on', on);
+      const d = Math.abs(dial.value / 1000 - goal), sig = clamp(1.25 - d / wide / 1.6), on = d < wide; lock = clamp(lock + (on ? dt / 2.6 : -dt / 4)); const msg = [...TXT].map((c, i) => c === ' ' ? ' ' : ((i * 7.3 + Math.floor(s * 9)) % 10) / 10 < sig ? c : '░▒▓'[(i + Math.floor(s * 12)) % 3]).join('');
+      if (air.was !== msg + on) { air.was = msg + on; const g = air.getContext('2d'); g.fillStyle = '#04170c'; g.fillRect(0, 0, 720, 88); g.fillStyle = on ? '#b8ffd8' : '#3f9a68'; g.font = "30px Galmuri11, DungGeunMo, sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(msg, 360, 46, 690); }
       paint(cv, '무전', { t: s, dial: dial.value / 1000, sig, lock, left: clamp(1 - s / limit) }); if (lock >= 1) done(s < limit * 0.6 ? 'good' : 'close'); else if (s > limit) done('bad');
     } };
   }
 
   // 적재: 흔들리는 고철을 떨어뜨려 쌓는다. 더 쌓을지 이륙할지는 욕심에 달렸다
   function stack(root, k, done) {
-    const cv = canvas('tcg-cv tcg-tap'); root.append(el('<p class="tcg-how">때맞춰 <b>떨어뜨려</b> 쌓으세요. 무너지기 전에, <b>자정 전에</b> 이륙!</p>'), cv, el('<div class="tcg-hud"><strong>0개</strong><span class="tcg-say">5개부터 넉넉해요</span></div>'), el('<div class="tcg-two"><button type="button" data-a="drop">떨어뜨린다</button><button type="button" data-a="go">이륙한다</button></div>'));
-    const num = root.querySelector('strong'), say = root.querySelector('.tcg-say'), pile = []; let w = 74, t0 = 0, since = 0, fall = null, last = 0, over = 0, res = '', extra = ''; const limit = 24 / (0.6 + 0.4 * k);
-    const at = (now) => 92 + Math.sin((now - since) / 1000 * (1.25 + pile.length * 0.13) * k + 1.2) * 58; const finish = (r, x) => { if (!over) { over = performance.now(); res = r; extra = x; } };
-    const drop = (e) => { e?.preventDefault(); if (fall || over || !t0) return; fall = { x: at(performance.now()), w, y: 158 - pile.length * 15 - 26, v: 0, rot: 0, vx: 0, dead: false }; };
-    const go = () => { if (over || fall) return; const n = pile.length; finish(n >= 5 ? 'good' : n >= 2 ? 'close' : 'bad', n ? `고철 ${n}개 실음` : '빈손'); };
+    const cv = canvas('tcg-cv tcg-tap'); root.append(el('<p class="tcg-how">때맞춰 <b>떨어뜨려</b> 쌓으세요. 무너지기 전에, <b>자정 전에</b> 이륙!</p>'), cv, el('<div class="tcg-hud"><strong>0개</strong><span class="tcg-say">5개부터 넉넉하다</span></div>'), el('<div class="tcg-two"><button type="button" data-a="drop">떨어뜨린다</button><button type="button" data-a="go">이륙한다</button></div>'));
+    const num = root.querySelector('strong'), say = root.querySelector('.tcg-say'), pile = []; let w = 84, t0 = 0, since = 0, fall = null, last = 0, over = 0, res = '', extra = ''; const limit = 24 / (0.6 + 0.4 * k);
+    const at = (now) => 92 + Math.sin((now - since) / 1000 * (1.25 + pile.length * 0.15) * k + 1.2) * 58; const finish = (r, x) => { if (!over) { over = performance.now(); res = r; extra = x; } };
+    const drop = (e) => { e?.preventDefault(); if (fall || over || !t0) return; fall = { x: at(performance.now()), w, y: 158 - pile.length * 17 - 26, v: 0, rot: 0, vx: 0, dead: false }; };
+    const go = () => { if (over || fall) return; const n = pile.length; finish(n >= 5 ? 'good' : n >= 2 ? 'close' : 'bad', n >= 5 ? `고철 ${n}개를 실었다.` : n ? `고철 ${n}개만 실었다.` : '빈손으로 이륙했다.'); };
     cv.addEventListener('pointerdown', drop); root.querySelector('[data-a=drop]').addEventListener('pointerdown', drop); root.querySelector('[data-a=go]').addEventListener('click', go);
     return { get aim() { return !fall && !over && t0 ? at(performance.now()) - (pile.at(-1)?.x ?? 92) : null; }, get count() { return pile.length; }, keydown(e) { if (e.code === 'Space' && !e.repeat) drop(e); }, tick(now) {
       if (!t0) t0 = since = last = now; const s = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000); last = now;
-      if (fall) { fall.v += 620 * dt; fall.y += fall.v * dt; fall.x += fall.vx * dt; if (fall.dead) { fall.rot += fall.vx * 0.05 * dt; if (fall.y > 300) fall = null; } else { const top = 158 - pile.length * 15; if (fall.y >= top) { const u = pile.at(-1) || { x: 92, w: 116 }, a = Math.max(fall.x - fall.w / 2, u.x - u.w / 2), b = Math.min(fall.x + fall.w / 2, u.x + u.w / 2), keep = b - a; if (keep > fall.w * 0.45) { const near = Math.abs(fall.x - u.x) < 3.5; pile.push(near && pile.length ? { x: u.x, w: fall.w } : { x: (a + b) / 2, w: Math.max(18, keep) }); w = pile.at(-1).w; fall = null; since = now; num.textContent = `${pile.length}개`; say.textContent = near && pile.length > 1 ? '딱 맞았다' : pile.length >= 5 ? '더 실을까, 뜰까' : '5개부터 넉넉해요'; } else { fall.dead = true; fall.vx = fall.x < u.x ? -50 : 50; fall.v = 40; const lose = Math.ceil(pile.length / 2), n = pile.length - lose; pile.length = n; num.textContent = `${n}개`; say.textContent = '무너졌다'; finish(n >= 2 ? 'close' : 'bad', n ? `무너져서 고철 ${n}개만 실음` : '전부 쏟음'); } } } }
-      if (!over && s > limit) { const n = Math.floor(pile.length / 2); finish(n ? 'close' : 'bad', n ? `자정에 쫓겨 고철 ${n}개만 실음` : '자정. 빈손으로 이륙'); }
+      if (fall) { fall.v += 620 * dt; fall.y += fall.v * dt; fall.x += fall.vx * dt; if (fall.dead) { fall.rot += fall.vx * 0.05 * dt; if (fall.y > 300) fall = null; } else { const top = 158 - pile.length * 17; if (fall.y >= top) { const u = pile.at(-1) || { x: 92, w: 116 }, a = Math.max(fall.x - fall.w / 2, u.x - u.w / 2), b = Math.min(fall.x + fall.w / 2, u.x + u.w / 2), keep = b - a; if (keep > fall.w * 0.45) { const near = Math.abs(fall.x - u.x) < 3.5; pile.push({ x: near && pile.length ? u.x : fall.x, w: fall.w }); if (!near && pile.length > 1) w = Math.max(52, w - (fall.w - keep) * 0.5); fall = null; since = now; num.textContent = `${pile.length}개`; say.textContent = near && pile.length > 1 ? '딱 맞았다' : pile.length >= 5 ? '더 실을까, 뜰까' : '5개부터 넉넉하다'; } else { fall.dead = true; fall.vx = fall.x < u.x ? -50 : 50; fall.v = 40; const lose = Math.ceil(pile.length / 2), n = pile.length - lose; pile.length = n; num.textContent = `${n}개`; say.textContent = '무너졌다'; finish(n >= 2 ? 'close' : 'bad', n ? `무너져서 고철 ${n}개만 건졌다.` : '고철을 전부 쏟았다.'); } } } }
+      if (!over && s > limit) { const n = Math.floor(pile.length / 2); finish(n ? 'close' : 'bad', n ? `자정에 쫓겨 고철 ${n}개만 실었다.` : '자정에 쫓겨 빈손으로 이륙했다.'); }
       paint(cv, '적재', { t: s, pile, cur: fall || over ? null : { x: at(now), w }, fall, left: clamp(1 - s / limit) }); if (over && now - over > 900) done(res, extra);
     } };
   }
 
   // 응급: 고리가 가운데로 줄어드는 박자에 맞춰 가슴을 누른다
   function aid(root, k, done) {
-    const cv = canvas('tcg-cv tcg-tap'); root.append(el('<p class="tcg-how">노란 고리가 <b>하얀 원에 겹칠 때</b> 누르세요. 열 번이에요.</p>'), cv, el('<div class="tcg-hud"><span class="tcg-say">맥이 없다</span><div class="tcg-bar"><i></i></div></div>'), el('<button type="button" class="tcg-big">누른다</button>'));
-    const say = root.querySelector('.tcg-say'), bar = root.querySelector('i'), gap = 0.72 / (0.75 + 0.25 * k), N = 10, win = 0.17 / (0.8 + 0.2 * k); let t0 = 0, pressAt = -9, ok = 0, flash = 0, used = new Set(), life = 0.1, missed = 0; bar.style.width = '10%';
+    const cv = canvas('tcg-cv tcg-tap'); root.append(el('<p class="tcg-how">노란 고리가 <b>하얀 원에 겹칠 때</b> 누르세요. 열 번이에요.</p>'), cv, el('<div class="tcg-hud"><span class="tcg-say">맥이 없다</span></div>'), el('<button type="button" class="tcg-big">누른다</button>'));
+    const say = root.querySelector('.tcg-say'), bar = gauge('tcg-bar', 400, 10), gap = 0.72 / (0.75 + 0.25 * k), N = 10, win = 0.17 / (0.8 + 0.2 * k); let t0 = 0, pressAt = -9, ok = 0, flash = 0, used = new Set(), life = 0.1, missed = 0; say.after(bar); fill(bar, 0.1, '#ffc94a');
     const time = (now) => (now - t0) / 1000 - 1.6; // 첫 박은 1.6초 뒤
-    const press = (e) => { e?.preventDefault(); if (!t0) return; const now = performance.now(), s = time(now), hits = [0, 0.05].map(d => Math.round((s - d) / gap)).filter((i, j) => i >= 0 && i < N && !used.has(i) && Math.abs(s - [0, 0.05][j] - i * gap) < win); pressAt = now; if (s > (N - 1) * gap + win) return; if (hits.length) { used.add(hits[0]); ok++; life = clamp(life + 0.1); flash = 1.9; say.textContent = '맞았다'; } else { life = clamp(life - 0.05); flash = 0.9; say.textContent = '박자가 어긋났다'; } bar.style.width = life * 100 + '%'; };
+    const press = (e) => { e?.preventDefault(); if (!t0) return; const now = performance.now(), s = time(now), hits = [0, 0.05].map(d => Math.round((s - d) / gap)).filter((i, j) => i >= 0 && i < N && !used.has(i) && Math.abs(s - [0, 0.05][j] - i * gap) < win); pressAt = now; if (s > (N - 1) * gap + win) return; if (hits.length) { used.add(hits[0]); ok++; life = clamp(life + 0.1); flash = 1.9; say.textContent = '맞았다'; } else { life = clamp(life - 0.05); flash = 0.9; say.textContent = '박자가 어긋났다'; } fill(bar, life, '#ffc94a'); };
     cv.addEventListener('pointerdown', press); root.querySelector('.tcg-big').addEventListener('pointerdown', press);
     return { get wait() { const s = time(performance.now()), i = Math.max(0, Math.ceil(s / gap)); return i < N ? i * gap - s : null; }, keydown(e) { if (e.code === 'Space' && !e.repeat) press(e); }, tick(now) {
-      if (!t0) t0 = now; const s = time(now); while (missed < N && s > missed * gap + win) { if (!used.has(missed)) { life = clamp(life - 0.06); say.textContent = '놓쳤다'; bar.style.width = life * 100 + '%'; } missed++; } flash = flash > 1 ? Math.max(1, flash - 0.05) : Math.max(0, flash - 0.05); if (flash === 1) flash = 0; const nx = Math.max(0, Math.ceil(s / gap)), beat = nx < N ? clamp((nx * gap - s) / gap, 0, 1) : 1;
-      paint(cv, '응급', { t: (now - t0) / 1000, beat, press: (now - pressAt) / 1000, life, flash, rate: 1 / gap }); if (s > (N - 1) * gap + 0.9) done(ok >= 8 ? 'good' : ok >= 5 ? 'close' : 'bad', ok >= 8 ? '심장이 다시 뛴다' : ok >= 5 ? '겨우 숨이 돌아왔다' : '돌아오지 않았다');
+      if (!t0) t0 = now; const s = time(now); while (missed < N && s > missed * gap + win) { if (!used.has(missed)) { life = clamp(life - 0.06); say.textContent = '놓쳤다'; fill(bar, life, '#ffc94a'); } missed++; } flash = flash > 1 ? Math.max(1, flash - 0.05) : Math.max(0, flash - 0.05); if (flash === 1) flash = 0; const nx = Math.max(0, Math.ceil(s / gap)), beat = nx < N ? clamp((nx * gap - s) / gap, 0, 1) : 1;
+      paint(cv, '응급', { t: (now - t0) / 1000, beat, press: (now - pressAt) / 1000, life, flash, rate: 1 / gap }); if (s > (N - 1) * gap + 0.9) done(ok >= 8 ? 'good' : ok >= 5 ? 'close' : 'bad', ok >= 8 ? '멈춘 심장을 다시 뛰게 했다.' : ok >= 5 ? '가까스로 숨을 돌려놓았다.' : '끝내 숨을 돌려놓지 못했다.');
     } };
   }
 
@@ -595,7 +621,7 @@ main{max-width:1100px;margin:auto;padding:28px 16px 48px}h1{margin:0;font-size:c
       if (!over) for (const f of foes) if (s > f.next) { f.next = s + 0.85 / k; const D = field(me.join()), o = [1, 2, 4, 8].filter(d => M[f.p[1]][f.p[0]] & d), dist = D[f.p.join()], back = DIR[f.from]?.[2]; let d; if (dist <= 3 && Math.random() < 0.75) d = o.reduce((a, b) => D[[f.p[0] + DIR[a][0], f.p[1] + DIR[a][1]].join()] <= D[[f.p[0] + DIR[b][0], f.p[1] + DIR[b][1]].join()] ? a : b); else { const p = o.filter(v => v !== back); d = (p.length ? p : o)[Math.floor(rnd(0, (p.length || o.length)))]; } f.p[0] += DIR[d][0]; f.p[1] += DIR[d][1]; f.from = d; }
       for (const [a, b] of [[show, me], ...foes.map(f => [f.s, f.p])]) for (const i of [0, 1]) a[i] += (b[i] - a[i]) * Math.min(1, dt * 14);
       if (!over && foes.some(f => Math.hypot(f.s[0] - show[0], f.s[1] - show[1]) < 0.55)) { over = now; res = 'bad'; } if (!over && me.join() === goal.join()) { over = now; res = s < limit * 0.62 ? 'good' : 'close'; } if (!over && s > limit) { over = now; res = 'bad'; }
-      paint(cv, '안내', { t: s, map: M, cols: C, rows: Rw, me: show, goal, foes: foes.map(f => f.s), caught: over && res === 'bad' }); if (over && now - over > 750) done(res, res === 'bad' ? '신호가 끊겼다' : res === 'good' ? '무사히 빠져나왔다' : '아슬아슬하게 빠져나왔다');
+      paint(cv, '안내', { t: s, map: M, cols: C, rows: Rw, me: show, goal, foes: foes.map(f => f.s), caught: over && res === 'bad' }); if (over && now - over > 750) done(res, res === 'bad' ? '크루의 신호를 놓쳤다.' : res === 'good' ? '크루를 무사히 빼냈다.' : '크루를 가까스로 빼냈다.');
     } };
   }
 
@@ -611,7 +637,13 @@ main{max-width:1100px;margin:auto;padding:28px 16px 48px}h1{margin:0;font-size:c
     안내: { play: guide, about: '레이더만 보고 핀을 빼내요', act: 'I guide him by the radar, one turn at a time.' },
   };
   const WORD = { good: '성공', close: '아슬아슬', bad: '실패' };
-  const LINE = { good: '해냈다.', close: '되긴 됐다. 대가가 있을 것이다.', bad: '소용없었다.' };
+  const LINE = {
+    숨참기: { good: '숨소리 하나 내지 않았다.', close: '들킬 뻔했지만 버텼다.', bad: '숨소리를 들켰다.' },
+    질주: { good: '뒤돌아보지 않고 빠져나왔다.', close: '몇 번 부딪히며 빠져나왔다.', bad: '상자에 걸려 따라잡혔다.' },
+    문코드: { good: '한 번에 문을 열었다.', close: '몇 번 틀린 끝에 문을 열었다.', bad: '끝내 문을 열지 못했다.' },
+    타격: { good: '세 번 모두 맞혔다.', close: '몇 번 놓쳤지만 물러나게 했다.', bad: '제대로 맞히지 못했다.' },
+    무전: { good: '잡음 속에서 레이를 찾아냈다.', close: '한참 헤매다 레이를 찾아냈다.', bad: '레이의 목소리를 놓쳤다.' },
+  };
   const FACTOR = { 인턴: 0.8, 정규: 1, 야근: 1.25 };
   let live = null;
 
@@ -626,10 +658,10 @@ main{max-width:1100px;margin:auto;padding:28px 16px 48px}h1{margin:0;font-size:c
     addEventListener('keydown', kd, true); addEventListener('keyup', ku, true); live = { close, get cur() { return cur; } };
     wrap.querySelector('.tcg-head button').addEventListener('click', close);
     const finish = (res, extra) => { if (over) return; over = true; cancelAnimationFrame(raf); cur = null;
-      const end = el(`<div class="tcg-end ${res}"><strong>${WORD[res]}</strong><p>${extra || LINE[res]}</p></div>`); end.prepend(ending(res));
+      const end = el(`<div class="tcg-end ${res}"><strong>${WORD[res]}</strong><p>${extra || LINE[name][res]}</p></div>`); end.prepend(ending(res));
       const b = el(`<button type="button" class="tcg-big">${practice ? '닫기' : '이야기로 돌아가기'}</button>`); body.replaceChildren(end, b);
       if (practice) { const again = el('<button type="button" class="tcg-again">한 번 더</button>'); again.addEventListener('click', () => { over = false; start(); }); body.append(again); }
-      b.addEventListener('click', () => { close(); if (!practice) onDone?.({ name: shown, res, word: WORD[res], extra, text: `${game.act} (미니게임 ${shown}: ${WORD[res]}${extra ? ', ' + extra : ''})` }); }); setTimeout(() => b.focus(), 350); };
+      b.addEventListener('click', () => { close(); if (!practice) onDone?.({ name: shown, res, word: WORD[res], extra, text: `${game.act} (미니게임 ${shown}: ${WORD[res]}${extra ? ', ' + extra.replace(/\.$/, '') : ''})` }); }); setTimeout(() => b.focus(), 350); };
     const start = () => { body.replaceChildren(); cur = game.play(body, FACTOR[mode] || 1, finish); const loop = (now) => { if (over) return; cur?.tick(now); if (!over) raf = requestAnimationFrame(loop); }; raf = requestAnimationFrame(loop); };
     const go = el('<button type="button" class="tcg-big tcg-start">시작</button>'), pic = thumb(name); pic.className = 'tcg-cv'; body.append(pic, el(`<p class="tcg-how">${game.about}.</p>`), go); go.addEventListener('click', start); go.focus();
     return true;
