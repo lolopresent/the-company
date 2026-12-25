@@ -72,6 +72,11 @@ main{max-width:1100px;margin:auto;padding:28px 16px 48px}h1{margin:0;font-size:c
 .tc-game-two .tc-game-play{background:#ff6a1a;color:#1a0900}
 .tc-game-two button:hover{filter:brightness(1.18)}
 .tc-game-two button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.tc-find{display:flex;justify-content:space-between;gap:12px;padding:7px 2px;border-top:1px solid rgba(255,255,255,.08)}
+.tc-find:first-child{border-top:0}
+.tc-find i{font-style:normal;opacity:.65}
+.tc-find b{color:#ffc94a;white-space:nowrap}
+#tc-find{max-height:230px;overflow-y:auto}
 .back{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0 6px;color:#ffb27a;text-decoration:none}.back:hover{text-decoration:underline}</style></head><body><main><a class="back" href="../">◀ THE COMPANY 소개로</a><header><h1>더 컴퍼니 미니게임</h1><div class="modes" role="group" aria-label="난이도"><button type="button">인턴</button><button type="button" class="on">정규</button><button type="button">야근</button></div></header><div id="list"></div></main>
 <script>// THE COMPANY Companion — 미니게임 5종 (도트 그림은 전부 코드로 찍는다)
 // 결과는 'good'(성공) / 'close'(아슬아슬) / 'bad'(실패) 로 돌려준다. 실리태번에 의존하지 않는다.
@@ -129,8 +134,8 @@ main{max-width:1100px;margin:auto;padding:28px 16px 48px}h1{margin:0;font-size:c
 
   // ───────── 등장인물 ─────────
   // ───────── 뼈대 ─────────
-  const VOID = '#040206', EDGE = '#1f1728', mix = (a, b, p) => a + (b - a) * p, fps = (t, n = 18) => Math.floor(t * n) / n;
-  function dark(g, fn, { rim = '#5a4a78', from = [-1, -1], tint = null, a = 1 } = {}) { const r = cut(fn, rim); if (!r) return; if (tint) paintOver(r, tint); g.globalAlpha = a; stick(g, L2, r, from[0], from[1]); stick(g, L1, r, 0, 0); g.globalAlpha = 1; L1.getContext('2d').clearRect(...r); }
+  const VOID = '#040206', EDGE = '#08060b', mix = (a, b, p) => a + (b - a) * p, fps = (t, n = 18) => Math.floor(t * n) / n;
+  function dark(g, fn, { rim = '#5a4a78', from = [-1, -1], tint = null, a = 1 } = {}) { const r = cut(fn, rim); if (!r) return; if (tint) paintOver(r, tint); g.globalAlpha = a; stick(g, L1, r, 0, 0); g.globalAlpha = 1; L1.getContext('2d').clearRect(...r); }
   const smoke = (g, x, y, k, t, n, w, h, a = 0.5) => { for (let i = 0; i < n; i++) { const p = (i * 0.618 + t * 0.28) % 1, s = i % 2 ? 1 : -1, r = R((7 + (i * 5) % 9) * k), o = orb(r, VOID, 1.1); g.globalAlpha = Math.sin(p * Math.PI) * a; g.drawImage(o, R(x + s * w * ((i * 37) % 10) / 10 * k + Math.sin(t * 1.6 + i) * 5 * k - r), R(y - p * h * k - r)); } g.globalAlpha = 1; };
   function glare(g, x, y, k, { c = '#ffffff', halo = '#ff3b3b', a = 1, slit = 1 } = {}) { if (slit > 0.08) shine(g, [{ x, y, r: Math.max(4, 11 * k), c: halo, a: 0.75 * a, pow: 1.5 }]); if (slit <= 0.08) return; g.globalAlpha = a; oval(g, c, x, y, 2.5 * k, 2.9 * k * slit); g.globalAlpha = 1; }
   function grin(g, x, y, k, o, c = '#ffe9e0') { const n = 9, w = 13 * k; shine(g, [{ x, y, r: 24 * k * (0.5 + o * 0.5), c: '#ff2a2a', a: 0.5 * o }]); for (let i = 0; i < n; i++) { const u = (i / (n - 1)) * 2 - 1, xx = x + u * w, sag = (1 - u * u) * 7 * k, h = (2 + o * 6 * (1 - u * u * 0.7)) * k, gap = o * 9 * k * (1 - u * u); for (let j = 0; j < h; j++) { const q = Math.max(1, (w / n) * 1.5 * (1 - j / h)); box(g, c, xx - q / 2, y - gap / 2 + sag * 0.5 + j, q, 1); box(g, c, xx - q / 2, y + gap / 2 + sag + h * 0.4 - j, q, 1); } } }
@@ -153,6 +158,7 @@ main{max-width:1100px;margin:auto;padding:28px 16px 48px}h1{margin:0;font-size:c
   function tentacle(q, x, y, ang, len, w, t, { ph = 0, curl = 0, wave = 0.16, suck = 1 } = {}) { const n = 22, st = len / n, pts = []; let a = ang; for (let i = 0; i <= n; i++) { const u = i / n; pts.push([x, y, Math.max(0.6, w * (1 - u) ** 0.8), a]); a += curl * u * u * 0.42 + Math.sin(t * 2.6 + ph - i * 0.34) * wave * (0.25 + u); x += Math.cos(a) * st; y += Math.sin(a) * st; } meat(q, pts); for (let i = 2; i < n - 2; i += 2) { const [px, py, r, d] = pts[i]; if (r < 1.6) break; const sx = px - Math.sin(d) * r * 0.55 * suck, sy = py + Math.cos(d) * r * 0.55 * suck; oval(q, '#33243a', sx, sy, r * 0.42, r * 0.42); box(q, '#0d0810', sx, sy, 1, 1); } return pts[n]; }
 
   // 길쭉이. step = 걸음 위상(라디안, 이동 거리에 맞춰 준다), pace 0이면 서 있다
+  function maw(g, x, y, k, o) { const w = 4.9 * k, h = (1.4 + 5.4 * o) * k; oval(g, '#2a0508', x, y, w, h); shine(g, [{ x, y, r: 13 * k, c: '#ff2a22', a: 0.55 * o }]); const n = 5; for (let i = 0; i < n; i++) { const u = (i / (n - 1)) * 1.64 - 0.82, e = Math.sqrt(1 - u * u) * h, th = Math.min(e * 0.8, (1.2 + 1.9 * o) * k), xx = x + u * w; for (let j = 0; j < th; j++) { const q = Math.max(1, 1.7 * k * (1 - j / th)); box(g, '#f3e6d8', xx - q / 2, y - e + j, q, 1); box(g, '#d9c8b8', xx - q / 2, y + e - 1 - j, q, 1); } } }
   function shade(g, x, y, k, t, { look = -1, open = 0, reach = 0, step = 0, pace = 0, rim, from, eyes = 1, a = 1, halo } = {}) {
     t = fps(t); const L = look || 1, dip = Math.abs(Math.sin(step)) * 3.5 * pace * k, br = Math.sin(t * 1.7), hipx = x, hipy = y - 53 * k + dip + br * 0.5 * k, chx = x + L * (5 + pace * 3) * k + br * 0.6 * k, chy = y - 86 * k + dip + br * 1.2 * k, jerk = !calm() && Math.sin(t * 5.3) * Math.sin(t * 1.9) > 0.84 ? L * 2.5 * k : 0, hx = chx + L * (12 + reach * 3) * k + jerk, hy = chy - (17 - reach * 3) * k + br * k, face = look === 0 ? 0 : 1;
     const leg = (q, d) => { const p = step + (d > 0 ? 0 : Math.PI), fx = pace ? x + Math.cos(p) * 17 * k * pace : x + d * 9 * k, fy = y - Math.max(0, -Math.sin(p) * L * L) * 8 * k * pace, [kx, ky, ex, ey] = joint(hipx + d * 3.5 * k, hipy, fx, fy - 2 * k, 28 * k, 28 * k, face ? -L : -d); meat(q, [[hipx + d * 3 * k, hipy - 2 * k, 5.2 * k], [mix(hipx, kx, 0.45) + d * k, mix(hipy, ky, 0.45), 4.1 * k], [kx, ky, 2.7 * k], [mix(kx, ex, 0.4) - L * 0.8 * k, mix(ky, ey, 0.4), 2.9 * k], [ex, ey, 1.8 * k]]); meat(q, [[ex - L * 2 * k, ey + k, 1.7 * k], [ex + (face ? L * 5 : d * 3) * k, ey + 1.4 * k, 1.5 * k], [ex + (face ? L * 11 : d * 6) * k, ey + 2 * k, 0.8 * k]]); };
@@ -161,14 +167,14 @@ main{max-width:1100px;margin:auto;padding:28px 16px 48px}h1{margin:0;font-size:c
     dark(g, (q) => {
       arm(q, far, 0); leg(q, far);
       meat(q, [[hipx, hipy, 6.4 * k], [mix(hipx, chx, 0.35) - L * 1.5 * k, mix(hipy, chy, 0.38), 5 * k], [chx - L * 1.5 * k, chy + 10 * k, 9.4 * k], [chx, chy, 9 * k], [chx + L * k, chy - 5 * k, 6 * k]]);
-      for (let i = 0; i < 4; i++) ring(q, '#17101e', chx - L * k, chy + (2 + i * 4) * k, 6.5 * k, L > 0 ? 0.2 : Math.PI - 1, L > 0 ? 1 : Math.PI - 0.2);
+      for (let i = 0; i < 4; i++) ring(q, '#08060b', chx - L * k, chy + (2 + i * 4) * k, 6.5 * k, L > 0 ? 0.2 : Math.PI - 1, L > 0 ? 1 : Math.PI - 0.2);
       leg(q, near); meat(q, [[chx + L * 2 * k, chy - 4 * k, 4 * k], [mix(chx, hx, 0.55), mix(chy, hy, 0.5), 2.7 * k], [hx - L * 2 * k, hy + 5 * k, 3 * k]]);
-      oval(q, VOID, hx, hy - 2 * k, 7.6 * k, 8.6 * k); flesh(q, VOID, [[hx + L * k, hy + 3 * k, 6 * k], [hx + L * 2.2 * k, hy + (9 + open * 6) * k, 3.4 * k]]);
+      oval(q, VOID, hx, hy - 2 * k, 7.6 * k, 8.6 * k); flesh(q, VOID, [[hx + L * k, hy + 3 * k, (6 + open * 1.4) * k], [hx + L * 1.6 * k, hy + (9 + open * 4) * k, (3.4 + open * 3.2) * k]]);
       for (let i = 0; i < 8; i++) { const u = i / 7 - 0.5, w = Math.sin(t * 2 + i * 0.8) * 2.5 * k - L * pace * 5 * k; flesh(q, VOID, [[hx + u * 12 * k, hy - 6 * k, 1.3], [hx + u * 17 * k - L * 4 * k + w * 0.5, hy + 4 * k, 0.9], [hx + u * 19 * k - L * 6 * k + w, hy + (13 + (i * 5) % 8) * k, 0.5]]); }
       arm(q, near, reach);
     }, { rim, from, a });
     smoke(g, x, y, k, t, 14, 22, 85, 0.45 * a);
-    if (eyes) { const bl = !open && !reach && Math.sin(t * 1.1) > 0.985 ? 0 : 1; for (const s of [-1, 1]) glare(g, hx + L * face * 2.2 * k + s * 3.3 * k, hy - 1.5 * k, k * (s === -L && face ? 0.66 : 0.8), { slit: bl, a: a * eyes, halo }); if (open > 0.05) grin(g, hx + L * 1.8 * k, hy + 8 * k, k * 0.58, open); }
+    if (eyes) { const bl = !open && !reach && Math.sin(t * 1.1) > 0.985 ? 0 : 1; for (const s of [-1, 1]) glare(g, hx + L * face * 2.2 * k + s * 3.3 * k, hy - 1.5 * k, k * (s === -L && face ? 0.66 : 0.8), { slit: bl, a: a * eyes, halo }); if (open > 0.05) maw(g, hx + L * 1.5 * k, hy + 9.2 * k, k, open); }
     return [hx, hy];
   }
   // 바닥 틈에서 올라온 촉수. lash 0~1 = 후려치는 정도, dir = 때릴 방향의 끝점
@@ -184,7 +190,7 @@ main{max-width:1100px;margin:auto;padding:28px 16px 48px}h1{margin:0;font-size:c
     if (eyes && !tint && melt < 0.85) { const h = 34 * up, w = clamp(0.75 + hit * 0.5 + lash * 0.3), lx = -3; shine(g, [{ x: x - 1, y: y - h * 0.72, r: 26, c: '#ff3b3b', a: 0.8 * up }]); oval(g, '#fff4e6', x - 1, y - h * 0.72, 8.5, 6 * w * up + 0.6); oval(g, '#c21f1a', x - 1 + lx, y - h * 0.72, 4.4, 5 * w * up); oval(g, VOID, x - 1 + lx, y - h * 0.72, 1.3, 4.6 * w * up); box(g, '#ffffff', x - 2 + lx, y - h * 0.72 - 3, 2, 2); for (const [a1, b1] of [[-13, -0.35], [13, -0.45], [9, -0.95]]) glare(g, x + a1, y + h * b1 - 4, 0.5, { a: up }); }
   }
   // 화면 아래에서 올라와 움켜쥐는 손
-  function claw(g, x, y, k, t, lean = 0, rim = '#8a3a44') { const c = 0.3 + Math.sin(fps(t) * 5 + x) * 0.28, an = -Math.PI / 2 + lean * 0.3; dark(g, (q) => { meat(q, [[x - lean * 34 * k, y + 80 * k, 7 * k], [x - lean * 14 * k, y + 36 * k, 5.2 * k], [x - lean * 3 * k, y + 8 * k, 3.4 * k], [x, y, 3 * k]]); hand(q, x, y, an, k, { curl: c, spread: 0.3, side: lean > 0 ? 1 : -1, t }); }, { rim, from: [lean > 0 ? 1 : -1, -1] }); }
+  function claw(g, x, y, k, t, lean = 0, rim = '#8a3a44') { const c = 0.3 + Math.sin(fps(t) * 5 + x) * 0.28, an = -Math.PI / 2 + lean * 0.3; shine(g, [{ x: x - lean * 6 * k, y: y + 6 * k, r: 46 * k, c: '#ff3a22', a: 0.5 + Math.sin(t * 3 + x) * 0.08 }]); dark(g, (q) => { meat(q, [[x - lean * 34 * k, y + 80 * k, 7 * k], [x - lean * 14 * k, y + 36 * k, 5.2 * k], [x - lean * 3 * k, y + 8 * k, 3.4 * k], [x, y, 3 * k]]); hand(q, x, y, an, k, { curl: c, spread: 0.3, side: lean > 0 ? 1 : -1, t }); }, { rim, from: [lean > 0 ? 1 : -1, -1] }); }
 
   // ───────── 크루 ─────────
   function cloth(q, pts, dim = 0) { flesh(q, SUIT[dim ? 0 : 1], pts); flesh(q, SUIT[dim ? 1 : 2], pts, -0.8, -0.8, -1.1); flesh(q, SUIT[dim ? 2 : 3], pts, -1.6, -1.6, -2.8); }
@@ -419,9 +425,31 @@ main{max-width:1100px;margin:auto;padding:28px 16px 48px}h1{margin:0;font-size:c
   let cost = 0, drawn = 0;
   function paint(cv, name, st, must) { const t0 = performance.now(); if (!must && t0 - drawn < Math.max(30, Math.min(75, cost * 1.7))) return; drawn = t0; const g = LOW.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.imageSmoothingEnabled = false; g.save(); DRAW[name](g, st); g.restore(); blow(cv, LOW); cost += (performance.now() - t0 - cost) * 0.15; }
   function thumb(name) { if (!DRAW[name]) return null; const c = canvas('tcg-thumb'); c.setAttribute('aria-hidden', 'true'); paint(c, name, SAMPLE[name], true); return c; }
+  // 성공: 열린 해치 너머 새벽. 바닥으로 빛이 길게 들어온다
+  function dawn(g) {
+    const x0 = 100, x1 = 188, top = 90, fl = 160, C = ['#1d3a52', '#2f5a72', '#5f8a8e', '#a8ac8c', '#e6bd7c', '#ffd98c', '#fff0bc'];
+    box(g, '#07090c', 0, 80, W, 112); for (let i = 0; i < 9; i++) { slab(g, STEEL, i * 34 - 10, 78, 32, 84, 2); }
+    g.globalAlpha = 0.62; box(g, '#05070a', 0, 78, W, 114); g.globalAlpha = 1;
+    for (let y = top; y < fl; y++) { const u = (y - top) / (fl - top) * (C.length - 1), a = Math.floor(u), f = u - a; for (let x = x0; x < x1; x += 2) box(g, C[Math.min(C.length - 1, a + (f > ((x / 2 * 7 + y * 5) % 8) / 8 ? 1 : 0))], x, y, 2, 1); }
+    const r = seed(5); for (let i = 0; i < 16; i++) box(g, '#e8f4ff', x0 + r() * 86, top + r() * 18, 1, 1);
+    oval(g, '#fffbe0', 160, 148, 11, 11); for (let x = x0; x < x1; x++) { const h = 9 + Math.sin(x * 0.09) * 4 + Math.sin(x * 0.27) * 1.6; box(g, '#6d5a4c', x, fl - h, 1, h); const h2 = 5 + Math.sin(x * 0.06 + 2) * 3; box(g, '#33302f', x, fl - h2, 1, h2); }
+    for (const [x, h] of [[112, 20], [117, 27], [123, 16]]) box(g, '#33302f', x, fl - h, 3, h); box(g, '#ffcf6a', 118, fl - 24, 1, 1);
+    for (let y = fl; y < H; y++) { const u = (y - fl) / (H - fl), a = x0 - u * 46, b = x1 + u * 30; for (let x = 0; x < W; x += 2) { const inl = x > a && x < b, e = Math.min(x - a, b - x) / 9; box(g, inl && e > ((x / 2 * 3 + y * 5) % 7) / 7 ? (u < 0.18 ? '#ffe0a0' : u < 0.42 ? '#e0a566' : '#a87444') : '#10141a', x, y, 2, 1); } if ((y - fl) % 9 === 8) { g.globalAlpha = 0.25; box(g, '#000', 0, y, W, 1); g.globalAlpha = 1; } }
+    for (const [x, w] of [[x0 - 9, 9], [x1, 9]]) { box(g, '#15181c', x, 84, w, fl - 84); box(g, x < 140 ? '#ffd08a' : '#c98f58', x < 140 ? x + w - 2 : x, top, 2, fl - top); } box(g, '#15181c', x0 - 9, 84, x1 - x0 + 18, 6); box(g, '#c98f58', x0, 89, x1 - x0, 1); box(g, '#fff0c4', x0, fl, x1 - x0, 1);
+    shine(g, [{ x: 160, y: 148, r: 58, c: '#ffc868', a: 0.55 }, { x: 144, y: 176, r: 90, c: '#ffb45a', a: 0.28 }]); motes(g, 2, 84, 98, 124, 76, 30, '#fff0c0');
+  }
+  // 아슬아슬: 방금 닫힌 문. 틈으로 붉은 빛이 새고 긁힌 자국이 남았다
+  function shut(g) {
+    box(g, '#0b0d11', 0, 80, W, 112); for (let i = 0; i < 9; i++) slab(g, STEEL, i * 34 - 10, 78, 32, 84, 2); g.globalAlpha = 0.7; box(g, '#05070a', 0, 78, W, 114); g.globalAlpha = 1;
+    box(g, '#0c0e11', 86, 82, 116, 80); for (const [x, w] of [[92, 51], [146, 50]]) { slab(g, ['#23282d', '#363d43', '#4a5259', '#5d666d', '#727c83'], x, 86, w, 75, 2); for (let y = 94; y < 158; y += 20) for (const e of [x + 4, x + w - 5]) oval(g, '#23282d', e, y, 1.5, 1.5); }
+    for (let i = 0; i < 26; i++) box(g, i % 2 ? '#15120c' : '#c9962e', 92 + i * 4, 122, 4, 7); box(g, '#0c0e11', 143, 86, 3, 75); box(g, '#ff5a34', 144, 88, 1, 72);
+    for (const [x, y, n, d] of [[118, 96, 4, 1], [170, 134, 4, -1]]) for (let i = 0; i < n; i++) { const a = x + i * 5; curve2(g, '#12151a', a, y + i % 2 * 3, a + d * 6, y + 25 - i * 2, 2); curve2(g, '#8d979e', a + 1, y + i % 2 * 3, a + d * 6 + 1, y + 25 - i * 2, 1); }
+    for (let y = 162; y < H; y++) for (let x = 0; x < W; x += 2) { const u = (y - 162) / 30, e = Math.abs(x - 144.5) / (3 + u * 22); box(g, e < ((x / 2 * 3 + y * 5) % 7) / 7 ? '#8a2f1c' : (y % 10 === 0 ? '#090b0e' : '#12151a'), x, y, 2, 1); }
+    shine(g, [{ x: 144, y: 126, r: 46, c: '#ff4a26', a: 0.5 }, { x: 144, y: 168, r: 50, c: '#ff4a26', a: 0.35 }, { x: 144, y: 60, r: 110, c: '#ffc890', a: 0.2 }]); motes(g, 1, 90, 90, 110, 80, 16, '#ffb090');
+  }
+  function curve2(g, c, x0, y0, x1, y1, w) { line(g, c, x0, y0, (x0 + x1) / 2 + 1, (y0 + y1) / 2, w); line(g, c, (x0 + x1) / 2 + 1, (y0 + y1) / 2, x1, y1, w); }
   function ending(res) { const lo = mk(W, H), g = lo.getContext('2d'), P = COOL; wall(g, 'hold-end', P, (q) => pipe(q, 88));
-    const gy = 172; if (res === 'good') { sideCrew(g, 144, gy, { t: 0.4 }); light(g, '#1a2226', [{ x: 144, y: 84, len: 108, spread: 0.6, c: '#fff0c4', a: 1 }, { x: 144, y: 150, r: 70, c: '#ffe2a4', a: 0.7 }]); shine(g, [{ x: 144, y: 84, len: 108, spread: 0.6, c: '#ffe9b8', a: 0.25 }]); motes(g, 2, 100, 96, 90, 70, 22, '#fff6d8'); }
-    else if (res === 'close') { sideCrew(g, 144, gy, { pose: 'crouch', fog: 0.7 }); light(g, '#14181e', [{ x: 150, y: 140, r: 84, c: '#ffb36a', a: 1 }]); glare(g, 238, 126, 0.8, { a: 0.7 }); glare(g, 247, 126, 0.8, { a: 0.7 }); }
+    const gy = 172; if (res === 'good') dawn(g); else if (res === 'close') shut(g);
     else { gore(g); light(g, '#2a2224', [{ x: 158, y: 90, len: 104, spread: 0.85, c: '#ffd2ae', a: 1 }, { x: 150, y: 150, r: 110, c: '#ffb49a', a: 0.65 }]); shine(g, [{ x: 158, y: 90, len: 104, spread: 0.85, c: '#ff9a78', a: 0.1 }]); motes(g, 2, 90, 96, 130, 70, 14, '#ffcfb8'); }
     vignette(g, 0.6); const c = mk(W * UP, 96 * UP), z = c.getContext('2d'); z.imageSmoothingEnabled = false; z.drawImage(lo, 0, 84, W, 96, 0, 0, c.width, c.height); return c; }
 
