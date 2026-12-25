@@ -587,9 +587,10 @@ main{max-width:1100px;margin:auto;padding:28px 16px 48px}h1{margin:0;font-size:c
   const FACTOR = { 인턴: 0.8, 정규: 1, 야근: 1.25 };
   let live = null;
 
+  const LABEL = {숨참기: '호흡통제', 질주: '긴급탈출', 문코드: '패스코드', 타격: '근접전투', 벨: '매입협상', 무전: '교신복구', 적재: '화물적재', 응급: '심폐소생', 안내: '원격유도'}, KEY = Object.fromEntries(Object.entries(LABEL).map(([a, b]) => [b, a])), key = (n) => KEY[n] || n, label = (n) => LABEL[key(n)] || n;
   function open(name, { note = '', mode = '정규', practice = false, onDone } = {}) {
-    const game = GAMES[name]; if (!game || live) return false;
-    const wrap = el(`<div id="tc-game-wrap" role="dialog" aria-modal="true" aria-label="미니게임 ${name}"><div class="tcg-card"><div class="tcg-head"><b>${name}</b><span>${practice ? '연습 · ' : ''}${mode}</span><button type="button" aria-label="그만두기">✕</button></div><p class="tcg-note"></p><div class="tcg-body"></div></div></div>`);
+    name = key(name); const shown = label(name), game = GAMES[name]; if (!game || live) return false;
+    const wrap = el(`<div id="tc-game-wrap" role="dialog" aria-modal="true" aria-label="미니게임 ${shown}"><div class="tcg-card"><div class="tcg-head"><b>${shown}</b><span>${practice ? '연습 · ' : ''}${mode}</span><button type="button" aria-label="그만두기">✕</button></div><p class="tcg-note"></p><div class="tcg-body"></div></div></div>`);
     wrap.querySelector('.tcg-note').textContent = note; document.body.append(wrap);
     const body = wrap.querySelector('.tcg-body'); let raf = 0, cur = null, over = false;
     const kd = (e) => { if (e.code === 'Escape') { e.stopPropagation(); return close(); } cur?.keydown?.(e); }, ku = (e) => cur?.keyup?.(e);
@@ -600,12 +601,12 @@ main{max-width:1100px;margin:auto;padding:28px 16px 48px}h1{margin:0;font-size:c
       const end = el(`<div class="tcg-end ${res}"><strong>${WORD[res]}</strong><p>${extra || LINE[res]}</p></div>`); end.prepend(ending(res));
       const b = el(`<button type="button" class="tcg-big">${practice ? '닫기' : '이야기로 돌아가기'}</button>`); body.replaceChildren(end, b);
       if (practice) { const again = el('<button type="button" class="tcg-again">한 번 더</button>'); again.addEventListener('click', () => { over = false; start(); }); body.append(again); }
-      b.addEventListener('click', () => { close(); if (!practice) onDone?.({ name, res, word: WORD[res], extra, text: `${game.act} (미니게임 ${name}: ${WORD[res]}${extra ? ', ' + extra : ''})` }); }); setTimeout(() => b.focus(), 350); };
+      b.addEventListener('click', () => { close(); if (!practice) onDone?.({ name: shown, res, word: WORD[res], extra, text: `${game.act} (미니게임 ${shown}: ${WORD[res]}${extra ? ', ' + extra : ''})` }); }); setTimeout(() => b.focus(), 350); };
     const start = () => { body.replaceChildren(); cur = game.play(body, FACTOR[mode] || 1, finish); const loop = (now) => { if (over) return; cur?.tick(now); if (!over) raf = requestAnimationFrame(loop); }; raf = requestAnimationFrame(loop); };
     const go = el('<button type="button" class="tcg-big tcg-start">시작</button>'), pic = thumb(name); pic.className = 'tcg-cv'; body.append(pic, el(`<p class="tcg-how">${game.about}.</p>`), go); go.addEventListener('click', start); go.focus();
     return true;
   }
-  globalThis.TheCompanyGames = { open, thumb, names: Object.keys(GAMES), about: (n) => GAMES[n]?.about || '', act: (n) => GAMES[n]?.act || '', close: () => live?.close(), get live() { return live; }, paint };
+  globalThis.TheCompanyGames = { open, thumb: (n) => thumb(key(n)), names: Object.keys(GAMES).map(label), key, label, about: (n) => GAMES[key(n)]?.about || '', act: (n) => GAMES[key(n)]?.act || '', close: () => live?.close(), get live() { return live; }, paint: (c, n, s, m) => paint(c, key(n), s, m) };
 })();
 </script><script>{const G=TheCompanyGames,L=document.querySelector('#list'),M=[...document.querySelectorAll('.modes button')];let mode='정규';
 const set=()=>M.forEach(b=>{const on=b.textContent===mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});M.forEach(b=>b.onclick=()=>{mode=b.textContent;set()});set();
