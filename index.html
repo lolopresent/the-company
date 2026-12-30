@@ -141,6 +141,6 @@ addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);d
 window.__dread=scenes;
 })();
 
-(function(){var c=document.getElementById('cp'),m=document.getElementById('cpm');function go(){navigator.clipboard.writeText(c.textContent.trim()).then(function(){m.textContent='복사했어요.'},function(){m.textContent='복사가 안 됐어요. 길게 눌러 주세요.'})}
+(function(){var c=document.getElementById('cp'),m=document.getElementById('cpm');function go(){Promise.resolve().then(()=>navigator.clipboard.writeText(c.textContent.trim())).then(function(){m.textContent='복사했어요.'},function(){m.textContent='직접 복사해 주세요. '+c.textContent.trim()})}
 c.addEventListener('click',go);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})})();
 </script></body></html>
